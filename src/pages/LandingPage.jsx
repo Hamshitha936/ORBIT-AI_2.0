@@ -60,7 +60,11 @@ function LandingPage() {
                         {/* Logo & Brand */}
                         <div className="brand-header">
                             <div className="logo-container">
-                                <Orbit size={48} />
+                                <img
+                                    src="/orbit-logo.png"
+                                    alt="ORBIT AI Logo"
+                                    className="hero-logo"
+                                />
                             </div>
                             <h1 className="brand-name">ORBIT <span className="gradient-text">AI</span></h1>
                             <p className="brand-full-name">

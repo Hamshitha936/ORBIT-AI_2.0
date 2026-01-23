@@ -27,22 +27,16 @@
     text-decoration: none;
 }
 
-.brand-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: radial-gradient(circle, var(--orange-400) 0%, var(--orange-600) 100%);
-    border-radius: var(--radius-md);
-    color: white;
-    box-shadow: var(--glow-orange);
+.brand-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
     transition: all var(--transition-base);
 }
 
-.navbar-brand:hover .brand-icon {
-    transform: rotate(360deg);
-    box-shadow: 0 0 25px rgba(232, 113, 74, 0.6);
+.navbar-brand:hover .brand-logo {
+    transform: scale(1.1);
+    filter: drop-shadow(0 0 15px rgba(232, 113, 74, 0.6));
 }
 
 .brand-text {

@@ -64,17 +64,18 @@
 }
 
 .logo-container {
-    display: inline-flex;
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 90px;
-    height: 90px;
-    background: radial-gradient(circle, var(--orange-400) 0%, var(--orange-600) 100%);
-    border-radius: var(--radius-xl);
-    color: white;
     margin-bottom: var(--spacing-md);
-    box-shadow: var(--glow-orange);
+}
+
+.hero-logo {
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
     animation: float-animate 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 30px rgba(232, 113, 74, 0.4));
 }
 
 @keyframes float-animate {

@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { Orbit, Home, UserPlus, LayoutDashboard, Lock } from 'lucide-react';
+import { Home, UserPlus, LayoutDashboard, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
 import './Navbar.css';
 
@@ -22,9 +22,11 @@ function Navbar() {
         >
             <div className="navbar-container">
                 <Link to="/" className="navbar-brand">
-                    <div className="brand-icon">
-                        <Orbit size={24} />
-                    </div>
+                    <img
+                        src="/orbit-logo.png"
+                        alt="ORBIT AI Logo"
+                        className="brand-logo"
+                    />
                     <span className="brand-text">
                         ORBIT <span className="gradient-text">AI</span>
                     </span>
