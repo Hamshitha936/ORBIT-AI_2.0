@@ -6,7 +6,10 @@ import LandingPage from './pages/LandingPage';
 import SignUpPage from './pages/SignUpPage';
 import LoginPage from './pages/LoginPage';
 import AcademicProfilePage from './pages/AcademicProfilePage';
-import DashboardPage from './pages/DashboardPage';
+import SmartDashboard from './pages/SmartDashboard';
+import MyAccountPage from './pages/MyAccountPage';
+import SettingsPage from './pages/SettingsPage';
+import AIChatPage from './pages/AIChatPage';
 import Navbar from './components/Navbar';
 import './index.css';
 
@@ -36,15 +39,22 @@ function App() {
                             {/* Profile Completion (part of signup flow) */}
                             <Route path="/academic-profile" element={<AcademicProfilePage />} />
 
-                            {/* Single Dashboard - handles auth internally */}
-                            <Route path="/dashboard" element={<DashboardPage />} />
+                            {/* Smart Dashboard - shows AI dashboard when profile complete */}
+                            <Route path="/dashboard" element={<SmartDashboard />} />
+
+                            {/* AI Chat */}
+                            <Route path="/ai-chat" element={<AIChatPage />} />
+
+                            {/* Account & Settings */}
+                            <Route path="/account" element={<MyAccountPage />} />
+                            <Route path="/settings" element={<SettingsPage />} />
 
                             {/* Legacy routes redirect to main dashboard */}
                             <Route path="/dashboard/general" element={<Navigate to="/dashboard" replace />} />
                             <Route path="/dashboard/full" element={<Navigate to="/dashboard" replace />} />
 
-                            {/* Catch all - redirect to home */}
-                            <Route path="*" element={<Navigate to="/" replace />} />
+                            {/* Catch all - redirect to dashboard if logged in, otherwise home */}
+                            <Route path="*" element={<Navigate to="/dashboard" replace />} />
                         </Routes>
                     </AnimatePresence>
                 </div>
@@ -54,5 +64,3 @@ function App() {
 }
 
 export default App;
-
-

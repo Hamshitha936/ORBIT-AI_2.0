@@ -1,6 +1,31 @@
 .general-dashboard {
     min-height: 100vh;
+    display: flex;
+}
+
+/* Dashboard Content - adjusts based on sidebar state */
+.dashboard-content {
+    flex: 1;
+    min-height: 100vh;
     padding: 100px var(--spacing-lg) var(--spacing-2xl);
+    transition: margin-left 0.3s ease;
+}
+
+.dashboard-content.sidebar-open {
+    margin-left: 260px;
+}
+
+.dashboard-content.sidebar-collapsed {
+    margin-left: 72px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+
+    .dashboard-content.sidebar-open,
+    .dashboard-content.sidebar-collapsed {
+        margin-left: 0;
+    }
 }
 
 /* Profile Banner */
@@ -83,6 +108,18 @@
     border-radius: var(--radius-full);
     font-size: 0.8rem;
     color: var(--purple-400);
+}
+
+.full-access-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(34, 197, 94, 0.2);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    color: #22c55e;
 }
 
 /* Sections */

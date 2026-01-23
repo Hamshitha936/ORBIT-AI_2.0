@@ -12,17 +12,54 @@
 
 ---
 
+## 📋 Project Description
+
+ORBIT AI is an **AI-powered career navigation platform** designed to help students and professionals navigate their career paths intelligently. Unlike traditional career counseling that offers generic advice, ORBIT AI treats career planning as a **navigation problem** — similar to how GPS helps you reach your destination.
+
+**The Problem:** Students often struggle with career decisions, especially after academic setbacks. Traditional guidance is linear and doesn't adapt to individual circumstances.
+
+**Our Solution:** ORBIT AI creates personalized, adaptive career roadmaps that:
+- Analyze your current education, skills, and interests (Start Point)
+- Understand your career aspirations (Destination)
+- Generate step-by-step actionable roadmaps (Route)
+- Adapt when setbacks occur — arrears, skill gaps, or career pivots (Re-routing)
+- Simulate "What-If" scenarios to explore alternative career paths safely
+
+---
+
+## 🛠️ Tools Used
+
+### Frontend Technologies
+| Tool | Version | Purpose |
+|------|---------|---------|
+| **React** | 18.x | UI component library |
+| **Vite** | 5.x | Build tool & dev server |
+| **React Router** | 6.x | Client-side routing |
+| **Framer Motion** | 10.x | Animations & transitions |
+| **Lucide React** | Latest | Icon library |
+
+### Backend Technologies
+| Tool | Version | Purpose |
+|------|---------|---------|
+| **Python** | 3.9+ | Backend language |
+| **FastAPI** | 0.100+ | REST API framework |
+| **SQLAlchemy** | 2.x | Database ORM |
+| **SQLite** | 3.x | Development database |
+| **JWT (PyJWT)** | 2.x | Authentication tokens |
+| **bcrypt** | 4.x | Password hashing |
+| **Uvicorn** | 0.23+ | ASGI server |
+
+### Development Tools
+| Tool | Purpose |
+|------|---------|
+| **Git** | Version control |
+| **npm** | Package management |
+| **VS Code** | Code editor |
+| **Postman** | API testing |
+
+---
+
 ## 🎯 What is ORBIT AI?
-
-ORBIT AI is an **AI-powered career navigation platform** that treats career planning as a navigation problem—like GPS for your professional journey.
-
-| Concept | Description |
-|---------|-------------|
-| **Start Point** | Your education, skills, interests |
-| **Destination** | Career goal |
-| **Route** | Step-by-step roadmap |
-| **Obstacles** | Academic setbacks, skill gaps |
-| **Re-routing** | Alternative paths when setbacks occur |
 
 ---
 
