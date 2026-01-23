@@ -18,6 +18,10 @@
 
 .header-left h1 {
     margin-bottom: var(--spacing-xs);
+    background: linear-gradient(135deg, var(--text-primary) 0%, var(--orange-400) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
 }
 
 .header-left p {
@@ -45,13 +49,25 @@
 /* Dashboard Grid */
 .dashboard-grid {
     display: grid;
-    grid-template-columns: 1fr 400px;
+    grid-template-columns: 1fr 420px;
     gap: var(--spacing-xl);
 }
 
 /* Roadmap Panel */
 .roadmap-panel {
     padding: var(--spacing-xl);
+    position: relative;
+    overflow: hidden;
+}
+
+.roadmap-panel::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--gradient-accent);
 }
 
 .panel-header {
@@ -65,11 +81,13 @@
     display: flex;
     align-items: center;
     gap: var(--spacing-sm);
+    color: var(--orange-400);
 }
 
 .panel-title h2,
 .panel-title h3 {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
+    color: var(--text-primary);
 }
 
 .destination-badge {
@@ -104,12 +122,12 @@
     align-items: center;
     gap: var(--spacing-sm);
     padding: var(--spacing-md);
-    background: rgba(6, 182, 212, 0.1);
-    border: 1px solid rgba(6, 182, 212, 0.2);
+    background: rgba(154, 109, 212, 0.1);
+    border: 1px solid rgba(154, 109, 212, 0.2);
     border-radius: var(--radius-md);
     margin-bottom: var(--spacing-xl);
     font-size: 0.85rem;
-    color: var(--accent-secondary);
+    color: var(--purple-400);
 }
 
 /* Roadmap Steps */
@@ -126,15 +144,34 @@
     margin-bottom: var(--spacing-md);
     cursor: pointer;
     transition: all var(--transition-fast);
+    position: relative;
+}
+
+.roadmap-step::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--primary-600);
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+    transition: all var(--transition-base);
+}
+
+.roadmap-step.current::before {
+    background: var(--gradient-accent);
+    box-shadow: var(--glow-orange);
 }
 
 .roadmap-step:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--orange-400);
+    transform: translateX(5px);
 }
 
 .roadmap-step.current {
-    border-color: var(--accent-primary);
-    background: rgba(59, 130, 246, 0.05);
+    border-color: var(--orange-400);
+    background: rgba(232, 113, 74, 0.05);
 }
 
 .step-header {
@@ -150,21 +187,36 @@
 }
 
 .step-number {
-    width: 32px;
-    height: 32px;
+    width: 36px;
+    height: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
     background: var(--primary-700);
-    border: 2px solid var(--primary-600);
+    border: 2px solid var(--primary-500);
     border-radius: var(--radius-full);
     color: var(--text-muted);
+    transition: all var(--transition-base);
 }
 
 .step-number.current {
-    background: var(--accent-primary);
-    border-color: var(--accent-primary);
+    background: var(--gradient-accent);
+    border-color: var(--orange-500);
     color: white;
+    box-shadow: var(--glow-orange);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        box-shadow: var(--glow-orange);
+    }
+
+    50% {
+        box-shadow: 0 0 25px rgba(232, 113, 74, 0.6);
+    }
 }
 
 .step-number.completed {
@@ -207,8 +259,8 @@
 }
 
 .status-badge.current {
-    background: rgba(59, 130, 246, 0.2);
-    color: var(--accent-primary);
+    background: rgba(232, 113, 74, 0.2);
+    color: var(--orange-400);
 }
 
 .status-badge.upcoming {
@@ -236,6 +288,7 @@
 
 .roadmap-step.expanded .expand-icon {
     transform: rotate(90deg);
+    color: var(--orange-400);
 }
 
 /* Step Details */
@@ -270,9 +323,9 @@
 }
 
 .action-bullet {
-    width: 6px;
-    height: 6px;
-    background: var(--accent-secondary);
+    width: 8px;
+    height: 8px;
+    background: var(--gradient-accent);
     border-radius: var(--radius-full);
     margin-top: 6px;
     flex-shrink: 0;
@@ -293,6 +346,18 @@
 
 .panel-card {
     padding: var(--spacing-lg);
+    position: relative;
+    overflow: hidden;
+}
+
+.panel-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient-purple);
 }
 
 .panel-description {
@@ -321,12 +386,13 @@
 }
 
 .scenario-toggle:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--purple-400);
+    transform: translateX(5px);
 }
 
 .scenario-toggle.active {
-    background: rgba(59, 130, 246, 0.1);
-    border-color: var(--accent-primary);
+    background: rgba(154, 109, 212, 0.1);
+    border-color: var(--purple-400);
 }
 
 .toggle-header {
@@ -342,8 +408,8 @@
 }
 
 .toggle-switch {
-    width: 40px;
-    height: 22px;
+    width: 44px;
+    height: 24px;
     background: var(--primary-600);
     border-radius: var(--radius-full);
     padding: 2px;
@@ -351,19 +417,20 @@
 }
 
 .toggle-switch.on {
-    background: var(--accent-primary);
+    background: var(--gradient-purple);
 }
 
 .toggle-knob {
-    width: 18px;
-    height: 18px;
+    width: 20px;
+    height: 20px;
     background: white;
     border-radius: var(--radius-full);
     transition: transform var(--transition-fast);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
 .toggle-switch.on .toggle-knob {
-    transform: translateX(18px);
+    transform: translateX(20px);
 }
 
 .toggle-desc {
@@ -377,20 +444,20 @@
     gap: var(--spacing-sm);
     margin-top: var(--spacing-md);
     padding: var(--spacing-md);
-    background: rgba(245, 158, 11, 0.1);
-    border: 1px solid rgba(245, 158, 11, 0.2);
+    background: rgba(228, 189, 66, 0.1);
+    border: 1px solid rgba(228, 189, 66, 0.2);
     border-radius: var(--radius-md);
 }
 
 .scenario-result svg {
-    color: var(--warning);
+    color: var(--gold-400);
     flex-shrink: 0;
     margin-top: 2px;
 }
 
 .scenario-result span {
     font-size: 0.85rem;
-    color: var(--warning);
+    color: var(--gold-400);
 }
 
 /* Trends List */
@@ -407,6 +474,12 @@
     padding: var(--spacing-sm) var(--spacing-md);
     background: var(--glass-bg);
     border-radius: var(--radius-md);
+    transition: all var(--transition-fast);
+}
+
+.trend-item:hover {
+    transform: translateX(5px);
+    background: rgba(232, 113, 74, 0.05);
 }
 
 .trend-skill {
@@ -433,8 +506,8 @@
 }
 
 .trend-badge.stable {
-    background: rgba(59, 130, 246, 0.2);
-    color: var(--accent-primary);
+    background: rgba(154, 109, 212, 0.2);
+    color: var(--purple-400);
 }
 
 .trend-growth {
@@ -445,7 +518,11 @@
 
 /* Reroute Card */
 .reroute-card {
-    background: linear-gradient(135deg, rgba(139, 92, 246, 0.1), rgba(59, 130, 246, 0.1));
+    background: linear-gradient(135deg, rgba(232, 113, 74, 0.1), rgba(154, 109, 212, 0.1));
+}
+
+.reroute-card::before {
+    background: var(--gradient-accent);
 }
 
 .reroute-btn {

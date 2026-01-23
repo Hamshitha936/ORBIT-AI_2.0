@@ -1,45 +1,68 @@
 /* ============================================
    ORBIT AI - Career Navigation Platform
-   Design System & Global Styles
+   Design System Matching Logo Colors
    ============================================ */
 
-/* CSS Variables - Design Tokens */
+/* CSS Variables - Design Tokens from Logo */
 :root {
-  /* Primary Colors - Deep Blue Theme */
-  --primary-900: #0a0f1a;
-  --primary-800: #0f172a;
-  --primary-700: #1e293b;
-  --primary-600: #334155;
-  --primary-500: #475569;
-  --primary-400: #64748b;
+  /* Primary Colors - Deep Navy Blue (from logo orbits) */
+  --primary-900: #0a0e1a;
+  --primary-800: #101629;
+  --primary-700: #1a2340;
+  --primary-600: #243058;
+  --primary-500: #2e3d70;
+  --primary-400: #4a5a8a;
 
-  /* Accent Colors - Intelligent Blue/Cyan */
-  --accent-primary: #3b82f6;
-  --accent-secondary: #06b6d4;
-  --accent-purple: #8b5cf6;
-  --accent-gradient: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  /* Secondary - Purple (from logo orbit ring) */
+  --purple-600: #5e3a8c;
+  --purple-500: #7c4daf;
+  --purple-400: #9a6dd4;
+  --purple-300: #b794e8;
+
+  /* Accent - Orange/Coral (from logo center glow) */
+  --orange-600: #d4542c;
+  --orange-500: #e8714a;
+  --orange-400: #f4926d;
+  --orange-300: #ffb399;
+
+  /* Gold (from logo arrows) */
+  --gold-500: #c9a227;
+  --gold-400: #e4bd42;
+  --gold-300: #f5d76e;
+
+  /* Gradients matching logo */
+  --gradient-primary: linear-gradient(135deg, #1a2340 0%, #2e3d70 100%);
+  --gradient-accent: linear-gradient(135deg, #e8714a 0%, #f4926d 50%, #ffb399 100%);
+  --gradient-purple: linear-gradient(135deg, #5e3a8c 0%, #9a6dd4 100%);
+  --gradient-glow: radial-gradient(circle, #f4926d 0%, #e8714a 40%, transparent 70%);
+  --gradient-orbit: linear-gradient(90deg, #1a2340, #5e3a8c, #1a2340);
 
   /* Status Colors */
   --success: #22c55e;
-  --warning: #f59e0b;
+  --warning: #e4bd42;
   --error: #ef4444;
-  --info: #3b82f6;
+  --info: #7c4daf;
 
   /* Text Colors */
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
-  --text-dark: #1e293b;
+  --text-secondary: #a8b5d0;
+  --text-muted: #6b7a9a;
+  --text-dark: #1a2340;
 
   /* Surface Colors */
-  --surface-dark: rgba(15, 23, 42, 0.95);
-  --surface-card: rgba(30, 41, 59, 0.7);
+  --surface-dark: rgba(16, 22, 41, 0.95);
+  --surface-card: rgba(26, 35, 64, 0.8);
   --surface-light: #ffffff;
 
   /* Glass Effect */
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --glass-bg: rgba(255, 255, 255, 0.03);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+
+  /* Glow Effects */
+  --glow-orange: 0 0 30px rgba(232, 113, 74, 0.4);
+  --glow-purple: 0 0 30px rgba(154, 109, 212, 0.3);
+  --glow-gold: 0 0 20px rgba(228, 189, 66, 0.3);
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -89,7 +112,7 @@ body {
   overflow-x: hidden;
 }
 
-/* Subtle Grid Background */
+/* Animated Grid Background with Education Pattern */
 body::before {
   content: '';
   position: fixed;
@@ -98,14 +121,15 @@ body::before {
   width: 100%;
   height: 100%;
   background:
-    linear-gradient(rgba(59, 130, 246, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
-  background-size: 50px 50px;
+    radial-gradient(circle at 50% 50%, rgba(232, 113, 74, 0.05) 0%, transparent 50%),
+    linear-gradient(rgba(94, 58, 140, 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(94, 58, 140, 0.02) 1px, transparent 1px);
+  background-size: 100% 100%, 60px 60px, 60px 60px;
   pointer-events: none;
   z-index: -2;
 }
 
-/* Subtle Glow Effects */
+/* Orbital Glow Effects */
 body::after {
   content: '';
   position: fixed;
@@ -114,10 +138,22 @@ body::after {
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(59, 130, 246, 0.1) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 100%, rgba(6, 182, 212, 0.08) 0%, transparent 50%);
+    radial-gradient(ellipse at 30% 20%, rgba(232, 113, 74, 0.08) 0%, transparent 40%),
+    radial-gradient(ellipse at 70% 80%, rgba(94, 58, 140, 0.1) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, rgba(228, 189, 66, 0.03) 0%, transparent 60%);
   pointer-events: none;
   z-index: -1;
+  animation: glowPulse 8s ease-in-out infinite alternate;
+}
+
+@keyframes glowPulse {
+  0% {
+    opacity: 0.8;
+  }
+
+  100% {
+    opacity: 1;
+  }
 }
 
 /* Typography */
@@ -159,13 +195,13 @@ p {
 }
 
 a {
-  color: var(--accent-primary);
+  color: var(--orange-400);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--accent-secondary);
+  color: var(--orange-300);
 }
 
 /* Utility Classes */
@@ -183,16 +219,29 @@ a:hover {
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
   box-shadow: var(--glass-shadow);
+  transition: all var(--transition-base);
+}
+
+.glass-card:hover {
+  border-color: rgba(232, 113, 74, 0.2);
+  box-shadow: var(--glass-shadow), var(--glow-orange);
 }
 
 .gradient-text {
-  background: var(--accent-gradient);
+  background: var(--gradient-accent);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* Buttons */
+.gradient-purple-text {
+  background: var(--gradient-purple);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Buttons - Education/Career Theme */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -206,17 +255,34 @@ a:hover {
   border-radius: var(--radius-md);
   cursor: pointer;
   transition: all var(--transition-base);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn:hover::before {
+  left: 100%;
 }
 
 .btn-primary {
-  background: var(--accent-gradient);
+  background: var(--gradient-accent);
   color: white;
-  box-shadow: 0 4px 15px rgba(59, 130, 246, 0.3);
+  box-shadow: var(--glow-orange);
 }
 
 .btn-primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(59, 130, 246, 0.4);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(232, 113, 74, 0.5);
 }
 
 .btn-secondary {
@@ -227,7 +293,14 @@ a:hover {
 
 .btn-secondary:hover {
   background: var(--glass-bg);
-  border-color: var(--accent-primary);
+  border-color: var(--orange-400);
+  color: var(--orange-400);
+}
+
+.btn-purple {
+  background: var(--gradient-purple);
+  color: white;
+  box-shadow: var(--glow-purple);
 }
 
 .btn-lg {
@@ -235,13 +308,15 @@ a:hover {
   font-size: 1.1rem;
 }
 
-/* Form Elements */
+/* Form Elements with Education Theme */
 .form-group {
   margin-bottom: var(--spacing-lg);
 }
 
 .form-label {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
   margin-bottom: var(--spacing-sm);
   font-size: 0.875rem;
   font-weight: 500;
@@ -251,7 +326,7 @@ a:hover {
 .form-input {
   width: 100%;
   padding: var(--spacing-md) var(--spacing-lg);
-  background: var(--glass-bg);
+  background: rgba(26, 35, 64, 0.5);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-md);
   color: var(--text-primary);
@@ -262,30 +337,44 @@ a:hover {
 
 .form-input:focus {
   outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+  border-color: var(--orange-400);
+  box-shadow: 0 0 0 3px rgba(232, 113, 74, 0.15);
+  background: rgba(26, 35, 64, 0.8);
 }
 
 .form-input::placeholder {
   color: var(--text-muted);
 }
 
-/* Tags */
+/* Tags - Book/Learning Theme */
 .tag {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
   padding: var(--spacing-xs) var(--spacing-md);
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.3);
+  background: rgba(232, 113, 74, 0.15);
+  border: 1px solid rgba(232, 113, 74, 0.3);
   border-radius: var(--radius-full);
   font-size: 0.85rem;
-  color: var(--accent-primary);
+  color: var(--orange-400);
   transition: all var(--transition-fast);
 }
 
 .tag:hover {
-  background: rgba(59, 130, 246, 0.25);
+  background: rgba(232, 113, 74, 0.25);
+  transform: scale(1.05);
+}
+
+.tag-purple {
+  background: rgba(154, 109, 212, 0.15);
+  border-color: rgba(154, 109, 212, 0.3);
+  color: var(--purple-400);
+}
+
+.tag-gold {
+  background: rgba(228, 189, 66, 0.15);
+  border-color: rgba(228, 189, 66, 0.3);
+  color: var(--gold-400);
 }
 
 .tag-success {
@@ -294,39 +383,80 @@ a:hover {
   color: var(--success);
 }
 
-/* Simulated Badge */
+/* Simulated Badge - Education Context */
 .simulated-badge {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-xs);
   padding: var(--spacing-xs) var(--spacing-sm);
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background: rgba(228, 189, 66, 0.15);
+  border: 1px solid rgba(228, 189, 66, 0.3);
   border-radius: var(--radius-sm);
   font-size: 0.7rem;
   font-weight: 600;
-  color: var(--warning);
+  color: var(--gold-400);
   text-transform: uppercase;
   letter-spacing: 0.5px;
 }
 
-/* Progress Bar */
+/* Progress Bar - Career Path */
 .progress-bar {
   width: 100%;
-  height: 6px;
+  height: 8px;
   background: var(--primary-700);
   border-radius: var(--radius-full);
   overflow: hidden;
+  position: relative;
+}
+
+.progress-bar::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg,
+      transparent,
+      transparent 10px,
+      rgba(255, 255, 255, 0.03) 10px,
+      rgba(255, 255, 255, 0.03) 20px);
 }
 
 .progress-bar-fill {
   height: 100%;
-  background: var(--accent-gradient);
+  background: var(--gradient-accent);
   border-radius: var(--radius-full);
   transition: width var(--transition-slow);
+  position: relative;
 }
 
-/* Step Indicator */
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 20px;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3));
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Step Indicator - Career Milestones */
 .step-indicator {
   display: flex;
   align-items: center;
@@ -334,24 +464,39 @@ a:hover {
 }
 
 .step-dot {
-  width: 32px;
-  height: 32px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: var(--primary-700);
-  border: 2px solid var(--primary-600);
+  border: 2px solid var(--primary-500);
   border-radius: var(--radius-full);
   font-size: 0.875rem;
   font-weight: 600;
   color: var(--text-muted);
   transition: all var(--transition-base);
+  position: relative;
 }
 
 .step-dot.active {
-  background: var(--accent-primary);
-  border-color: var(--accent-primary);
+  background: var(--gradient-accent);
+  border-color: var(--orange-500);
   color: white;
+  box-shadow: var(--glow-orange);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    box-shadow: var(--glow-orange);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(232, 113, 74, 0.6);
+  }
 }
 
 .step-dot.completed {
@@ -361,90 +506,141 @@ a:hover {
 }
 
 .step-line {
-  width: 40px;
-  height: 2px;
+  width: 50px;
+  height: 3px;
   background: var(--primary-600);
+  border-radius: var(--radius-full);
+  position: relative;
+  overflow: hidden;
 }
 
 .step-line.active {
-  background: var(--accent-primary);
+  background: var(--gradient-accent);
 }
 
-/* Animations */
-@keyframes fadeIn {
+.step-line.active::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  animation: lineFlow 2s infinite;
+}
+
+@keyframes lineFlow {
+  0% {
+    left: -100%;
+  }
+
+  100% {
+    left: 100%;
+  }
+}
+
+/* Interactive Cards */
+.interactive-card {
+  cursor: pointer;
+  transition: all var(--transition-base);
+}
+
+.interactive-card:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.interactive-card:active {
+  transform: translateY(-2px) scale(1.01);
+}
+
+/* Orbit Animation for Decorative Elements */
+@keyframes orbitRotate {
   from {
-    opacity: 0;
+    transform: rotate(0deg);
   }
 
   to {
-    opacity: 1;
+    transform: rotate(360deg);
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pulse {
+@keyframes orbitFloat {
 
   0%,
   100% {
-    opacity: 1;
+    transform: translateY(0) rotate(0deg);
   }
 
   50% {
-    opacity: 0.5;
+    transform: translateY(-10px) rotate(5deg);
   }
 }
 
-@keyframes orbit {
-  from {
-    transform: rotate(0deg) translateX(100px) rotate(0deg);
+.orbit-animate {
+  animation: orbitRotate 20s linear infinite;
+}
+
+.float-animate {
+  animation: orbitFloat 4s ease-in-out infinite;
+}
+
+/* Book Icon Animation */
+@keyframes bookOpen {
+
+  0%,
+  100% {
+    transform: rotateY(0deg);
   }
 
-  to {
-    transform: rotate(360deg) translateX(100px) rotate(-360deg);
+  50% {
+    transform: rotateY(10deg);
   }
 }
 
-.animate-fade-in {
-  animation: fadeIn 0.5s ease forwards;
+.book-animate {
+  animation: bookOpen 3s ease-in-out infinite;
 }
 
-.animate-slide-up {
-  animation: slideUp 0.5s ease forwards;
+/* Arrow Path Animation */
+@keyframes arrowMove {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateX(10px);
+    opacity: 0;
+  }
 }
 
-/* Scrollbar */
+.arrow-animate {
+  animation: arrowMove 1.5s ease-in-out infinite;
+}
+
+/* Scrollbar with Theme */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
   background: var(--primary-800);
+  border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary-600);
+  background: linear-gradient(180deg, var(--orange-500), var(--purple-500));
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-500);
+  background: linear-gradient(180deg, var(--orange-400), var(--purple-400));
 }
 
 /* Selection */
 ::selection {
-  background: rgba(59, 130, 246, 0.3);
+  background: rgba(232, 113, 74, 0.3);
   color: var(--text-primary);
 }
 
@@ -465,4 +661,17 @@ a:hover {
   .container {
     padding: 0 var(--spacing-md);
   }
+}
+
+/* Utility Animations */
+.hover-glow:hover {
+  box-shadow: var(--glow-orange);
+}
+
+.hover-lift:hover {
+  transform: translateY(-5px);
+}
+
+.hover-scale:hover {
+  transform: scale(1.05);
 }

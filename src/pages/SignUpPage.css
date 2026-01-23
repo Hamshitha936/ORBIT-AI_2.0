@@ -8,10 +8,10 @@
 
 .signup-container {
     display: grid;
-    grid-template-columns: 400px 1fr;
-    max-width: 1000px;
+    grid-template-columns: 420px 1fr;
+    max-width: 1050px;
     width: 100%;
-    min-height: 700px;
+    min-height: 720px;
     background: var(--surface-card);
     border: 1px solid var(--glass-border);
     border-radius: var(--radius-2xl);
@@ -19,9 +19,12 @@
     box-shadow: var(--glass-shadow);
 }
 
-/* Left Visual Panel */
+/* Left Visual Panel - Logo Colors */
 .signup-visual {
-    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 50%, #06b6d4 100%);
+    background: linear-gradient(135deg,
+            var(--primary-700) 0%,
+            var(--purple-600) 50%,
+            var(--orange-600) 100%);
     padding: var(--spacing-2xl);
     display: flex;
     align-items: center;
@@ -40,8 +43,32 @@
     background: repeating-linear-gradient(45deg,
             transparent,
             transparent 20px,
-            rgba(255, 255, 255, 0.03) 20px,
-            rgba(255, 255, 255, 0.03) 40px);
+            rgba(255, 255, 255, 0.02) 20px,
+            rgba(255, 255, 255, 0.02) 40px);
+}
+
+/* Animated Orbits */
+.signup-visual::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 300px;
+    height: 300px;
+    border: 2px dashed rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: orbitSpin 20s linear infinite;
+}
+
+@keyframes orbitSpin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
 }
 
 .visual-content {
@@ -53,8 +80,8 @@
 
 .avatar-container {
     position: relative;
-    width: 140px;
-    height: 140px;
+    width: 150px;
+    height: 150px;
     margin: 0 auto var(--spacing-xl);
 }
 
@@ -65,19 +92,21 @@
 }
 
 .avatar-ring.ring-1 {
-    top: -10px;
-    left: -10px;
-    right: -10px;
-    bottom: -10px;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
     animation: spin 10s linear infinite;
+    border-color: var(--gold-400);
 }
 
 .avatar-ring.ring-2 {
-    top: -25px;
-    left: -25px;
-    right: -25px;
-    bottom: -25px;
+    top: -30px;
+    left: -30px;
+    right: -30px;
+    bottom: -30px;
     animation: spin 15s linear infinite reverse;
+    border-color: rgba(255, 255, 255, 0.2);
 }
 
 @keyframes spin {
@@ -93,22 +122,23 @@
 .avatar-placeholder {
     width: 120px;
     height: 120px;
-    background: rgba(255, 255, 255, 0.2);
+    background: radial-gradient(circle, var(--orange-400), var(--orange-600));
     border: 3px solid white;
     border-radius: var(--radius-full);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin: 10px;
+    margin: 15px;
+    box-shadow: 0 0 40px rgba(232, 113, 74, 0.5);
 }
 
 .visual-content h2 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     margin-bottom: var(--spacing-sm);
 }
 
 .visual-content p {
-    color: rgba(255, 255, 255, 0.8);
+    color: rgba(255, 255, 255, 0.85);
     font-size: 0.95rem;
     margin-bottom: var(--spacing-xl);
 }
@@ -126,13 +156,17 @@
     gap: var(--spacing-sm);
     font-size: 0.9rem;
     color: rgba(255, 255, 255, 0.9);
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    backdrop-filter: blur(10px);
 }
 
 /* Right Form Panel */
 .signup-form-container {
     padding: var(--spacing-2xl);
     overflow-y: auto;
-    max-height: 700px;
+    max-height: 720px;
 }
 
 .form-header {
@@ -155,7 +189,7 @@
 }
 
 .signup-form-container h3 {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     margin-bottom: var(--spacing-sm);
 }
 
@@ -178,7 +212,7 @@
     margin-left: auto;
 }
 
-/* Education Options */
+/* Education Options - Interactive Cards */
 .education-options {
     display: flex;
     flex-direction: column;
@@ -196,26 +230,56 @@
     cursor: pointer;
     transition: all var(--transition-fast);
     text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.education-option::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: var(--gradient-accent);
+    transform: scaleY(0);
+    transition: transform var(--transition-base);
 }
 
 .education-option:hover {
-    border-color: var(--accent-primary);
+    border-color: var(--orange-400);
+    background: rgba(232, 113, 74, 0.05);
+}
+
+.education-option:hover::before {
+    transform: scaleY(1);
 }
 
 .education-option.selected {
-    background: rgba(59, 130, 246, 0.15);
-    border-color: var(--accent-primary);
+    background: rgba(232, 113, 74, 0.1);
+    border-color: var(--orange-400);
+}
+
+.education-option.selected::before {
+    transform: scaleY(1);
 }
 
 .option-icon {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: rgba(59, 130, 246, 0.1);
+    width: 48px;
+    height: 48px;
+    background: var(--gradient-purple);
     border-radius: var(--radius-md);
-    color: var(--accent-primary);
+    color: white;
+    transition: all var(--transition-base);
+}
+
+.education-option:hover .option-icon,
+.education-option.selected .option-icon {
+    transform: scale(1.1);
+    background: var(--gradient-accent);
 }
 
 .option-info {
@@ -235,14 +299,15 @@
 }
 
 .option-check {
-    width: 24px;
-    height: 24px;
+    width: 26px;
+    height: 26px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--accent-primary);
+    background: var(--gradient-accent);
     border-radius: var(--radius-full);
     color: white;
+    box-shadow: var(--glow-orange);
 }
 
 /* Interests Grid */
@@ -267,28 +332,30 @@
 }
 
 .interest-tag:hover {
-    border-color: var(--accent-primary);
-    color: var(--text-primary);
+    border-color: var(--purple-400);
+    color: var(--purple-400);
+    transform: translateY(-2px);
 }
 
 .interest-tag.selected {
-    background: rgba(59, 130, 246, 0.15);
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    background: rgba(154, 109, 212, 0.15);
+    border-color: var(--purple-400);
+    color: var(--purple-400);
+    box-shadow: var(--glow-purple);
 }
 
 /* Form Helper */
 .form-helper {
     padding: var(--spacing-md);
-    background: rgba(6, 182, 212, 0.1);
-    border: 1px solid rgba(6, 182, 212, 0.2);
+    background: rgba(154, 109, 212, 0.1);
+    border: 1px solid rgba(154, 109, 212, 0.2);
     border-radius: var(--radius-md);
     margin-bottom: var(--spacing-lg);
 }
 
 .form-helper p {
     font-size: 0.85rem;
-    color: var(--accent-secondary);
+    color: var(--purple-400);
     margin: 0;
 }
 
