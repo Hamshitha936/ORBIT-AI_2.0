@@ -6,6 +6,7 @@
 
 ![ORBIT AI Banner](https://img.shields.io/badge/ORBIT-AI-blue?style=for-the-badge)
 ![React](https://img.shields.io/badge/React-18-61DAFB?style=flat-square&logo=react)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.100+-009688?style=flat-square&logo=fastapi)
 ![Vite](https://img.shields.io/badge/Vite-5-646CFF?style=flat-square&logo=vite)
 ![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)
 
@@ -27,14 +28,23 @@ ORBIT AI is an **AI-powered career navigation platform** that treats career plan
 
 ## ✨ Core Features
 
-### 1. Career Knowledge Graph
+### 1. Multi-Step Signup Flow
+- **Step 1:** Basic Profile (Name, Email, Password, Education Level)
+- **Step 2:** Academic Profile (Institution, CGPA, Skills, Interests)
+
+### 2. Career Knowledge Graph
 Structured understanding of skills, education, and roles—see how everything connects.
 
-### 2. What-If Career Simulation
+### 3. What-If Career Simulation
 Explore multiple possible futures safely. Test decisions before committing.
 
-### 3. Micro-Pivot Re-Routing
+### 4. Micro-Pivot Re-Routing
 Alternative paths when setbacks occur. Failure becomes a detour, not a dead end.
+
+### 5. Social Authentication (Coming Soon)
+- Google Sign-In
+- GitHub Sign-In
+- LinkedIn Sign-In
 
 ---
 
@@ -51,10 +61,10 @@ Alternative paths when setbacks occur. Failure becomes a detour, not a dead end.
 | Page | Purpose |
 |------|---------|
 | Landing Page | Product overview with GPS metaphor |
+| Login Page | Sign in with email or social providers |
 | Sign Up (Step 1) | Basic profile & education level |
 | Academic Profile (Step 2) | Skills, CGPA, setbacks |
-| Career Dashboard | GPS roadmap + What-If simulation |
-| Limited Access | Preview with locked personalization |
+| Dashboard | GPS roadmap + What-If simulation |
 
 ---
 
@@ -66,9 +76,11 @@ Alternative paths when setbacks occur. Failure becomes a detour, not a dead end.
 - **React Router** for navigation
 - **Lucide React** for icons
 
-### Backend (Optional)
+### Backend
 - **FastAPI** with Python
-- **Gemini AI** integration (for future AI-powered roadmaps)
+- **SQLAlchemy** ORM
+- **SQLite** (development) / PostgreSQL (production)
+- **JWT Authentication** with bcrypt password hashing
 
 ---
 
@@ -76,25 +88,64 @@ Alternative paths when setbacks occur. Failure becomes a detour, not a dead end.
 
 ### Prerequisites
 - Node.js 18+
+- Python 3.9+
 - npm or yarn
 
 ### Installation
 
+#### 1. Clone the Repository
 ```bash
-# Clone the repository
 git clone https://github.com/Phantom-deluxe06/Ai-Powered-Career-Navigation-System.git
-
-# Navigate to project
 cd Ai-Powered-Career-Navigation-System
+```
 
-# Install dependencies
+#### 2. Setup Frontend
+```bash
+# Install frontend dependencies
 npm install
 
-# Start development server
+# Start frontend development server
 npm run dev
 ```
 
-Open **http://localhost:5173** in your browser.
+#### 3. Setup Backend
+```bash
+# Navigate to backend directory
+cd backend
+
+# Create virtual environment (optional but recommended)
+python -m venv venv
+venv\Scripts\activate  # Windows
+# source venv/bin/activate  # Linux/Mac
+
+# Install Python dependencies
+pip install -r requirements.txt
+
+# Start backend server
+python -m uvicorn main:app --reload --port 8000
+```
+
+#### 4. Access the Application
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:8000
+- **API Docs:** http://localhost:8000/docs
+
+---
+
+## 🔑 Environment Variables
+
+Create a `.env` file in the `backend` directory:
+
+```env
+# Database (optional - defaults to SQLite)
+DATABASE_URL=sqlite:///./orbit_ai.db
+
+# JWT Secret (change in production!)
+SECRET_KEY=your-secret-key-here
+
+# Gemini AI API Key (for AI features)
+GEMINI_API_KEY=your-gemini-api-key
+```
 
 ---
 
@@ -102,22 +153,30 @@ Open **http://localhost:5173** in your browser.
 
 ```
 Ai-Powered-Career-Navigation-System/
-├── src/
-│   ├── components/          # Reusable UI components
+├── src/                        # Frontend React app
+│   ├── components/             # Reusable UI components
 │   │   ├── Navbar.jsx
-│   │   └── Navbar.css
-│   ├── pages/               # Application pages
+│   │   └── RouteGuards.jsx
+│   ├── context/                # React Context providers
+│   │   └── AuthContext.jsx
+│   ├── pages/                  # Application pages
 │   │   ├── LandingPage.jsx
+│   │   ├── LoginPage.jsx
 │   │   ├── SignUpPage.jsx
 │   │   ├── AcademicProfilePage.jsx
-│   │   ├── DashboardPage.jsx
-│   │   └── LimitedAccessPage.jsx
-│   ├── App.jsx              # Main app with routing
-│   ├── index.css            # Global styles & design system
-│   └── main.jsx             # Entry point
-├── backend/                 # FastAPI backend (optional)
-│   ├── main.py
-│   └── requirements.txt
+│   │   └── GeneralDashboard.jsx
+│   ├── services/               # API service layer
+│   │   └── authService.js
+│   ├── App.jsx                 # Main app with routing
+│   ├── index.css               # Global styles
+│   └── main.jsx                # Entry point
+├── backend/                    # FastAPI backend
+│   ├── main.py                 # API entry point
+│   ├── auth_routes.py          # Authentication endpoints
+│   ├── models.py               # SQLAlchemy models
+│   ├── schemas.py              # Pydantic schemas
+│   ├── database.py             # Database configuration
+│   └── requirements.txt        # Python dependencies
 ├── public/
 ├── package.json
 └── README.md
@@ -125,38 +184,52 @@ Ai-Powered-Career-Navigation-System/
 
 ---
 
+## 🔌 API Endpoints
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/auth/signup` | Create new user account |
+| POST | `/auth/login` | Login and get JWT token |
+| GET | `/auth/profile` | Get current user profile |
+| PUT | `/auth/profile/academic` | Update academic profile |
+| GET | `/health` | Health check endpoint |
+
+---
+
 ## 🎨 Design Language
 
 | Element | Value |
 |---------|-------|
-| Primary Colors | Deep blue, slate gray, white |
-| Accent Colors | Blue (#3b82f6), Orange (#f59e0b) |
+| Primary Colors | Deep purple, slate gray |
+| Accent Colors | Orange (#f97316), Blue (#3b82f6) |
 | Typography | Inter (sans-serif) |
-| Style | Clean, structured, education-centric |
+| Style | Modern, glassmorphism, gradient-rich |
 
 ---
 
 ## 🔮 Roadmap
 
-- [x] Multi-page frontend prototype
+- [x] Multi-step signup flow
+- [x] User authentication (JWT)
+- [x] Academic profile collection
 - [x] GPS-style career visualization
 - [x] What-If simulation UI
-- [x] Academic setbacks handling
-- [ ] Backend AI integration
+- [x] Social login UI (Google, GitHub, LinkedIn)
+- [ ] Social login backend integration
+- [ ] AI-powered career recommendations
 - [ ] Real career data API
-- [ ] User authentication
-- [ ] Personalized recommendations
+- [ ] Personalized roadmaps
 
 ---
 
 ## 📝 Hackathon Notes
 
-> **This is a Round-1 hackathon prototype.**
+> **This is a hackathon prototype.**
 
-- All data is **simulated/mock**
-- No real AI calls in current version
+- Backend uses SQLite for easy setup (no external database needed)
+- Social login buttons are UI-ready (backend integration pending)
 - Focus is on **UI/UX flow** and **concept clarity**
-- "Simulated" badges clearly label preview data
+- "Limited Access" badges clearly label preview data
 
 ---
 
