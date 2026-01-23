@@ -7,6 +7,8 @@ import {
     Brain, School, CheckSquare, Mic, Users, LineChart, Menu, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import LanguageSelector from './LanguageSelector';
+import TranslatedText from './TranslatedText';
 import './Sidebar.css';
 
 const menuItems = [
@@ -97,7 +99,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                 {/* Main Navigation */}
                 <nav className="sidebar-nav">
                     <div className="nav-section">
-                        {isOpen && <span className="nav-section-label">Navigation</span>}
+                        {isOpen && <span className="nav-section-label"><TranslatedText>Navigation</TranslatedText></span>}
                         <ul className="nav-list">
                             {menuItems.map((item) => (
                                 <li key={item.id}>
@@ -117,7 +119,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                                                     exit={{ opacity: 0, x: -10 }}
                                                     transition={{ duration: 0.2 }}
                                                 >
-                                                    {item.label}
+                                                    <TranslatedText>{item.label}</TranslatedText>
                                                 </motion.span>
                                             )}
                                         </AnimatePresence>
@@ -130,7 +132,7 @@ function Sidebar({ isOpen, setIsOpen }) {
 
                 {/* Bottom Section */}
                 <div className="sidebar-bottom">
-                    {isOpen && <span className="nav-section-label">Account</span>}
+                    {isOpen && <span className="nav-section-label"><TranslatedText>Account</TranslatedText></span>}
                     <ul className="nav-list">
                         {bottomItems.map((item) => (
                             <li key={item.id}>
@@ -150,7 +152,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                                                 exit={{ opacity: 0, x: -10 }}
                                                 transition={{ duration: 0.2 }}
                                             >
-                                                {item.label}
+                                                <TranslatedText>{item.label}</TranslatedText>
                                             </motion.span>
                                         )}
                                     </AnimatePresence>
@@ -173,7 +175,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                                             exit={{ opacity: 0, x: -10 }}
                                             transition={{ duration: 0.2 }}
                                         >
-                                            Logout
+                                            <TranslatedText>Logout</TranslatedText>
                                         </motion.span>
                                     )}
                                 </AnimatePresence>
@@ -197,6 +199,13 @@ function Sidebar({ isOpen, setIsOpen }) {
                                 <span className="user-email">{user.email}</span>
                             </div>
                         </motion.div>
+                    )}
+
+                    {/* Language Selector */}
+                    {isOpen && (
+                        <div style={{ padding: '12px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                            <LanguageSelector />
+                        </div>
                     )}
                 </div>
             </motion.aside>

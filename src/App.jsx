@@ -1,6 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AnimatePresence } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
+import { LanguageProvider } from './context/LanguageContext';
 import { ProtectedRoute, ProfileRequiredRoute, PublicOnlyRoute } from './components/RouteGuards';
 import LandingPage from './pages/LandingPage';
 import SignUpPage from './pages/SignUpPage';
@@ -30,63 +31,65 @@ import './index.css';
 function App() {
     return (
         <Router>
-            <AuthProvider>
-                <div className="app">
-                    <Navbar />
-                    <ChatBot />
-                    <AnimatePresence mode="wait">
-                        <Routes>
-                            {/* Public Routes */}
-                            <Route path="/" element={<LandingPage />} />
+            <LanguageProvider>
+                <AuthProvider>
+                    <div className="app">
+                        <Navbar />
+                        <ChatBot />
+                        <AnimatePresence mode="wait">
+                            <Routes>
+                                {/* Public Routes */}
+                                <Route path="/" element={<LandingPage />} />
 
-                            {/* Auth Routes - redirect if already logged in */}
-                            <Route path="/signup" element={
-                                <PublicOnlyRoute>
-                                    <SignUpPage />
-                                </PublicOnlyRoute>
-                            } />
-                            <Route path="/login" element={
-                                <PublicOnlyRoute>
-                                    <LoginPage />
-                                </PublicOnlyRoute>
-                            } />
+                                {/* Auth Routes - redirect if already logged in */}
+                                <Route path="/signup" element={
+                                    <PublicOnlyRoute>
+                                        <SignUpPage />
+                                    </PublicOnlyRoute>
+                                } />
+                                <Route path="/login" element={
+                                    <PublicOnlyRoute>
+                                        <LoginPage />
+                                    </PublicOnlyRoute>
+                                } />
 
-                            {/* Profile Completion (part of signup flow) */}
-                            <Route path="/academic-profile" element={<AcademicProfilePage />} />
+                                {/* Profile Completion (part of signup flow) */}
+                                <Route path="/academic-profile" element={<AcademicProfilePage />} />
 
-                            {/* Dashboard */}
-                            <Route path="/dashboard" element={<SmartDashboard />} />
+                                {/* Dashboard */}
+                                <Route path="/dashboard" element={<SmartDashboard />} />
 
-                            {/* AI Features */}
-                            <Route path="/ai-chat" element={<AIChatPage />} />
-                            <Route path="/ai-result" element={<AICareerResultPage />} />
-                            <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
-                            <Route path="/education" element={<HigherStudiesPage />} />
-                            <Route path="/courses" element={<CoursesPage />} />
-                            <Route path="/jobs" element={<JobsPage />} />
-                            <Route path="/career-quiz" element={<CareerQuizPage />} />
-                            <Route path="/college-predictor" element={<CollegePredictorPage />} />
-                            <Route path="/goal-tracker" element={<GoalTrackerPage />} />
-                            <Route path="/mock-interview" element={<MockInterviewPage />} />
-                            <Route path="/skills-gap" element={<SkillsGapPage />} />
-                            <Route path="/mentors" element={<MentorProfilesPage />} />
-                            <Route path="/market-trends" element={<MarketTrendsPage />} />
+                                {/* AI Features */}
+                                <Route path="/ai-chat" element={<AIChatPage />} />
+                                <Route path="/ai-result" element={<AICareerResultPage />} />
+                                <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
+                                <Route path="/education" element={<HigherStudiesPage />} />
+                                <Route path="/courses" element={<CoursesPage />} />
+                                <Route path="/jobs" element={<JobsPage />} />
+                                <Route path="/career-quiz" element={<CareerQuizPage />} />
+                                <Route path="/college-predictor" element={<CollegePredictorPage />} />
+                                <Route path="/goal-tracker" element={<GoalTrackerPage />} />
+                                <Route path="/mock-interview" element={<MockInterviewPage />} />
+                                <Route path="/skills-gap" element={<SkillsGapPage />} />
+                                <Route path="/mentors" element={<MentorProfilesPage />} />
+                                <Route path="/market-trends" element={<MarketTrendsPage />} />
 
-                            {/* Account & Settings */}
-                            <Route path="/account" element={<MyAccountPage />} />
-                            <Route path="/settings" element={<SettingsPage />} />
-                            <Route path="/help" element={<HelpSupportPage />} />
+                                {/* Account & Settings */}
+                                <Route path="/account" element={<MyAccountPage />} />
+                                <Route path="/settings" element={<SettingsPage />} />
+                                <Route path="/help" element={<HelpSupportPage />} />
 
-                            {/* Legacy routes redirect to main dashboard */}
-                            <Route path="/dashboard/general" element={<Navigate to="/dashboard" replace />} />
-                            <Route path="/dashboard/full" element={<Navigate to="/dashboard" replace />} />
+                                {/* Legacy routes redirect to main dashboard */}
+                                <Route path="/dashboard/general" element={<Navigate to="/dashboard" replace />} />
+                                <Route path="/dashboard/full" element={<Navigate to="/dashboard" replace />} />
 
-                            {/* Catch all - redirect to dashboard if logged in, otherwise home */}
-                            <Route path="*" element={<Navigate to="/dashboard" replace />} />
-                        </Routes>
-                    </AnimatePresence>
-                </div>
-            </AuthProvider>
+                                {/* Catch all - redirect to dashboard if logged in, otherwise home */}
+                                <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                            </Routes>
+                        </AnimatePresence>
+                    </div>
+                </AuthProvider>
+            </LanguageProvider>
         </Router>
     );
 }

@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Mic, MicOff, Video, RefreshCw, Play, MessageSquare, CheckCircle, AlertCircle, Sparkles, User, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './MockInterviewPage.css';
 
 const GEMINI_API_KEY = 'AIzaSyB5AxCCq2fZgdljffIh6z9ypFqctGo32Hk';
@@ -128,12 +129,12 @@ Provide feedback in JSON (ONLY JSON, no markdown):
                             style={{ textAlign: 'center', padding: '60px 40px', maxWidth: '500px', margin: '100px auto' }}
                         >
                             <Lock size={64} style={{ color: 'var(--orange-400)', marginBottom: '24px' }} />
-                            <h2>AI Mock Interview Locked</h2>
+                            <h2><TranslatedText>AI Mock Interview Locked</TranslatedText></h2>
                             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
-                                Complete your academic profile to unlock AI Mock Interview and practice for your dream job.
+                                <TranslatedText>Complete your academic profile to unlock AI Mock Interview and practice for your dream job.</TranslatedText>
                             </p>
                             <button className="btn btn-primary" onClick={() => navigate('/academic-profile')}>
-                                Complete Profile
+                                <TranslatedText>Complete Profile</TranslatedText>
                             </button>
                         </motion.div>
                     </div>
@@ -151,50 +152,50 @@ Provide feedback in JSON (ONLY JSON, no markdown):
                         <div className="header-content">
                             <div className="header-icon"><Video size={28} /></div>
                             <div>
-                                <h1>AI Mock Interview</h1>
-                                <p>Practice interviews with AI feedback</p>
+                                <h1><TranslatedText>AI Mock Interview</TranslatedText></h1>
+                                <p><TranslatedText>Practice interviews with AI feedback</TranslatedText></p>
                             </div>
                         </div>
                     </motion.div>
 
                     {!isInterviewing ? (
                         <motion.div className="setup-card glass-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                            <h2>Start Your Mock Interview</h2>
+                            <h2><TranslatedText>Start Your Mock Interview</TranslatedText></h2>
                             <div className="setup-form">
                                 <div className="form-group">
-                                    <label>Target Role</label>
+                                    <label><TranslatedText>Target Role</TranslatedText></label>
                                     <select value={role} onChange={e => setRole(e.target.value)}>
-                                        <option value="">Select role...</option>
-                                        {interviewRoles.map(r => <option key={r} value={r}>{r}</option>)}
+                                        <option value=""><TranslatedText>Select role...</TranslatedText></option>
+                                        {interviewRoles.map(r => <option key={r} value={r}><TranslatedText>{r}</TranslatedText></option>)}
                                     </select>
                                 </div>
                                 <div className="form-group">
-                                    <label>Experience Level</label>
+                                    <label><TranslatedText>Experience Level</TranslatedText></label>
                                     <select value={experience} onChange={e => setExperience(e.target.value)}>
-                                        <option value="fresher">Fresher (0-1 yr)</option>
-                                        <option value="junior">Junior (1-3 yrs)</option>
-                                        <option value="mid">Mid (3-5 yrs)</option>
-                                        <option value="senior">Senior (5+ yrs)</option>
+                                        <option value="fresher"><TranslatedText>Fresher (0-1 yr)</TranslatedText></option>
+                                        <option value="junior"><TranslatedText>Junior (1-3 yrs)</TranslatedText></option>
+                                        <option value="mid"><TranslatedText>Mid (3-5 yrs)</TranslatedText></option>
+                                        <option value="senior"><TranslatedText>Senior (5+ yrs)</TranslatedText></option>
                                     </select>
                                 </div>
                                 <button className="btn btn-primary btn-lg" onClick={startInterview} disabled={!role}>
-                                    <Play size={18} /> Start Interview
+                                    <Play size={18} /> <TranslatedText>Start Interview</TranslatedText>
                                 </button>
                             </div>
-                            {score > 0 && <div className="final-score">Last Score: {score}/50</div>}
+                            {score > 0 && <div className="final-score"><TranslatedText>Last Score</TranslatedText>: {score}/50</div>}
                         </motion.div>
                     ) : (
                         <div className="interview-session">
                             <div className="interview-header glass-card">
-                                <span>Question {questionNumber} of 5</span>
-                                <span className="score-badge">Score: {score}</span>
-                                <button className="btn btn-outline btn-sm" onClick={endInterview}>End Interview</button>
+                                <span><TranslatedText>Question</TranslatedText> {questionNumber} <TranslatedText>of</TranslatedText> 5</span>
+                                <span className="score-badge"><TranslatedText>Score</TranslatedText>: {score}</span>
+                                <button className="btn btn-outline btn-sm" onClick={endInterview}><TranslatedText>End Interview</TranslatedText></button>
                             </div>
 
                             <motion.div className="question-card glass-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                                 <div className="interviewer-avatar"><User size={24} /></div>
                                 <div className="question-text">
-                                    {isLoading && !currentQuestion ? 'Thinking...' : currentQuestion}
+                                    {isLoading && !currentQuestion ? <TranslatedText>Thinking...</TranslatedText> : <TranslatedText>{currentQuestion}</TranslatedText>}
                                 </div>
                             </motion.div>
 
@@ -207,28 +208,28 @@ Provide feedback in JSON (ONLY JSON, no markdown):
                                         rows={5}
                                     />
                                     <button className="btn btn-primary" onClick={submitAnswer} disabled={isLoading || !userAnswer.trim()}>
-                                        {isLoading ? <><RefreshCw size={16} className="spinning" /> Analyzing...</> : <><MessageSquare size={16} /> Submit Answer</>}
+                                        {isLoading ? <><RefreshCw size={16} className="spinning" /> <TranslatedText>Analyzing...</TranslatedText></> : <><MessageSquare size={16} /> <TranslatedText>Submit Answer</TranslatedText></>}
                                     </button>
                                 </div>
                             ) : (
                                 <motion.div className="feedback-card glass-card" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
                                     <div className="feedback-score">
-                                        <span className="score-label">Score</span>
+                                        <span className="score-label"><TranslatedText>Score</TranslatedText></span>
                                         <span className="score-value">{feedback.score}/10</span>
                                     </div>
                                     <div className="feedback-section">
-                                        <h4><CheckCircle size={16} /> Strengths</h4>
-                                        <ul>{feedback.strengths?.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                                        <h4><CheckCircle size={16} /> <TranslatedText>Strengths</TranslatedText></h4>
+                                        <ul>{feedback.strengths?.map((s, i) => <li key={i}><TranslatedText>{s}</TranslatedText></li>)}</ul>
                                     </div>
                                     <div className="feedback-section">
-                                        <h4><AlertCircle size={16} /> Areas to Improve</h4>
-                                        <ul>{feedback.improvements?.map((s, i) => <li key={i}>{s}</li>)}</ul>
+                                        <h4><AlertCircle size={16} /> <TranslatedText>Areas to Improve</TranslatedText></h4>
+                                        <ul>{feedback.improvements?.map((s, i) => <li key={i}><TranslatedText>{s}</TranslatedText></li>)}</ul>
                                     </div>
                                     <div className="feedback-tip">
-                                        <Sparkles size={16} /> <strong>Pro Tip:</strong> {feedback.tip}
+                                        <Sparkles size={16} /> <strong><TranslatedText>Pro Tip</TranslatedText>:</strong> <TranslatedText>{feedback.tip}</TranslatedText>
                                     </div>
                                     <button className="btn btn-primary" onClick={nextQuestion}>
-                                        {questionNumber < 5 ? 'Next Question' : 'Finish Interview'}
+                                        {questionNumber < 5 ? <TranslatedText>Next Question</TranslatedText> : <TranslatedText>Finish Interview</TranslatedText>}
                                     </button>
                                 </motion.div>
                             )}

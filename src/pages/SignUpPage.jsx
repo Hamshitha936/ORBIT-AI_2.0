@@ -6,6 +6,7 @@ import {
     Check, School, FlaskConical, Cpu, Lock, Eye, EyeOff
 } from 'lucide-react';
 import { signup, login } from '../services/authService';
+import TranslatedText from '../components/TranslatedText';
 import './SignUpPage.css';
 
 const educationLevels = [
@@ -96,21 +97,21 @@ function SignUpPage() {
                             </div>
                         </div>
 
-                        <h2>Welcome to ORBIT AI</h2>
-                        <p>Your personalized career navigation journey begins here.</p>
+                        <h2><TranslatedText>Welcome to ORBIT AI</TranslatedText></h2>
+                        <p><TranslatedText>Your personalized career navigation journey begins here.</TranslatedText></p>
 
                         <div className="visual-features">
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Personalized Roadmaps</span>
+                                <span><TranslatedText>Personalized Roadmaps</TranslatedText></span>
                             </div>
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Real-time Adaptation</span>
+                                <span><TranslatedText>Real-time Adaptation</TranslatedText></span>
                             </div>
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Market Intelligence</span>
+                                <span><TranslatedText>Market Intelligence</TranslatedText></span>
                             </div>
                         </div>
                     </div>
@@ -129,11 +130,11 @@ function SignUpPage() {
                             <div className="step-line"></div>
                             <div className="step-dot">2</div>
                         </div>
-                        <span className="step-label">Step 1 of 2: Basic Profile</span>
+                        <span className="step-label"><TranslatedText>Step 1 of 2: Basic Profile</TranslatedText></span>
                     </div>
 
-                    <h3>Let's Get Started ✨</h3>
-                    <p className="form-subtitle">Tell us about yourself so we can personalize your career navigation</p>
+                    <h3><TranslatedText>Let's Get Started</TranslatedText> ✨</h3>
+                    <p className="form-subtitle"><TranslatedText>Tell us about yourself so we can personalize your career navigation</TranslatedText></p>
 
                     {error && (
                         <motion.div
@@ -150,7 +151,7 @@ function SignUpPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <User size={16} />
-                                Full Name
+                                <TranslatedText>Full Name</TranslatedText>
                             </label>
                             <input
                                 type="text"
@@ -167,7 +168,7 @@ function SignUpPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <Mail size={16} />
-                                Email Address
+                                <TranslatedText>Email Address</TranslatedText>
                             </label>
                             <input
                                 type="email"
@@ -184,8 +185,8 @@ function SignUpPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <Lock size={16} />
-                                Password
-                                <span className="label-hint">(min 6 characters)</span>
+                                <TranslatedText>Password</TranslatedText>
+                                <span className="label-hint">(<TranslatedText>min 6 characters</TranslatedText>)</span>
                             </label>
                             <div className="password-input-wrapper">
                                 <input
@@ -212,7 +213,7 @@ function SignUpPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <GraduationCap size={16} />
-                                Education Level
+                                <TranslatedText>Education Level</TranslatedText>
                             </label>
                             <div className="education-options">
                                 {educationLevels.map((level) => (
@@ -225,8 +226,8 @@ function SignUpPage() {
                                     >
                                         <div className="option-icon">{level.icon}</div>
                                         <div className="option-info">
-                                            <span className="option-label">{level.label}</span>
-                                            <span className="option-desc">{level.description}</span>
+                                            <span className="option-label"><TranslatedText>{level.label}</TranslatedText></span>
+                                            <span className="option-desc"><TranslatedText>{level.description}</TranslatedText></span>
                                         </div>
                                         {formData.educationLevel === level.id && (
                                             <div className="option-check"><Check size={16} /></div>
@@ -240,8 +241,8 @@ function SignUpPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <Sparkles size={16} />
-                                Areas of Interest
-                                <span className="label-hint">(Select all that apply)</span>
+                                <TranslatedText>Areas of Interest</TranslatedText>
+                                <span className="label-hint">(<TranslatedText>Select all that apply</TranslatedText>)</span>
                             </label>
                             <div className="interests-grid">
                                 {interestOptions.map((interest) => (
@@ -253,7 +254,7 @@ function SignUpPage() {
                                         disabled={isLoading}
                                     >
                                         {formData.interests.includes(interest) && <Check size={14} />}
-                                        {interest}
+                                        <TranslatedText>{interest}</TranslatedText>
                                     </button>
                                 ))}
                             </div>
@@ -263,8 +264,8 @@ function SignUpPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <Target size={16} />
-                                Career Goal
-                                <span className="label-hint">(Optional)</span>
+                                <TranslatedText>Career Goal</TranslatedText>
+                                <span className="label-hint">(<TranslatedText>Optional</TranslatedText>)</span>
                             </label>
                             <input
                                 type="text"
@@ -277,7 +278,7 @@ function SignUpPage() {
                         </div>
 
                         <div className="form-helper">
-                            <p>🔒 Your data helps us create a personalized career roadmap. We never share your information.</p>
+                            <p>🔒 <TranslatedText>Your data helps us create a personalized career roadmap. We never share your information.</TranslatedText></p>
                         </div>
 
                         <button
@@ -288,11 +289,11 @@ function SignUpPage() {
                             {isLoading ? (
                                 <>
                                     <span className="loading-spinner"></span>
-                                    Creating Account...
+                                    <TranslatedText>Creating Account...</TranslatedText>
                                 </>
                             ) : (
                                 <>
-                                    Continue to Academic Profile
+                                    <TranslatedText>Continue to Academic Profile</TranslatedText>
                                     <ArrowRight size={20} />
                                 </>
                             )}
@@ -300,7 +301,7 @@ function SignUpPage() {
                     </form>
 
                     <div className="form-footer">
-                        <p>Already have an account? <Link to="/login">Sign In</Link></p>
+                        <p><TranslatedText>Already have an account?</TranslatedText> <Link to="/login"><TranslatedText>Sign In</TranslatedText></Link></p>
                     </div>
                 </motion.div>
             </div>
@@ -309,4 +310,3 @@ function SignUpPage() {
 }
 
 export default SignUpPage;
-

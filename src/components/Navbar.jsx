@@ -3,6 +3,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Home, UserPlus, LogIn, LayoutDashboard, LogOut, User } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import LanguageSelector from './LanguageSelector';
+import TranslatedText from './TranslatedText';
 import './Navbar.css';
 
 function Navbar() {
@@ -41,13 +43,14 @@ function Navbar() {
                     </Link>
 
                     <div className="navbar-actions">
+                        <LanguageSelector />
                         <Link to="/login" className="btn btn-outline btn-sm">
                             <LogIn size={16} />
-                            Login
+                            <TranslatedText>Login</TranslatedText>
                         </Link>
                         <Link to="/signup" className="btn btn-primary btn-sm">
                             <UserPlus size={16} />
-                            Sign Up
+                            <TranslatedText>Sign Up</TranslatedText>
                         </Link>
                     </div>
                 </div>
@@ -70,3 +73,4 @@ function Navbar() {
 }
 
 export default Navbar;
+

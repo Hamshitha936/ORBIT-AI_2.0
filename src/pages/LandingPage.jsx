@@ -4,6 +4,7 @@ import {
     Orbit, Network, GitBranch, RefreshCw, ArrowRight,
     Map, Sparkles, Target, GraduationCap, FlaskConical, Cpu, BookOpen
 } from 'lucide-react';
+import TranslatedText from '../components/TranslatedText';
 import './LandingPage.css';
 
 const features = [
@@ -69,30 +70,28 @@ function LandingPage() {
                             <h1 className="brand-name">ORBIT <span className="gradient-text">AI</span></h1>
                             <p className="brand-full-name">
                                 <BookOpen size={16} />
-                                Optimized Routing for Building Individual Talent
+                                <TranslatedText>Optimized Routing for Building Individual Talent</TranslatedText>
                             </p>
                         </div>
 
                         <h2 className="tagline">
-                            Navigate Your Career
+                            <TranslatedText>Navigate Your Career</TranslatedText>
                             <br />
-                            <span className="highlight-orange">Like a GPS, Not a Guess</span>
+                            <span className="highlight-orange"><TranslatedText>Like a GPS, Not a Guess</TranslatedText></span>
                         </h2>
 
                         <p className="hero-description">
-                            ORBIT AI treats career planning as a navigation problem. We map the
-                            route from your education and skills to your dream career—with
-                            real-time adaptation when obstacles arise.
+                            <TranslatedText>ORBIT AI treats career planning as a navigation problem. We map the route from your education and skills to your dream career—with real-time adaptation when obstacles arise.</TranslatedText>
                         </p>
 
                         <div className="hero-actions">
                             <Link to="/signup" className="btn btn-primary btn-lg">
-                                Get Started
+                                <TranslatedText>Get Started</TranslatedText>
                                 <ArrowRight size={20} />
                             </Link>
                             <Link to="/limited-access" className="btn btn-secondary btn-lg">
                                 <Map size={20} />
-                                Explore Career Map
+                                <TranslatedText>Explore Career Map</TranslatedText>
                             </Link>
                         </div>
                     </motion.div>
@@ -106,15 +105,15 @@ function LandingPage() {
                         <div className="orbit-visualization">
                             <div className="orbit-center">
                                 <Target size={28} />
-                                <span>Your Goal</span>
+                                <span><TranslatedText>Your Goal</TranslatedText></span>
                             </div>
                             <div className="orbit-ring ring-1">
-                                <div className="orbit-node node-1">Education</div>
-                                <div className="orbit-node node-2">Skills</div>
+                                <div className="orbit-node node-1"><TranslatedText>Education</TranslatedText></div>
+                                <div className="orbit-node node-2"><TranslatedText>Skills</TranslatedText></div>
                             </div>
                             <div className="orbit-ring ring-2">
-                                <div className="orbit-node node-3">Routes</div>
-                                <div className="orbit-node node-4">Careers</div>
+                                <div className="orbit-node node-3"><TranslatedText>Routes</TranslatedText></div>
+                                <div className="orbit-node node-4"><TranslatedText>Careers</TranslatedText></div>
                             </div>
                         </div>
                     </motion.div>
@@ -125,8 +124,8 @@ function LandingPage() {
             <section className="user-types-section">
                 <div className="container">
                     <div className="section-intro">
-                        <span className="section-tag">For Every Student</span>
-                        <p>Education-centric career navigation, not corporate HR</p>
+                        <span className="section-tag"><TranslatedText>For Every Student</TranslatedText></span>
+                        <p><TranslatedText>Education-centric career navigation, not corporate HR</TranslatedText></p>
                     </div>
                     <div className="user-types-grid">
                         {userTypes.map((type, index) => (
@@ -139,8 +138,8 @@ function LandingPage() {
                                 viewport={{ once: true }}
                             >
                                 <div className="user-type-icon">{type.icon}</div>
-                                <h4>{type.title}</h4>
-                                <p>{type.description}</p>
+                                <h4><TranslatedText>{type.title}</TranslatedText></h4>
+                                <p><TranslatedText>{type.description}</TranslatedText></p>
                             </motion.div>
                         ))}
                     </div>
@@ -151,9 +150,9 @@ function LandingPage() {
             <section className="features-section">
                 <div className="container">
                     <div className="section-header">
-                        <span className="section-tag">Core Intelligence</span>
-                        <h2>How ORBIT AI Navigates Your Future</h2>
-                        <p>Three engines working together—understanding, simulation, and adaptation</p>
+                        <span className="section-tag"><TranslatedText>Core Intelligence</TranslatedText></span>
+                        <h2><TranslatedText>How ORBIT AI Navigates Your Future</TranslatedText></h2>
+                        <p><TranslatedText>Three engines working together—understanding, simulation, and adaptation</TranslatedText></p>
                     </div>
 
                     <div className="features-grid">
@@ -168,10 +167,10 @@ function LandingPage() {
                             >
                                 <div className="feature-header">
                                     <div className="feature-icon">{feature.icon}</div>
-                                    <span className="feature-tag">{feature.tag}</span>
+                                    <span className="feature-tag"><TranslatedText>{feature.tag}</TranslatedText></span>
                                 </div>
-                                <h3>{feature.title}</h3>
-                                <p>{feature.description}</p>
+                                <h3><TranslatedText>{feature.title}</TranslatedText></h3>
+                                <p><TranslatedText>{feature.description}</TranslatedText></p>
                             </motion.div>
                         ))}
                     </div>
@@ -190,35 +189,33 @@ function LandingPage() {
                     >
                         <div className="concept-visual">
                             <div className="concept-node start">
-                                <span>Start</span>
-                                <small>Your Education & Skills</small>
+                                <span><TranslatedText>Start</TranslatedText></span>
+                                <small><TranslatedText>Your Education & Skills</TranslatedText></small>
                             </div>
                             <div className="concept-path">
                                 <div className="path-arrow"></div>
-                                <span className="path-label">Route (Roadmap)</span>
+                                <span className="path-label"><TranslatedText>Route (Roadmap)</TranslatedText></span>
                             </div>
                             <div className="concept-node obstacle">
-                                <span>Obstacle</span>
-                                <small>Setbacks & Gaps</small>
+                                <span><TranslatedText>Obstacle</TranslatedText></span>
+                                <small><TranslatedText>Setbacks & Gaps</TranslatedText></small>
                             </div>
                             <div className="concept-reroute">
                                 <RefreshCw size={16} />
-                                <span>Re-route</span>
+                                <span><TranslatedText>Re-route</TranslatedText></span>
                             </div>
                             <div className="concept-path">
                                 <div className="path-arrow"></div>
                             </div>
                             <div className="concept-node goal">
-                                <span>Goal</span>
-                                <small>Career Destination</small>
+                                <span><TranslatedText>Goal</TranslatedText></span>
+                                <small><TranslatedText>Career Destination</TranslatedText></small>
                             </div>
                         </div>
                         <div className="concept-text">
-                            <h3>Career as Navigation</h3>
+                            <h3><TranslatedText>Career as Navigation</TranslatedText></h3>
                             <p>
-                                Just like GPS recalculates when you miss a turn, ORBIT AI finds
-                                alternative routes when you face academic setbacks or skill gaps.
-                                Every obstacle becomes a detour, not a dead end.
+                                <TranslatedText>Just like GPS recalculates when you miss a turn, ORBIT AI finds alternative routes when you face academic setbacks or skill gaps. Every obstacle becomes a detour, not a dead end.</TranslatedText>
                             </p>
                         </div>
                     </motion.div>
@@ -236,12 +233,12 @@ function LandingPage() {
                         viewport={{ once: true }}
                     >
                         <div className="cta-content">
-                            <h2>Ready to Chart Your Course?</h2>
-                            <p>Start your intelligent career navigation journey today</p>
+                            <h2><TranslatedText>Ready to Chart Your Course?</TranslatedText></h2>
+                            <p><TranslatedText>Start your intelligent career navigation journey today</TranslatedText></p>
                         </div>
                         <div className="cta-actions">
                             <Link to="/signup" className="btn btn-primary btn-lg">
-                                Get Started
+                                <TranslatedText>Get Started</TranslatedText>
                                 <ArrowRight size={20} />
                             </Link>
                         </div>
@@ -253,8 +250,8 @@ function LandingPage() {
             <footer className="landing-footer">
                 <div className="container">
                     <p>
-                        <span className="simulated-badge">Hackathon Prototype</span>
-                        ORBIT AI is a concept demonstration. All data is simulated for preview purposes.
+                        <span className="simulated-badge"><TranslatedText>Hackathon Prototype</TranslatedText></span>
+                        <TranslatedText>ORBIT AI is a concept demonstration. All data is simulated for preview purposes.</TranslatedText>
                     </p>
                 </div>
             </footer>
@@ -263,3 +260,4 @@ function LandingPage() {
 }
 
 export default LandingPage;
+

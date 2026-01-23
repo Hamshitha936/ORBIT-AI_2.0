@@ -49,6 +49,9 @@
   --text-muted: #6b7a9a;
   --text-dark: #1a2340;
 
+  /* Multi-language Font Stack (Support for Tamil, Hindi, Telugu) */
+  --font-family-base: 'Inter', 'Noto Sans Tamil', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Latha', 'Gautami', 'Mangal', system-ui, -apple-system, sans-serif;
+
   /* Surface Colors */
   --surface-dark: rgba(16, 22, 41, 0.95);
   --surface-card: rgba(26, 35, 64, 0.8);

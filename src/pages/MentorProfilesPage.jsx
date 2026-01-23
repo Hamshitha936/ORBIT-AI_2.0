@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { Users, Star, Briefcase, MapPin, Clock, MessageCircle, Award, Filter, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './MentorProfilesPage.css';
 
 const mentorsData = [
@@ -126,12 +127,12 @@ function MentorProfilesPage() {
                             style={{ textAlign: 'center', padding: '60px 40px', maxWidth: '500px' }}
                         >
                             <Lock size={64} style={{ color: 'var(--orange-400)', marginBottom: '24px' }} />
-                            <h2>Mentors Locked</h2>
+                            <h2><TranslatedText>Mentors Locked</TranslatedText></h2>
                             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
-                                Complete your academic profile to connect with industry mentors and get personalized guidance.
+                                <TranslatedText>Complete your academic profile to connect with industry mentors and get personalized guidance.</TranslatedText>
                             </p>
                             <button className="btn btn-primary" onClick={() => navigate('/academic-profile')}>
-                                Complete Profile
+                                <TranslatedText>Complete Profile</TranslatedText>
                             </button>
                         </motion.div>
                     </div>
@@ -152,8 +153,8 @@ function MentorProfilesPage() {
                     <div className="header-content">
                         <Users size={32} className="header-icon" />
                         <div>
-                            <h1>Find Your Mentor</h1>
-                            <p>Connect with industry experts to guide your career journey</p>
+                            <h1><TranslatedText>Find Your Mentor</TranslatedText></h1>
+                            <p><TranslatedText>Connect with industry experts to guide your career journey</TranslatedText></p>
                         </div>
                     </div>
                 </motion.div>
@@ -161,14 +162,14 @@ function MentorProfilesPage() {
                 {/* Category Filter */}
                 <div className="category-filter glass-card">
                     <Filter size={18} />
-                    <span>Filter by:</span>
+                    <span><TranslatedText>Filter by</TranslatedText>:</span>
                     {categories.map(cat => (
                         <button
                             key={cat}
                             className={`filter-btn ${selectedCategory === cat ? 'active' : ''}`}
                             onClick={() => setSelectedCategory(cat)}
                         >
-                            {cat}
+                            <TranslatedText>{cat}</TranslatedText>
                         </button>
                     ))}
                 </div>
@@ -187,12 +188,12 @@ function MentorProfilesPage() {
                             <div className="mentor-header">
                                 <img src={mentor.image} alt={mentor.name} className="mentor-avatar" />
                                 <span className={`availability ${mentor.availability.toLowerCase()}`}>
-                                    {mentor.availability}
+                                    <TranslatedText>{mentor.availability}</TranslatedText>
                                 </span>
                             </div>
                             <div className="mentor-info">
                                 <h3>{mentor.name}</h3>
-                                <p className="mentor-title">{mentor.title}</p>
+                                <p className="mentor-title"><TranslatedText>{mentor.title}</TranslatedText></p>
                                 <p className="mentor-company">
                                     <Briefcase size={14} /> {mentor.company}
                                 </p>
@@ -202,7 +203,7 @@ function MentorProfilesPage() {
                             </div>
                             <div className="mentor-expertise">
                                 {mentor.expertise.map(skill => (
-                                    <span key={skill} className="skill-tag">{skill}</span>
+                                    <span key={skill} className="skill-tag"><TranslatedText>{skill}</TranslatedText></span>
                                 ))}
                             </div>
                             <div className="mentor-stats">
@@ -212,7 +213,7 @@ function MentorProfilesPage() {
                                 </div>
                                 <div className="stat">
                                     <MessageCircle size={16} />
-                                    <span>{mentor.reviews} reviews</span>
+                                    <span>{mentor.reviews} <TranslatedText>reviews</TranslatedText></span>
                                 </div>
                                 <div className="stat">
                                     <Clock size={16} />
@@ -220,7 +221,7 @@ function MentorProfilesPage() {
                                 </div>
                             </div>
                             <button className="connect-btn btn-primary">
-                                Connect with Mentor
+                                <TranslatedText>Connect with Mentor</TranslatedText>
                             </button>
                         </motion.div>
                     ))}
@@ -240,34 +241,34 @@ function MentorProfilesPage() {
                                 <img src={selectedMentor.image} alt={selectedMentor.name} />
                                 <div>
                                     <h2>{selectedMentor.name}</h2>
-                                    <p className="title">{selectedMentor.title} at {selectedMentor.company}</p>
+                                    <p className="title"><TranslatedText>{selectedMentor.title}</TranslatedText> <TranslatedText>at</TranslatedText> {selectedMentor.company}</p>
                                     <div className="rating">
                                         <Star size={18} className="star-icon" />
-                                        <span>{selectedMentor.rating} ({selectedMentor.reviews} reviews)</span>
+                                        <span>{selectedMentor.rating} ({selectedMentor.reviews} <TranslatedText>reviews</TranslatedText>)</span>
                                     </div>
                                 </div>
                             </div>
                             <div className="modal-body">
                                 <div className="section">
-                                    <h4><Award size={18} /> About</h4>
-                                    <p>{selectedMentor.bio}</p>
+                                    <h4><Award size={18} /> <TranslatedText>About</TranslatedText></h4>
+                                    <p><TranslatedText>{selectedMentor.bio}</TranslatedText></p>
                                 </div>
                                 <div className="section">
-                                    <h4><Briefcase size={18} /> Expertise</h4>
+                                    <h4><Briefcase size={18} /> <TranslatedText>Expertise</TranslatedText></h4>
                                     <div className="expertise-tags">
                                         {selectedMentor.expertise.map(skill => (
-                                            <span key={skill} className="skill-tag">{skill}</span>
+                                            <span key={skill} className="skill-tag"><TranslatedText>{skill}</TranslatedText></span>
                                         ))}
                                     </div>
                                 </div>
                                 <div className="section">
-                                    <h4><Clock size={18} /> Experience</h4>
-                                    <p>{selectedMentor.experience} in the industry</p>
+                                    <h4><Clock size={18} /> <TranslatedText>Experience</TranslatedText></h4>
+                                    <p>{selectedMentor.experience} <TranslatedText>in the industry</TranslatedText></p>
                                 </div>
                             </div>
                             <div className="modal-actions">
-                                <button className="btn-primary">Schedule a Session</button>
-                                <button className="btn-secondary">Send Message</button>
+                                <button className="btn-primary"><TranslatedText>Schedule a Session</TranslatedText></button>
+                                <button className="btn-secondary"><TranslatedText>Send Message</TranslatedText></button>
                             </div>
                         </motion.div>
                     </div>

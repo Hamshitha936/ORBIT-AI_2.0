@@ -3,6 +3,7 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Lock, LogIn, Check, Eye, EyeOff, User } from 'lucide-react';
 import { login } from '../services/authService';
+import TranslatedText from '../components/TranslatedText';
 import './LoginPage.css';
 
 // Social login icons as SVG components
@@ -79,21 +80,21 @@ function LoginPage() {
                             </div>
                         </div>
 
-                        <h2>Welcome Back!</h2>
-                        <p>Continue your career navigation journey with ORBIT AI.</p>
+                        <h2><TranslatedText>Welcome Back!</TranslatedText></h2>
+                        <p><TranslatedText>Continue your career navigation journey with ORBIT AI.</TranslatedText></p>
 
                         <div className="visual-features">
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Personalized Roadmaps</span>
+                                <span><TranslatedText>Personalized Roadmaps</TranslatedText></span>
                             </div>
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Real-time Adaptation</span>
+                                <span><TranslatedText>Real-time Adaptation</TranslatedText></span>
                             </div>
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Market Intelligence</span>
+                                <span><TranslatedText>Market Intelligence</TranslatedText></span>
                             </div>
                         </div>
                     </div>
@@ -106,8 +107,8 @@ function LoginPage() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
                 >
-                    <h3>Sign In to Your Account ✨</h3>
-                    <p className="form-subtitle">Enter your credentials to access your career dashboard</p>
+                    <h3><TranslatedText>Sign In to Your Account</TranslatedText> ✨</h3>
+                    <p className="form-subtitle"><TranslatedText>Enter your credentials to access your career dashboard</TranslatedText></p>
 
                     {error && (
                         <motion.div
@@ -127,7 +128,7 @@ function LoginPage() {
                             onClick={() => handleSocialLogin('Google')}
                         >
                             <GoogleIcon />
-                            <span>Continue with Google</span>
+                            <span><TranslatedText>Continue with Google</TranslatedText></span>
                         </button>
                         <div className="social-row">
                             <button
@@ -150,7 +151,7 @@ function LoginPage() {
                     </div>
 
                     <div className="divider">
-                        <span>or continue with email</span>
+                        <span><TranslatedText>or continue with email</TranslatedText></span>
                     </div>
 
                     <form onSubmit={handleSubmit}>
@@ -158,7 +159,7 @@ function LoginPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <Mail size={16} />
-                                Email Address
+                                <TranslatedText>Email Address</TranslatedText>
                             </label>
                             <input
                                 type="email"
@@ -175,7 +176,7 @@ function LoginPage() {
                         <div className="form-group">
                             <label className="form-label">
                                 <Lock size={16} />
-                                Password
+                                <TranslatedText>Password</TranslatedText>
                             </label>
                             <div className="password-input-wrapper">
                                 <input
@@ -205,11 +206,11 @@ function LoginPage() {
                             {isLoading ? (
                                 <>
                                     <span className="loading-spinner"></span>
-                                    Signing In...
+                                    <TranslatedText>Signing In...</TranslatedText>
                                 </>
                             ) : (
                                 <>
-                                    Sign In
+                                    <TranslatedText>Sign In</TranslatedText>
                                     <LogIn size={20} />
                                 </>
                             )}
@@ -217,7 +218,7 @@ function LoginPage() {
                     </form>
 
                     <div className="form-footer">
-                        <p>Don't have an account? <Link to="/signup">Create Account</Link></p>
+                        <p><TranslatedText>Don't have an account?</TranslatedText> <Link to="/signup"><TranslatedText>Create Account</TranslatedText></Link></p>
                     </div>
                 </motion.div>
             </div>
@@ -226,3 +227,4 @@ function LoginPage() {
 }
 
 export default LoginPage;
+

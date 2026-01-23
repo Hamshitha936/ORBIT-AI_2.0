@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { LineChart, TrendingUp, TrendingDown, Briefcase, Users, DollarSign, MapPin, Loader, RefreshCw, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './MarketTrendsPage.css';
 
 const GEMINI_API_KEY = 'AIzaSyAYBPhO3Xm4-ml4My0g_Y0mk3qfFxhqJpM';
@@ -36,7 +37,7 @@ const staticTrendsData = {
         ]
     },
     'Healthcare': {
-        overview: "Healthcare industry is experiencing digital transformation with telemedicine and health-tech startups driving growth. Post-pandemic investments continue to fuel expansion.",
+        overview: "Healthcare industry is experiencing digital transformation with telemedicine and health-tech startups driving growth.",
         growth: "+12%",
         growthStatus: "positive",
         avgSalary: "₹8-18 LPA",
@@ -50,14 +51,10 @@ const staticTrendsData = {
             { title: "Biomedical Engineer", demand: "Medium", avgSalary: "₹9 LPA", growth: "+12%" }
         ],
         emergingSkills: ["Health Informatics", "Telemedicine", "AI Diagnostics", "EMR Systems", "Clinical Data Management"],
-        predictions: [
-            "Telemedicine adoption to double by end of year",
-            "AI-powered diagnostics will see 40% growth",
-            "Healthcare IT spending to increase significantly"
-        ]
+        predictions: ["Telemedicine adoption to double", "AI diagnostics will see 40% growth", "Healthcare IT spending increasing"]
     },
     'Finance': {
-        overview: "FinTech revolution is transforming traditional banking with digital payments and blockchain adoption leading the change. Investment in financial technology continues at record levels.",
+        overview: "FinTech revolution is transforming traditional banking with digital payments and blockchain adoption.",
         growth: "+18%",
         growthStatus: "positive",
         avgSalary: "₹10-30 LPA",
@@ -71,14 +68,10 @@ const staticTrendsData = {
             { title: "Quantitative Analyst", demand: "Medium", avgSalary: "₹20 LPA", growth: "+18%" }
         ],
         emergingSkills: ["Blockchain", "Python for Finance", "Risk Modeling", "RegTech", "Digital Payments"],
-        predictions: [
-            "Digital lending to grow 25% in the next year",
-            "Crypto regulations will open new job opportunities",
-            "ESG investing roles to see significant demand"
-        ]
+        predictions: ["Digital lending to grow 25%", "Crypto regulations opening jobs", "ESG investing demand rising"]
     },
     'E-commerce': {
-        overview: "E-commerce continues explosive growth with quick commerce and D2C brands expanding rapidly. Logistics and supply chain roles are in high demand.",
+        overview: "E-commerce continues explosive growth with quick commerce and D2C brands expanding rapidly.",
         growth: "+22%",
         growthStatus: "positive",
         avgSalary: "₹8-20 LPA",
@@ -92,14 +85,10 @@ const staticTrendsData = {
             { title: "Data Analyst", demand: "Medium", avgSalary: "₹9 LPA", growth: "+18%" }
         ],
         emergingSkills: ["Growth Hacking", "Supply Chain Analytics", "Conversion Optimization", "Performance Marketing", "Customer Analytics"],
-        predictions: [
-            "Quick commerce to create 50,000+ new jobs",
-            "D2C brands hiring to increase 35%",
-            "AI-powered personalization roles in demand"
-        ]
+        predictions: ["Quick commerce creating 50,000+ jobs", "D2C hiring to increase 35%", "AI personalization in demand"]
     },
     'Education': {
-        overview: "EdTech sector is stabilizing after rapid growth with focus on quality content and hybrid learning models. Skill-based learning platforms are gaining traction.",
+        overview: "EdTech sector is stabilizing with focus on quality content and hybrid learning models.",
         growth: "+10%",
         growthStatus: "positive",
         avgSalary: "₹6-15 LPA",
@@ -113,14 +102,10 @@ const staticTrendsData = {
             { title: "Academic Counselor", demand: "High", avgSalary: "₹5 LPA", growth: "+12%" }
         ],
         emergingSkills: ["LMS Platforms", "Video Production", "Gamification", "AI Tutoring", "Adaptive Learning"],
-        predictions: [
-            "Hybrid learning models to become standard",
-            "AI tutoring platforms to grow 40%",
-            "Corporate upskilling budgets increasing"
-        ]
+        predictions: ["Hybrid learning becoming standard", "AI tutoring platforms growing 40%", "Corporate upskilling increasing"]
     },
     'Manufacturing': {
-        overview: "Manufacturing sector is undergoing Industry 4.0 transformation with automation and IoT adoption. Make in India initiatives are driving new investments.",
+        overview: "Manufacturing sector undergoing Industry 4.0 transformation with automation and IoT adoption.",
         growth: "+8%",
         growthStatus: "positive",
         avgSalary: "₹6-18 LPA",
@@ -134,14 +119,10 @@ const staticTrendsData = {
             { title: "Production Manager", demand: "Medium", avgSalary: "₹15 LPA", growth: "+10%" }
         ],
         emergingSkills: ["Industry 4.0", "PLC Programming", "Robotics", "Six Sigma", "ERP Systems"],
-        predictions: [
-            "Smart factory investments to double",
-            "EV manufacturing jobs to surge",
-            "Automation roles to grow 30%"
-        ]
+        predictions: ["Smart factory investments doubling", "EV manufacturing jobs surging", "Automation roles growing 30%"]
     },
     'Consulting': {
-        overview: "Consulting sector sees strong demand for digital transformation and strategy roles. Big 4 and boutique firms are actively hiring for specialized practices.",
+        overview: "Consulting sector sees strong demand for digital transformation and strategy roles.",
         growth: "+14%",
         growthStatus: "positive",
         avgSalary: "₹12-35 LPA",
@@ -155,14 +136,10 @@ const staticTrendsData = {
             { title: "Business Analyst", demand: "Medium", avgSalary: "₹10 LPA", growth: "+15%" }
         ],
         emergingSkills: ["Digital Strategy", "Change Management", "Data Analytics", "Agile Consulting", "ESG Advisory"],
-        predictions: [
-            "ESG consulting to see 50% growth",
-            "AI consulting practices expanding rapidly",
-            "Remote consulting engagements increasing"
-        ]
+        predictions: ["ESG consulting seeing 50% growth", "AI consulting expanding rapidly", "Remote consulting increasing"]
     },
     'Media & Entertainment': {
-        overview: "OTT platforms and gaming industry are driving growth in media sector. Content creation and digital marketing roles are in high demand.",
+        overview: "OTT platforms and gaming industry are driving growth in media sector.",
         growth: "+20%",
         growthStatus: "positive",
         avgSalary: "₹6-20 LPA",
@@ -176,11 +153,7 @@ const staticTrendsData = {
             { title: "VFX Artist", demand: "Medium", avgSalary: "₹9 LPA", growth: "+18%" }
         ],
         emergingSkills: ["Video Production", "Unity/Unreal", "Motion Graphics", "Influencer Marketing", "AR/VR Content"],
-        predictions: [
-            "Gaming industry to create 30,000+ jobs",
-            "Short-form content roles to surge",
-            "Regional content demand increasing"
-        ]
+        predictions: ["Gaming creating 30,000+ jobs", "Short-form content roles surging", "Regional content demand increasing"]
     }
 };
 
@@ -196,7 +169,6 @@ function MarketTrendsPage() {
 
     const fetchTrends = async (industry) => {
         setLoading(true);
-        // First set static data immediately
         setTrends(staticTrendsData[industry] || staticTrendsData['Technology']);
         setLastUpdated(new Date());
         setIsAIData(false);
@@ -219,18 +191,10 @@ function MarketTrendsPage() {
     "openPositions": "X,XXX+",
     "topLocations": ["City1", "City2", "City3"],
     "hotRoles": [
-        {"title": "Role Name", "demand": "High/Medium", "avgSalary": "₹X LPA", "growth": "+X%"},
-        {"title": "Role Name", "demand": "High/Medium", "avgSalary": "₹X LPA", "growth": "+X%"},
-        {"title": "Role Name", "demand": "High/Medium", "avgSalary": "₹X LPA", "growth": "+X%"},
-        {"title": "Role Name", "demand": "High/Medium", "avgSalary": "₹X LPA", "growth": "+X%"},
         {"title": "Role Name", "demand": "High/Medium", "avgSalary": "₹X LPA", "growth": "+X%"}
     ],
     "emergingSkills": ["Skill1", "Skill2", "Skill3", "Skill4", "Skill5"],
-    "predictions": [
-        "Prediction 1 for next 6-12 months",
-        "Prediction 2 for next 6-12 months",
-        "Prediction 3 for next 6-12 months"
-    ]
+    "predictions": ["Prediction 1", "Prediction 2", "Prediction 3"]
 }`
                             }]
                         }],
@@ -248,13 +212,11 @@ function MarketTrendsPage() {
             }
         } catch (error) {
             console.error('Error fetching trends:', error);
-            // Keep static data on error
         }
         setLoading(false);
     };
 
     useEffect(() => {
-        // Set static data immediately, then try to fetch AI data
         setTrends(staticTrendsData[selectedIndustry] || staticTrendsData['Technology']);
         setLastUpdated(new Date());
         fetchTrends(selectedIndustry);
@@ -274,12 +236,12 @@ function MarketTrendsPage() {
                             style={{ textAlign: 'center', padding: '60px 40px', maxWidth: '500px' }}
                         >
                             <Lock size={64} style={{ color: 'var(--orange-400)', marginBottom: '24px' }} />
-                            <h2>Market Trends Locked</h2>
+                            <h2><TranslatedText>Market Trends Locked</TranslatedText></h2>
                             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
-                                Complete your academic profile to access live market insights and industry trends.
+                                <TranslatedText>Complete your academic profile to access live market insights and industry trends.</TranslatedText>
                             </p>
                             <button className="btn btn-primary" onClick={() => navigate('/academic-profile')}>
-                                Complete Profile
+                                <TranslatedText>Complete Profile</TranslatedText>
                             </button>
                         </motion.div>
                     </div>
@@ -300,13 +262,13 @@ function MarketTrendsPage() {
                     <div className="header-content">
                         <LineChart size={32} className="header-icon" />
                         <div>
-                            <h1>Market Trends Live</h1>
-                            <p>Real-time job market insights powered by AI</p>
+                            <h1><TranslatedText>Market Trends Live</TranslatedText></h1>
+                            <p><TranslatedText>Real-time job market insights powered by AI</TranslatedText></p>
                         </div>
                     </div>
                     {lastUpdated && (
                         <div className="last-updated">
-                            Last updated: {lastUpdated.toLocaleTimeString()}
+                            <TranslatedText>Last updated</TranslatedText>: {lastUpdated.toLocaleTimeString()}
                             <button className="refresh-btn" onClick={() => fetchTrends(selectedIndustry)} disabled={loading}>
                                 <RefreshCw size={16} className={loading ? 'spinning' : ''} />
                             </button>
@@ -322,7 +284,7 @@ function MarketTrendsPage() {
                             className={`industry-btn ${selectedIndustry === ind ? 'active' : ''}`}
                             onClick={() => setSelectedIndustry(ind)}
                         >
-                            {ind}
+                            <TranslatedText>{ind}</TranslatedText>
                         </button>
                     ))}
                 </div>
@@ -330,7 +292,7 @@ function MarketTrendsPage() {
                 {loading ? (
                     <div className="loading-state">
                         <Loader size={48} className="spinning" />
-                        <p>Fetching latest market trends...</p>
+                        <p><TranslatedText>Fetching latest market trends...</TranslatedText></p>
                     </div>
                 ) : trends ? (
                     <div className="trends-content">
@@ -340,36 +302,36 @@ function MarketTrendsPage() {
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
                         >
-                            <h2>{selectedIndustry} Industry Overview</h2>
-                            <p className="overview-text">{trends.overview}</p>
+                            <h2><TranslatedText>{selectedIndustry} Industry Overview</TranslatedText></h2>
+                            <p className="overview-text"><TranslatedText>{trends.overview}</TranslatedText></p>
                             <div className="stats-grid">
                                 <div className="stat-card">
                                     <div className={`stat-icon ${trends.growthStatus}`}>
                                         {trends.growthStatus === 'positive' ? <TrendingUp size={24} /> : <TrendingDown size={24} />}
                                     </div>
                                     <div>
-                                        <span className="stat-label">Growth</span>
+                                        <span className="stat-label"><TranslatedText>Growth</TranslatedText></span>
                                         <span className={`stat-value ${trends.growthStatus}`}>{trends.growth}</span>
                                     </div>
                                 </div>
                                 <div className="stat-card">
                                     <div className="stat-icon neutral"><DollarSign size={24} /></div>
                                     <div>
-                                        <span className="stat-label">Avg Salary</span>
+                                        <span className="stat-label"><TranslatedText>Avg Salary</TranslatedText></span>
                                         <span className="stat-value">{trends.avgSalary}</span>
                                     </div>
                                 </div>
                                 <div className="stat-card">
                                     <div className="stat-icon neutral"><Briefcase size={24} /></div>
                                     <div>
-                                        <span className="stat-label">Open Positions</span>
+                                        <span className="stat-label"><TranslatedText>Open Positions</TranslatedText></span>
                                         <span className="stat-value">{trends.openPositions}</span>
                                     </div>
                                 </div>
                                 <div className="stat-card">
                                     <div className="stat-icon neutral"><MapPin size={24} /></div>
                                     <div>
-                                        <span className="stat-label">Top Locations</span>
+                                        <span className="stat-label"><TranslatedText>Top Locations</TranslatedText></span>
                                         <span className="stat-value locations">{trends.topLocations?.join(', ')}</span>
                                     </div>
                                 </div>
@@ -383,18 +345,18 @@ function MarketTrendsPage() {
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.1 }}
                         >
-                            <h3><Users size={20} /> Hot Roles in Demand</h3>
+                            <h3><Users size={20} /> <TranslatedText>Hot Roles in Demand</TranslatedText></h3>
                             <div className="roles-table">
                                 <div className="table-header">
-                                    <span>Role</span>
-                                    <span>Demand</span>
-                                    <span>Avg Salary</span>
-                                    <span>Growth</span>
+                                    <span><TranslatedText>Role</TranslatedText></span>
+                                    <span><TranslatedText>Demand</TranslatedText></span>
+                                    <span><TranslatedText>Avg Salary</TranslatedText></span>
+                                    <span><TranslatedText>Growth</TranslatedText></span>
                                 </div>
                                 {trends.hotRoles?.map((role, i) => (
                                     <div key={i} className="table-row">
-                                        <span className="role-title">{role.title}</span>
-                                        <span className={`demand ${role.demand?.toLowerCase()}`}>{role.demand}</span>
+                                        <span className="role-title"><TranslatedText>{role.title}</TranslatedText></span>
+                                        <span className={`demand ${role.demand?.toLowerCase()}`}><TranslatedText>{role.demand}</TranslatedText></span>
                                         <span>{role.avgSalary}</span>
                                         <span className="growth positive">{role.growth}</span>
                                     </div>
@@ -410,10 +372,10 @@ function MarketTrendsPage() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.2 }}
                             >
-                                <h3>🔥 Emerging Skills</h3>
+                                <h3>🔥 <TranslatedText>Emerging Skills</TranslatedText></h3>
                                 <div className="skills-list">
                                     {trends.emergingSkills?.map((skill, i) => (
-                                        <span key={i} className="skill-tag">{skill}</span>
+                                        <span key={i} className="skill-tag"><TranslatedText>{skill}</TranslatedText></span>
                                     ))}
                                 </div>
                             </motion.div>
@@ -425,10 +387,10 @@ function MarketTrendsPage() {
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ delay: 0.3 }}
                             >
-                                <h3>📈 Market Predictions</h3>
+                                <h3>📈 <TranslatedText>Market Predictions</TranslatedText></h3>
                                 <ul className="predictions-list">
                                     {trends.predictions?.map((pred, i) => (
-                                        <li key={i}>{pred}</li>
+                                        <li key={i}><TranslatedText>{pred}</TranslatedText></li>
                                     ))}
                                 </ul>
                             </motion.div>

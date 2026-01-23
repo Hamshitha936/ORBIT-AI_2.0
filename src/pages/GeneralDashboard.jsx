@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './GeneralDashboard.css';
 
 // Gemini API key
@@ -317,22 +318,22 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                         <div className="welcome-section">
                             <User size={24} />
                             <div>
-                                <h1>Welcome{user?.full_name ? `, ${user.full_name}` : ''}!</h1>
+                                <h1><TranslatedText>Welcome</TranslatedText>{user?.full_name ? `, ${user.full_name}` : ''}!</h1>
                                 <p>{profileCompleted
-                                    ? 'Your personalized career navigation is active.'
-                                    : 'Explore general career trends while you complete your profile.'}</p>
+                                    ? <TranslatedText>Your personalized career navigation is active.</TranslatedText>
+                                    : <TranslatedText>Explore general career trends while you complete your profile.</TranslatedText>}</p>
                             </div>
                         </div>
                         {!profileCompleted && (
                             <span className="simulated-badge">
                                 <Eye size={12} />
-                                Limited Access
+                                <TranslatedText>Limited Access</TranslatedText>
                             </span>
                         )}
                         {profileCompleted && (
                             <span className="full-access-badge">
                                 <Sparkles size={12} />
-                                Full Access
+                                <TranslatedText>Full Access</TranslatedText>
                             </span>
                         )}
                     </div>
@@ -342,9 +343,9 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                         <div className="section-header">
                             <h2>
                                 <TrendingUp size={24} />
-                                Booming Career Domains
+                                <TranslatedText>Booming Career Domains</TranslatedText>
                             </h2>
-                            <span className="public-badge">Public Data</span>
+                            <span className="public-badge"><TranslatedText>Public Data</TranslatedText></span>
                         </div>
 
                         <div className="trends-grid">
@@ -563,7 +564,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                             <div className="info-card">
                                                 <h4>
                                                     <Building size={18} />
-                                                    Top Hiring Companies
+                                                    <TranslatedText>Top Hiring Companies</TranslatedText>
                                                 </h4>
                                                 <div className="companies-list">
                                                     {selectedTrend.details.topCompanies.map((company, index) => (
@@ -591,15 +592,15 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                         <div className="section-header">
                             <h2>
                                 <GraduationCap size={24} />
-                                Higher Studies Overview
+                                <TranslatedText>Higher Studies Overview</TranslatedText>
                             </h2>
                             <div className="section-actions">
                                 {trackedCourses.length > 0 && (
-                                    <span className="tracked-count">{trackedCourses.length} tracked</span>
+                                    <span className="tracked-count">{trackedCourses.length} <TranslatedText>tracked</TranslatedText></span>
                                 )}
                                 <button className="add-course-btn" onClick={() => navigate('/education')}>
                                     <Plus size={16} />
-                                    Add Course
+                                    <TranslatedText>Add Course</TranslatedText>
                                 </button>
                             </div>
                         </div>
@@ -624,7 +625,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                     </div>
                                     <div className="click-hint">
                                         <Eye size={12} />
-                                        <span>Click to explore</span>
+                                        <span><TranslatedText>Click to explore</TranslatedText></span>
                                     </div>
                                 </motion.div>
                             ))}
@@ -653,8 +654,8 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                         <div className="popup-title">
                                             <GraduationCap size={24} />
                                             <div>
-                                                <h2>{selectedStudy ? 'Explore This Path' : 'Add New Course'}</h2>
-                                                <p>Tell us about your higher studies plan</p>
+                                                <h2>{selectedStudy ? <TranslatedText>Explore This Path</TranslatedText> : <TranslatedText>Add New Course</TranslatedText>}</h2>
+                                                <p><TranslatedText>Tell us about your higher studies plan</TranslatedText></p>
                                             </div>
                                         </div>
                                         <button className="close-btn" onClick={closeStudiesPopup}>
@@ -670,24 +671,24 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                 <div className="study-form">
                                                     <div className="form-row">
                                                         <div className="form-group">
-                                                            <label>Country</label>
+                                                            <label><TranslatedText>Country</TranslatedText></label>
                                                             <select
                                                                 value={formData.country}
                                                                 onChange={(e) => setFormData({ ...formData, country: e.target.value })}
                                                             >
-                                                                <option value="">Select Country</option>
+                                                                <option value=""><TranslatedText>Select Country</TranslatedText></option>
                                                                 {countries.map(c => (
                                                                     <option key={c} value={c}>{c}</option>
                                                                 ))}
                                                             </select>
                                                         </div>
                                                         <div className="form-group">
-                                                            <label>Course Type</label>
+                                                            <label><TranslatedText>Course Type</TranslatedText></label>
                                                             <select
                                                                 value={formData.courseType}
                                                                 onChange={(e) => setFormData({ ...formData, courseType: e.target.value })}
                                                             >
-                                                                <option value="">Select Type</option>
+                                                                <option value=""><TranslatedText>Select Type</TranslatedText></option>
                                                                 {courseTypes.map(t => (
                                                                     <option key={t} value={t}>{t}</option>
                                                                 ))}
@@ -696,7 +697,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                     </div>
 
                                                     <div className="form-group">
-                                                        <label>Field / Program Name</label>
+                                                        <label><TranslatedText>Field / Program Name</TranslatedText></label>
                                                         <input
                                                             type="text"
                                                             placeholder="e.g. Computer Science, Data Science, MBA..."
@@ -707,7 +708,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
 
                                                     <div className="form-row">
                                                         <div className="form-group">
-                                                            <label>Budget (Optional)</label>
+                                                            <label><TranslatedText>Budget (Optional)</TranslatedText></label>
                                                             <input
                                                                 type="text"
                                                                 placeholder="e.g. $50,000 - $80,000"
@@ -716,7 +717,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                             />
                                                         </div>
                                                         <div className="form-group">
-                                                            <label>Timeline (Optional)</label>
+                                                            <label><TranslatedText>Timeline (Optional)</TranslatedText></label>
                                                             <input
                                                                 type="text"
                                                                 placeholder="e.g. Fall 2025, 2026..."
@@ -734,12 +735,12 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                         {isAnalyzing ? (
                                                             <>
                                                                 <RefreshCw size={18} className="spinning" />
-                                                                Analyzing...
+                                                                <TranslatedText>Analyzing...</TranslatedText>
                                                             </>
                                                         ) : (
                                                             <>
                                                                 <Sparkles size={18} />
-                                                                Get AI Analysis
+                                                                <TranslatedText>Get AI Analysis</TranslatedText>
                                                             </>
                                                         )}
                                                     </button>
@@ -751,7 +752,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                 <div className="study-analysis">
                                                     <div className="analysis-header">
                                                         <CheckCircle size={20} />
-                                                        <span>Analysis Complete!</span>
+                                                        <span><TranslatedText>Analysis Complete!</TranslatedText></span>
                                                     </div>
 
                                                     <p className="analysis-summary">{studyAnalysis.summary}</p>
@@ -759,7 +760,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                     <div className="analysis-grid">
                                                         {/* Universities */}
                                                         <div className="analysis-card">
-                                                            <h4><Award size={16} /> Top Universities</h4>
+                                                            <h4><Award size={16} /> <TranslatedText>Top Universities</TranslatedText></h4>
                                                             <ul>
                                                                 {studyAnalysis.topUniversities?.slice(0, 5).map((uni, i) => (
                                                                     <li key={i}>{uni}</li>
@@ -769,26 +770,26 @@ Provide a JSON response (ONLY JSON, no markdown) with:
 
                                                         {/* Cost */}
                                                         <div className="analysis-card">
-                                                            <h4><DollarSign size={16} /> Estimated Cost</h4>
+                                                            <h4><DollarSign size={16} /> <TranslatedText>Estimated Cost</TranslatedText></h4>
                                                             <div className="cost-breakdown">
-                                                                <div><span>Tuition:</span> {studyAnalysis.estimatedCost?.tuition}</div>
-                                                                <div><span>Living:</span> {studyAnalysis.estimatedCost?.living}</div>
-                                                                <div className="total"><span>Total:</span> {studyAnalysis.estimatedCost?.total}</div>
+                                                                <div><span><TranslatedText>Tuition:</TranslatedText></span> {studyAnalysis.estimatedCost?.tuition}</div>
+                                                                <div><span><TranslatedText>Living:</TranslatedText></span> {studyAnalysis.estimatedCost?.living}</div>
+                                                                <div className="total"><span><TranslatedText>Total:</TranslatedText></span> {studyAnalysis.estimatedCost?.total}</div>
                                                             </div>
                                                         </div>
 
                                                         {/* Duration & Salary */}
                                                         <div className="analysis-card">
-                                                            <h4><Clock size={16} /> Duration & ROI</h4>
+                                                            <h4><Clock size={16} /> <TranslatedText>Duration & ROI</TranslatedText></h4>
                                                             <div className="quick-stats">
-                                                                <div><strong>Duration:</strong> {studyAnalysis.duration}</div>
-                                                                <div><strong>Avg Salary:</strong> {studyAnalysis.averageSalary}</div>
+                                                                <div><strong><TranslatedText>Duration:</TranslatedText></strong> {studyAnalysis.duration}</div>
+                                                                <div><strong><TranslatedText>Avg Salary:</TranslatedText></strong> {studyAnalysis.averageSalary}</div>
                                                             </div>
                                                         </div>
 
                                                         {/* Requirements */}
                                                         <div className="analysis-card">
-                                                            <h4><CheckCircle size={16} /> Requirements</h4>
+                                                            <h4><CheckCircle size={16} /> <TranslatedText>Requirements</TranslatedText></h4>
                                                             <ul>
                                                                 {studyAnalysis.requirements?.slice(0, 4).map((req, i) => (
                                                                     <li key={i}>{req}</li>
@@ -798,7 +799,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
 
                                                         {/* Career Prospects */}
                                                         <div className="analysis-card full-width">
-                                                            <h4><Briefcase size={16} /> Career Prospects</h4>
+                                                            <h4><Briefcase size={16} /> <TranslatedText>Career Prospects</TranslatedText></h4>
                                                             <div className="career-tags">
                                                                 {studyAnalysis.careerProspects?.map((job, i) => (
                                                                     <span key={i} className="career-tag">{job}</span>
@@ -808,7 +809,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
 
                                                         {/* Tips */}
                                                         <div className="analysis-card full-width">
-                                                            <h4><Zap size={16} /> Pro Tips</h4>
+                                                            <h4><Zap size={16} /> <TranslatedText>Pro Tips</TranslatedText></h4>
                                                             <ul className="tips-list">
                                                                 {studyAnalysis.tips?.map((tip, i) => (
                                                                     <li key={i}><ArrowRight size={12} /> {tip}</li>
@@ -820,11 +821,11 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                                     <div className="analysis-actions">
                                                         <button className="btn btn-secondary" onClick={() => setStudyAnalysis(null)}>
                                                             <RefreshCw size={16} />
-                                                            Try Another
+                                                            <TranslatedText>Try Another</TranslatedText>
                                                         </button>
                                                         <button className="btn btn-primary" onClick={closeStudiesPopup}>
                                                             <CheckCircle size={16} />
-                                                            Done
+                                                            <TranslatedText>Done</TranslatedText>
                                                         </button>
                                                     </div>
                                                 </div>
@@ -855,33 +856,33 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                     <div className="lock-icon">
                                         <Lock size={32} />
                                     </div>
-                                    <h3>Personalized Roadmap Locked</h3>
-                                    <p>Complete your academic profile to unlock AI-powered career navigation.</p>
+                                    <h3><TranslatedText>Personalized Roadmap Locked</TranslatedText></h3>
+                                    <p><TranslatedText>Complete your academic profile to unlock AI-powered career navigation.</TranslatedText></p>
                                     <Link to="/academic-profile" className="btn btn-primary btn-lg">
-                                        Complete Profile
+                                        <TranslatedText>Complete Profile</TranslatedText>
                                         <ArrowRight size={20} />
                                     </Link>
                                 </div>
                             </div>
 
                             <div className="locked-features">
-                                <h4>What you'll unlock:</h4>
+                                <h4><TranslatedText>What you'll unlock:</TranslatedText></h4>
                                 <ul>
                                     <li>
                                         <Map size={16} />
-                                        <span>Personalized 5-step career roadmap</span>
+                                        <span><TranslatedText>Personalized 5-step career roadmap</TranslatedText></span>
                                     </li>
                                     <li>
                                         <Sparkles size={16} />
-                                        <span>AI-powered skill gap analysis</span>
+                                        <span><TranslatedText>AI-powered skill gap analysis</TranslatedText></span>
                                     </li>
                                     <li>
                                         <TrendingUp size={16} />
-                                        <span>Real-time market adaptation</span>
+                                        <span><TranslatedText>Real-time market adaptation</TranslatedText></span>
                                     </li>
                                     <li>
                                         <Rocket size={16} />
-                                        <span>What-if career simulation</span>
+                                        <span><TranslatedText>What-if career simulation</TranslatedText></span>
                                     </li>
                                 </ul>
                             </div>

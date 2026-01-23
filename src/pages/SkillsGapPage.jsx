@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { BarChart3, Target, TrendingUp, CheckCircle, AlertCircle, BookOpen, Sparkles, RefreshCw, Lock } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './SkillsGapPage.css';
 
 const GEMINI_API_KEY = 'AIzaSyB5AxCCq2fZgdljffIh6z9ypFqctGo32Hk';
@@ -75,12 +76,12 @@ Provide analysis in JSON (ONLY JSON, no markdown):
                             style={{ textAlign: 'center', padding: '60px 40px', maxWidth: '500px', margin: '100px auto' }}
                         >
                             <Lock size={64} style={{ color: 'var(--orange-400)', marginBottom: '24px' }} />
-                            <h2>Skills Gap Analysis Locked</h2>
+                            <h2><TranslatedText>Skills Gap Analysis Locked</TranslatedText></h2>
                             <p style={{ color: 'var(--text-muted)', marginBottom: '24px' }}>
-                                Complete your academic profile to unlock Skills Gap Analysis and discover what skills you need.
+                                <TranslatedText>Complete your academic profile to unlock Skills Gap Analysis and discover what skills you need.</TranslatedText>
                             </p>
                             <button className="btn btn-primary" onClick={() => navigate('/academic-profile')}>
-                                Complete Profile
+                                <TranslatedText>Complete Profile</TranslatedText>
                             </button>
                         </motion.div>
                     </div>
@@ -97,21 +98,24 @@ Provide analysis in JSON (ONLY JSON, no markdown):
                     <motion.div className="page-header" initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }}>
                         <div className="header-content">
                             <div className="header-icon"><BarChart3 size={28} /></div>
-                            <div><h1>Skills Gap Analysis</h1><p>Identify skills you need for your dream role</p></div>
+                            <div>
+                                <h1><TranslatedText>Skills Gap Analysis</TranslatedText></h1>
+                                <p><TranslatedText>Identify skills you need for your dream role</TranslatedText></p>
+                            </div>
                         </div>
                     </motion.div>
 
                     <motion.div className="analysis-form glass-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
                         <div className="form-grid">
                             <div className="form-group">
-                                <label><Target size={16} /> Target Role</label>
+                                <label><Target size={16} /> <TranslatedText>Target Role</TranslatedText></label>
                                 <select value={targetRole} onChange={e => setTargetRole(e.target.value)}>
-                                    <option value="">Select target role...</option>
-                                    {targetRoles.map(r => <option key={r} value={r}>{r}</option>)}
+                                    <option value=""><TranslatedText>Select target role...</TranslatedText></option>
+                                    {targetRoles.map(r => <option key={r} value={r}><TranslatedText>{r}</TranslatedText></option>)}
                                 </select>
                             </div>
                             <div className="form-group full-width">
-                                <label><BookOpen size={16} /> Your Current Skills</label>
+                                <label><BookOpen size={16} /> <TranslatedText>Your Current Skills</TranslatedText></label>
                                 <textarea
                                     placeholder="List your current skills (e.g., Python, JavaScript, React, SQL, Git...)"
                                     value={currentSkills}
@@ -120,7 +124,7 @@ Provide analysis in JSON (ONLY JSON, no markdown):
                                 />
                             </div>
                             <button className="btn btn-primary analyze-btn" onClick={analyzeGap} disabled={isLoading || !targetRole || !currentSkills}>
-                                {isLoading ? <><RefreshCw size={16} className="spinning" /> Analyzing...</> : <><Sparkles size={16} /> Analyze Gap</>}
+                                {isLoading ? <><RefreshCw size={16} className="spinning" /> <TranslatedText>Analyzing...</TranslatedText></> : <><Sparkles size={16} /> <TranslatedText>Analyze Gap</TranslatedText></>}
                             </button>
                         </div>
                     </motion.div>
@@ -132,31 +136,31 @@ Provide analysis in JSON (ONLY JSON, no markdown):
                                     <span>{analysis.matchPercentage}%</span>
                                 </div>
                                 <div className="match-info">
-                                    <h3>Role Match Score</h3>
-                                    <p>Estimated time to be job-ready: <strong>{analysis.timeToReady}</strong></p>
+                                    <h3><TranslatedText>Role Match Score</TranslatedText></h3>
+                                    <p><TranslatedText>Estimated time to be job-ready</TranslatedText>: <strong>{analysis.timeToReady}</strong></p>
                                 </div>
                             </div>
 
                             <div className="skills-grid">
                                 <div className="skill-section glass-card">
-                                    <h3><CheckCircle size={18} /> Your Strong Skills</h3>
+                                    <h3><CheckCircle size={18} /> <TranslatedText>Your Strong Skills</TranslatedText></h3>
                                     <div className="skill-list">
                                         {analysis.strongSkills?.map((s, i) => (
-                                            <span key={i} className="skill-tag strong">{s.skill}</span>
+                                            <span key={i} className="skill-tag strong"><TranslatedText>{s.skill}</TranslatedText></span>
                                         ))}
                                     </div>
                                 </div>
 
                                 <div className="skill-section glass-card">
-                                    <h3><AlertCircle size={18} /> Skills to Develop</h3>
+                                    <h3><AlertCircle size={18} /> <TranslatedText>Skills to Develop</TranslatedText></h3>
                                     <div className="gap-list">
                                         {analysis.gapSkills?.map((s, i) => (
                                             <div key={i} className="gap-item">
                                                 <div className="gap-header">
-                                                    <span className="gap-skill">{s.skill}</span>
-                                                    <span className={`priority ${s.priority?.toLowerCase()}`}>{s.priority}</span>
+                                                    <span className="gap-skill"><TranslatedText>{s.skill}</TranslatedText></span>
+                                                    <span className={`priority ${s.priority?.toLowerCase()}`}><TranslatedText>{s.priority}</TranslatedText></span>
                                                 </div>
-                                                <p className="gap-resource">{s.resources}</p>
+                                                <p className="gap-resource"><TranslatedText>{s.resources}</TranslatedText></p>
                                             </div>
                                         ))}
                                     </div>
@@ -164,9 +168,9 @@ Provide analysis in JSON (ONLY JSON, no markdown):
                             </div>
 
                             <div className="recommendations glass-card">
-                                <h3><TrendingUp size={18} /> Recommendations</h3>
+                                <h3><TrendingUp size={18} /> <TranslatedText>Recommendations</TranslatedText></h3>
                                 <ul>
-                                    {analysis.recommendations?.map((r, i) => <li key={i}>{r}</li>)}
+                                    {analysis.recommendations?.map((r, i) => <li key={i}><TranslatedText>{r}</TranslatedText></li>)}
                                 </ul>
                             </div>
                         </motion.div>
