@@ -53,6 +53,70 @@
     gap: var(--spacing-xl);
 }
 
+/* Quick Stats */
+.quick-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md) var(--spacing-lg);
+    background: var(--surface-card);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-fast);
+}
+
+.stat-card:hover {
+    border-color: var(--purple-400);
+    transform: translateY(-3px);
+}
+
+.stat-card.highlight {
+    background: linear-gradient(135deg, rgba(232, 113, 74, 0.1), rgba(154, 109, 212, 0.1));
+    border-color: var(--orange-400);
+}
+
+.stat-card.highlight:hover {
+    box-shadow: var(--glow-orange);
+}
+
+.stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--gradient-purple);
+    border-radius: var(--radius-md);
+    color: white;
+}
+
+.stat-card.highlight .stat-icon {
+    background: var(--gradient-accent);
+}
+
+.stat-content {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
 /* Roadmap Panel */
 .roadmap-panel {
     padding: var(--spacing-xl);

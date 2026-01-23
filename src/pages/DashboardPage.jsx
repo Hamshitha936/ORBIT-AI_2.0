@@ -117,6 +117,43 @@ function DashboardPage() {
                     </div>
                 </div>
 
+                {/* Quick Stats */}
+                <motion.div
+                    className="quick-stats"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4 }}
+                >
+                    <div className="stat-card">
+                        <div className="stat-icon"><Target size={18} /></div>
+                        <div className="stat-content">
+                            <span className="stat-value">5</span>
+                            <span className="stat-label">Milestones</span>
+                        </div>
+                    </div>
+                    <div className="stat-card">
+                        <div className="stat-icon"><Zap size={18} /></div>
+                        <div className="stat-content">
+                            <span className="stat-value">12</span>
+                            <span className="stat-label">Skills to Gain</span>
+                        </div>
+                    </div>
+                    <div className="stat-card highlight">
+                        <div className="stat-icon"><TrendingUp size={18} /></div>
+                        <div className="stat-content">
+                            <span className="stat-value">+35%</span>
+                            <span className="stat-label">Salary Potential</span>
+                        </div>
+                    </div>
+                    <div className="stat-card">
+                        <div className="stat-icon"><Clock size={18} /></div>
+                        <div className="stat-content">
+                            <span className="stat-value">22 wks</span>
+                            <span className="stat-label">Est. Duration</span>
+                        </div>
+                    </div>
+                </motion.div>
+
                 <div className="dashboard-grid">
                     {/* Left Panel - Career Roadmap */}
                     <motion.div
