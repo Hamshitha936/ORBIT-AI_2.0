@@ -1,0 +1,131 @@
+.navigation-map {
+    width: 100%;
+}
+
+.navigation-map.loading,
+.navigation-map.empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 400px;
+}
+
+.loading-content,
+.empty-content {
+    text-align: center;
+}
+
+.loading-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100px;
+    height: 100px;
+    background: var(--gradient-primary);
+    border-radius: var(--radius-full);
+    margin-bottom: var(--spacing-lg);
+    color: white;
+}
+
+.animate-spin {
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-content h3,
+.empty-content h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.loading-content p,
+.empty-content p {
+    color: var(--text-muted);
+}
+
+.empty-content svg {
+    color: var(--primary-600);
+    margin-bottom: var(--spacing-lg);
+}
+
+.map-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xl);
+    gap: var(--spacing-lg);
+}
+
+.route-info h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-sm);
+}
+
+.route-summary {
+    color: var(--text-secondary);
+    max-width: 600px;
+}
+
+.progress-overview {
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.progress-stats {
+    display: flex;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-lg);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    line-height: 1;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: var(--spacing-xs);
+}
+
+.milestones-container {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    padding-left: var(--spacing-xl);
+}
+
+@media (max-width: 768px) {
+    .map-header {
+        flex-direction: column;
+    }
+
+    .progress-stats {
+        gap: var(--spacing-lg);
+    }
+
+    .stat-value {
+        font-size: 1.5rem;
+    }
+
+    .milestones-container {
+        padding-left: var(--spacing-md);
+    }
+}

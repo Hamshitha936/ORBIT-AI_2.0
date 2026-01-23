@@ -1,0 +1,155 @@
+.detour-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--spacing-lg);
+}
+
+.detour-panel {
+    position: relative;
+    max-width: 500px;
+    width: 100%;
+    padding: var(--spacing-xl);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.close-btn:hover {
+    border-color: var(--error);
+    color: var(--error);
+}
+
+.detour-header {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.detour-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: rgba(245, 158, 11, 0.2);
+    border-radius: var(--radius-lg);
+    color: var(--accent-orange);
+    flex-shrink: 0;
+}
+
+.detour-header h3 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.detour-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.detour-content {
+    margin-bottom: var(--spacing-xl);
+}
+
+.detour-message {
+    display: flex;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: var(--glass-bg);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-lg);
+}
+
+.detour-message svg {
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.detour-message p {
+    color: var(--text-primary);
+    line-height: 1.6;
+}
+
+.alternative-skills,
+.bypass-project {
+    margin-top: var(--spacing-lg);
+}
+
+.alternative-skills h4,
+.bypass-project h4 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.project-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--accent-green);
+}
+
+.detour-actions {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.detour-actions .btn {
+    flex: 1;
+}
+
+@media (max-width: 768px) {
+    .detour-panel {
+        padding: var(--spacing-lg);
+    }
+
+    .detour-actions {
+        flex-direction: column;
+    }
+}

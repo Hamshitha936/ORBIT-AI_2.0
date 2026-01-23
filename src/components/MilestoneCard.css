@@ -1,0 +1,243 @@
+.milestone-card {
+    position: relative;
+    padding: 0;
+    margin-left: var(--spacing-xl);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.milestone-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    padding: var(--spacing-lg);
+}
+
+.step-indicator {
+    position: absolute;
+    left: calc(var(--spacing-xl) * -1 - 20px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--primary-700);
+    border: 2px solid var(--primary-600);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-secondary);
+    z-index: 1;
+}
+
+.step-connector {
+    position: absolute;
+    top: 45px;
+    width: 2px;
+    height: calc(100% + 20px);
+    background: linear-gradient(to bottom, var(--primary-600), transparent);
+}
+
+.status-completed .step-number {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+}
+
+.status-current .step-number {
+    background: var(--gradient-primary);
+    border-color: var(--accent-blue);
+    color: white;
+    animation: glow-pulse 2s infinite;
+}
+
+.status-failed .step-number {
+    background: var(--error);
+    border-color: var(--error);
+    color: white;
+}
+
+.milestone-info {
+    flex: 1;
+}
+
+.milestone-title {
+    margin-bottom: var(--spacing-sm);
+    font-size: 1.1rem;
+}
+
+.milestone-meta {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-badge.status-completed {
+    background: rgba(34, 197, 94, 0.2);
+    color: var(--success);
+}
+
+.status-badge.status-current {
+    background: rgba(59, 130, 246, 0.2);
+    color: var(--accent-blue);
+}
+
+.status-badge.status-upcoming {
+    background: rgba(148, 163, 184, 0.2);
+    color: var(--text-secondary);
+}
+
+.status-badge.status-failed {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--error);
+}
+
+.duration {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+.expand-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.expand-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.milestone-card.expanded .expand-btn {
+    transform: rotate(90deg);
+}
+
+.milestone-content {
+    padding: 0 var(--spacing-lg) var(--spacing-lg);
+    border-top: 1px solid var(--glass-border);
+    margin-top: -1px;
+}
+
+.actions-section {
+    margin-top: var(--spacing-lg);
+}
+
+.actions-section h5 {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-md);
+}
+
+.actions-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.action-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.action-bullet {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-cyan);
+    border-radius: var(--radius-full);
+}
+
+.milestone-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding-top: var(--spacing-lg);
+    border-top: 1px solid var(--glass-border);
+}
+
+.btn-success {
+    background: rgba(34, 197, 94, 0.2);
+    color: var(--success);
+    border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.btn-success:hover {
+    background: rgba(34, 197, 94, 0.3);
+}
+
+.btn-danger {
+    background: rgba(239, 68, 68, 0.2);
+    color: var(--error);
+    border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.btn-danger:hover {
+    background: rgba(239, 68, 68, 0.3);
+}
+
+.detour-notice {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    border-radius: var(--radius-md);
+    color: var(--error);
+}
+
+.detour-notice span {
+    flex: 1;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .milestone-card {
+        margin-left: var(--spacing-lg);
+    }
+
+    .step-indicator {
+        left: calc(var(--spacing-lg) * -1 - 15px);
+    }
+
+    .step-number {
+        width: 32px;
+        height: 32px;
+        font-size: 0.9rem;
+    }
+
+    .milestone-actions {
+        flex-direction: column;
+    }
+}
