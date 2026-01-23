@@ -60,50 +60,9 @@ function Navbar() {
         return null;
     }
 
-    // Dashboard navbar for authenticated users
+    // Dashboard - no top navbar (sidebar handles navigation)
     if (isAuthenticated) {
-        return (
-            <motion.nav
-                className="navbar navbar-dashboard"
-                initial={{ y: -100 }}
-                animate={{ y: 0 }}
-                transition={{ duration: 0.5, ease: 'easeOut' }}
-            >
-                <div className="navbar-container">
-                    <Link to={profileCompleted ? '/dashboard/full' : '/dashboard/general'} className="navbar-brand">
-                        <img
-                            src="/orbit-logo.png"
-                            alt="ORBIT AI Logo"
-                            className="brand-logo"
-                        />
-                        <span className="brand-text">
-                            ORBIT <span className="gradient-text">AI</span>
-                        </span>
-                    </Link>
-
-                    <div className="navbar-links">
-                        <Link
-                            to={profileCompleted ? '/dashboard/full' : '/dashboard/general'}
-                            className={`nav-link ${isDashboardPage ? 'active' : ''}`}
-                        >
-                            <LayoutDashboard size={18} />
-                            <span>Dashboard</span>
-                        </Link>
-                    </div>
-
-                    <div className="navbar-actions">
-                        <div className="user-info">
-                            <User size={16} />
-                            <span>{user?.email?.split('@')[0] || 'User'}</span>
-                        </div>
-                        <button onClick={handleLogout} className="btn btn-outline btn-sm">
-                            <LogOut size={16} />
-                            Logout
-                        </button>
-                    </div>
-                </div>
-            </motion.nav>
-        );
+        return null;
     }
 
     // Default - no navbar for non-authenticated non-landing pages

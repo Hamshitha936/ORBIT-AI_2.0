@@ -1,0 +1,249 @@
+.skills-page {
+    min-height: 100vh;
+    display: flex;
+}
+
+.skills-page .page-content {
+    flex: 1;
+    min-height: 100vh;
+    padding: 40px var(--spacing-lg) var(--spacing-2xl);
+    transition: margin-left 0.3s ease;
+}
+
+.skills-page .page-content.sidebar-open {
+    margin-left: 260px;
+}
+
+.skills-page .page-content.sidebar-collapsed {
+    margin-left: 72px;
+}
+
+@media (max-width: 768px) {
+
+    .skills-page .page-content.sidebar-open,
+    .skills-page .page-content.sidebar-collapsed {
+        margin-left: 0;
+    }
+}
+
+.skills-page .page-header {
+    margin-bottom: var(--spacing-xl);
+}
+
+.analysis-form {
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.analysis-form .form-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.analysis-form .form-group label {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    margin-bottom: var(--spacing-sm);
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.analysis-form select,
+.analysis-form textarea {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+    font-size: 0.95rem;
+    resize: none;
+}
+
+.analysis-form select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.analyze-btn {
+    align-self: flex-start;
+}
+
+.analysis-results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.match-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xl);
+    padding: var(--spacing-xl);
+}
+
+.match-circle {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: conic-gradient(var(--orange-400) var(--progress), rgba(255, 255, 255, 0.1) 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.match-circle::before {
+    content: '';
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    background: var(--bg-primary);
+    border-radius: 50%;
+}
+
+.match-circle span {
+    position: relative;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--orange-400);
+}
+
+.match-info h3 {
+    margin-bottom: var(--spacing-sm);
+}
+
+.match-info p {
+    color: var(--text-muted);
+}
+
+.match-info strong {
+    color: var(--text-primary);
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.skill-section {
+    padding: var(--spacing-lg);
+}
+
+.skill-section h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    font-size: 1rem;
+}
+
+.skill-section h3 svg {
+    color: var(--purple-400);
+}
+
+.skill-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.skill-tag {
+    padding: 0.35rem 0.75rem;
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+}
+
+.skill-tag.strong {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.gap-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.gap-item {
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: var(--radius-md);
+}
+
+.gap-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-xs);
+}
+
+.gap-skill {
+    font-weight: 600;
+}
+
+.priority {
+    padding: 0.2rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.priority.high {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+.priority.medium {
+    background: rgba(245, 158, 11, 0.15);
+    color: #f59e0b;
+}
+
+.priority.low {
+    background: rgba(34, 197, 94, 0.15);
+    color: #22c55e;
+}
+
+.gap-resource {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.recommendations {
+    padding: var(--spacing-lg);
+}
+
+.recommendations h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.recommendations ul {
+    padding-left: var(--spacing-lg);
+    margin: 0;
+}
+
+.recommendations li {
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

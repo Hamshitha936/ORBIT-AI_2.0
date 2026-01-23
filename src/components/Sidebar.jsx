@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import {
     Home, Map, TrendingUp, Target, User,
     Settings, LogOut, Sparkles, MessageSquare, BarChart3,
-    GraduationCap, Briefcase, Award, HelpCircle
+    GraduationCap, Briefcase, Award, HelpCircle, FileText,
+    Brain, School, CheckSquare, Mic, Users, LineChart, Menu, X
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import './Sidebar.css';
@@ -12,12 +13,17 @@ const menuItems = [
     { id: 'home', label: 'Dashboard', icon: <Home size={20} />, path: '/dashboard' },
     { id: 'ai-chat', label: 'AI Career Chat', icon: <MessageSquare size={20} />, path: '/ai-chat' },
     { id: 'ai-result', label: 'AI Career Result', icon: <BarChart3 size={20} />, path: '/ai-result' },
-    { id: 'roadmap', label: 'Career Roadmap', icon: <Map size={20} />, path: '/roadmap' },
-    { id: 'trends', label: 'Market Trends', icon: <TrendingUp size={20} />, path: '/trends' },
-    { id: 'skills', label: 'Skill Analysis', icon: <Sparkles size={20} />, path: '/skills' },
+    { id: 'resume', label: 'Resume Analyzer', icon: <FileText size={20} />, path: '/resume-analyzer' },
+    { id: 'career-quiz', label: 'Career Quiz', icon: <Brain size={20} />, path: '/career-quiz' },
+    { id: 'college-predictor', label: 'College Predictor', icon: <School size={20} />, path: '/college-predictor' },
+    { id: 'goal-tracker', label: 'Goal Tracker', icon: <CheckSquare size={20} />, path: '/goal-tracker' },
+    { id: 'mock-interview', label: 'Mock Interview', icon: <Mic size={20} />, path: '/mock-interview' },
+    { id: 'skills-gap', label: 'Skills Gap', icon: <Sparkles size={20} />, path: '/skills-gap' },
+    { id: 'mentors', label: 'Mentors', icon: <Users size={20} />, path: '/mentors' },
+    { id: 'market-trends', label: 'Market Trends', icon: <LineChart size={20} />, path: '/market-trends' },
+    { id: 'courses', label: 'Courses', icon: <TrendingUp size={20} />, path: '/courses' },
     { id: 'education', label: 'Higher Studies', icon: <GraduationCap size={20} />, path: '/education' },
     { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },
-    { id: 'achievements', label: 'Achievements', icon: <Award size={20} />, path: '/achievements' },
 ];
 
 const bottomItems = [
@@ -35,8 +41,29 @@ function Sidebar({ isOpen, setIsOpen }) {
         window.location.href = '/';
     };
 
+    const handleNavClick = () => {
+        // Close sidebar on mobile after clicking a nav item
+        if (window.innerWidth <= 768) {
+            setIsOpen(false);
+        }
+    };
+
     return (
         <>
+            {/* Mobile Menu Button */}
+            <button
+                className={`mobile-menu-btn ${isOpen ? 'hidden' : ''}`}
+                onClick={() => setIsOpen(true)}
+            >
+                <Menu size={24} />
+            </button>
+
+            {/* Mobile Overlay */}
+            <div
+                className={`sidebar-overlay ${isOpen ? 'visible' : ''}`}
+                onClick={() => setIsOpen(false)}
+            />
+
             {/* Sidebar - expands on hover */}
             <motion.aside
                 className={`sidebar ${isOpen ? 'open' : 'collapsed'}`}
@@ -78,6 +105,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                                         to={item.path}
                                         className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
                                         title={!isOpen ? item.label : ''}
+                                        onClick={handleNavClick}
                                     >
                                         <span className="nav-icon">{item.icon}</span>
                                         <AnimatePresence>
@@ -110,6 +138,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                                     to={item.path}
                                     className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
                                     title={!isOpen ? item.label : ''}
+                                    onClick={handleNavClick}
                                 >
                                     <span className="nav-icon">{item.icon}</span>
                                     <AnimatePresence>

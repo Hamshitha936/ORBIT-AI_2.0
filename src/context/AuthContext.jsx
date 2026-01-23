@@ -17,23 +17,42 @@ export function AuthProvider({ children }) {
     const checkAuthStatus = async () => {
         setIsLoading(true);
 
+        // First check localStorage for persisted profile
+        const localProfileCompleted = localStorage.getItem('profileCompleted') === 'true';
+        const localProfile = localStorage.getItem('academicProfile');
+
         if (checkAuth()) {
             try {
                 const profile = await getProfile();
                 setUser(profile);
                 setIsAuthenticated(true);
-                setProfileCompleted(profile.profile_completed || false);
+                setProfileCompleted(profile.profile_completed || localProfileCompleted);
             } catch (error) {
-                // Token invalid or expired
+                // Token invalid - but still check local storage for profile
                 console.error('Auth check failed:', error);
+
+                // If we have local profile, user can still use the app
+                if (localProfileCompleted && localProfile) {
+                    setIsAuthenticated(true);
+                    setProfileCompleted(true);
+                    setUser({ profile_completed: true, ...JSON.parse(localProfile) });
+                } else {
+                    setIsAuthenticated(false);
+                    setProfileCompleted(false);
+                    setUser(null);
+                }
+            }
+        } else {
+            // No token - check if we have local profile anyway
+            if (localProfileCompleted && localProfile) {
+                setIsAuthenticated(true);
+                setProfileCompleted(true);
+                setUser({ profile_completed: true, ...JSON.parse(localProfile) });
+            } else {
                 setIsAuthenticated(false);
                 setProfileCompleted(false);
                 setUser(null);
             }
-        } else {
-            setIsAuthenticated(false);
-            setProfileCompleted(false);
-            setUser(null);
         }
 
         setIsLoading(false);
@@ -47,6 +66,9 @@ export function AuthProvider({ children }) {
 
     const logout = async () => {
         await logoutService();
+        // Clear local profile data
+        localStorage.removeItem('profileCompleted');
+        localStorage.removeItem('academicProfile');
         setUser(null);
         setIsAuthenticated(false);
         setProfileCompleted(false);

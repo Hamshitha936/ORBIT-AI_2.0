@@ -11,7 +11,20 @@ import MyAccountPage from './pages/MyAccountPage';
 import SettingsPage from './pages/SettingsPage';
 import AIChatPage from './pages/AIChatPage';
 import AICareerResultPage from './pages/AICareerResultPage';
+import ResumeAnalyzerPage from './pages/ResumeAnalyzerPage';
+import HigherStudiesPage from './pages/HigherStudiesPage';
+import CoursesPage from './pages/CoursesPage';
+import JobsPage from './pages/JobsPage';
+import CareerQuizPage from './pages/CareerQuizPage';
+import CollegePredictorPage from './pages/CollegePredictorPage';
+import GoalTrackerPage from './pages/GoalTrackerPage';
+import MockInterviewPage from './pages/MockInterviewPage';
+import SkillsGapPage from './pages/SkillsGapPage';
+import MentorProfilesPage from './pages/MentorProfilesPage';
+import MarketTrendsPage from './pages/MarketTrendsPage';
+import HelpSupportPage from './pages/HelpSupportPage';
 import Navbar from './components/Navbar';
+import ChatBot from './components/ChatBot';
 import './index.css';
 
 function App() {
@@ -20,6 +33,7 @@ function App() {
             <AuthProvider>
                 <div className="app">
                     <Navbar />
+                    <ChatBot />
                     <AnimatePresence mode="wait">
                         <Routes>
                             {/* Public Routes */}
@@ -46,10 +60,22 @@ function App() {
                             {/* AI Features */}
                             <Route path="/ai-chat" element={<AIChatPage />} />
                             <Route path="/ai-result" element={<AICareerResultPage />} />
+                            <Route path="/resume-analyzer" element={<ResumeAnalyzerPage />} />
+                            <Route path="/education" element={<HigherStudiesPage />} />
+                            <Route path="/courses" element={<CoursesPage />} />
+                            <Route path="/jobs" element={<JobsPage />} />
+                            <Route path="/career-quiz" element={<CareerQuizPage />} />
+                            <Route path="/college-predictor" element={<CollegePredictorPage />} />
+                            <Route path="/goal-tracker" element={<GoalTrackerPage />} />
+                            <Route path="/mock-interview" element={<MockInterviewPage />} />
+                            <Route path="/skills-gap" element={<SkillsGapPage />} />
+                            <Route path="/mentors" element={<MentorProfilesPage />} />
+                            <Route path="/market-trends" element={<MarketTrendsPage />} />
 
                             {/* Account & Settings */}
                             <Route path="/account" element={<MyAccountPage />} />
                             <Route path="/settings" element={<SettingsPage />} />
+                            <Route path="/help" element={<HelpSupportPage />} />
 
                             {/* Legacy routes redirect to main dashboard */}
                             <Route path="/dashboard/general" element={<Navigate to="/dashboard" replace />} />

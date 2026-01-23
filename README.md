@@ -65,23 +65,32 @@ ORBIT AI is an **AI-powered career navigation platform** designed to help studen
 
 ## ✨ Core Features
 
-### 1. Multi-Step Signup Flow
-- **Step 1:** Basic Profile (Name, Email, Password, Education Level)
-- **Step 2:** Academic Profile (Institution, CGPA, Skills, Interests)
+### 🎯 Career Discovery
+- **Career Personality Quiz** — 7-question interactive quiz to discover ideal career paths
+- **AI Career Chat** — Conversational AI for personalized career guidance
+- **Skills Gap Analysis** — AI-powered skill gap detection with learning recommendations
 
-### 2. Career Knowledge Graph
-Structured understanding of skills, education, and roles—see how everything connects.
+### 🎓 Education Planning
+- **College Predictor** — Predict colleges based on JEE, NEET, CAT, 12th Board scores
+- **Higher Studies Explorer** — Browse MS, MBA, and study abroad options
+- **Course Recommendations** — Curated courses from top platforms
 
-### 3. What-If Career Simulation
-Explore multiple possible futures safely. Test decisions before committing.
+### 💼 Career Preparation
+- **AI Mock Interview** — Practice interviews with AI feedback (5 questions per session)
+- **Resume Analyzer** — Get AI insights on your resume
+- **Job Opportunities** — Browse and apply for relevant jobs
 
-### 4. Micro-Pivot Re-Routing
-Alternative paths when setbacks occur. Failure becomes a detour, not a dead end.
+### 📊 Market Intelligence
+- **Market Trends Live** — Real-time industry insights for 8 sectors
+- **Mentor Connect** — Connect with industry professionals
+- **Goal Tracker** — Set and track career milestones
 
-### 5. Social Authentication (Coming Soon)
-- Google Sign-In
-- GitHub Sign-In
-- LinkedIn Sign-In
+### 🔐 Profile-Locked Features
+Advanced features unlock after completing your academic profile:
+- AI Mock Interview
+- Skills Gap Analysis
+- Mentor Connect
+- Market Trends Live
 
 ---
 
@@ -95,13 +104,26 @@ Alternative paths when setbacks occur. Failure becomes a detour, not a dead end.
 
 ## 📱 Application Pages
 
-| Page | Purpose |
-|------|---------|
-| Landing Page | Product overview with GPS metaphor |
-| Login Page | Sign in with email or social providers |
-| Sign Up (Step 1) | Basic profile & education level |
-| Academic Profile (Step 2) | Skills, CGPA, setbacks |
-| Dashboard | GPS roadmap + What-If simulation |
+| Page | Description |
+|------|-------------|
+| **Landing Page** | Product overview with GPS metaphor |
+| **Login / Sign Up** | Authentication with multi-step profile |
+| **Dashboard** | Smart dashboard with career insights |
+| **AI Career Chat** | Conversational AI career guidance |
+| **Career Quiz** | Personality-based career discovery |
+| **College Predictor** | Predict colleges by exam scores |
+| **Goal Tracker** | Set and track career milestones |
+| **Mock Interview** | AI-powered interview practice 🔒 |
+| **Skills Gap** | AI skill gap analysis 🔒 |
+| **Mentors** | Connect with industry experts 🔒 |
+| **Market Trends** | Live industry insights 🔒 |
+| **Resume Analyzer** | AI resume feedback |
+| **Courses** | Course recommendations |
+| **Higher Studies** | Graduate study options |
+| **Jobs** | Job opportunities |
+| **Help & Support** | FAQs and contact |
+
+🔒 = Requires profile completion
 
 ---
 
@@ -246,16 +268,31 @@ Ai-Powered-Career-Navigation-System/
 
 ## 🔮 Roadmap
 
+### ✅ Completed
 - [x] Multi-step signup flow
 - [x] User authentication (JWT)
 - [x] Academic profile collection
-- [x] GPS-style career visualization
-- [x] What-If simulation UI
-- [x] Social login UI (Google, GitHub, LinkedIn)
+- [x] AI Career Chat with Gemini AI
+- [x] Career Personality Quiz
+- [x] College Predictor (JEE/NEET/CAT/Boards)
+- [x] AI Mock Interview with feedback
+- [x] Skills Gap Analysis
+- [x] Market Trends Live (8 industries)
+- [x] Mentor Profiles
+- [x] Goal Tracker with localStorage
+- [x] Resume Analyzer
+- [x] Help & Support page
+- [x] Mobile-responsive sidebar
+- [x] Profile-based page locking
+
+### 🚧 In Progress
+- [ ] Multi-language support (Hindi, Tamil, Telugu)
 - [ ] Social login backend integration
-- [ ] AI-powered career recommendations
-- [ ] Real career data API
-- [ ] Personalized roadmaps
+
+### 📋 Planned
+- [ ] Push notifications for goals
+- [ ] AI resume builder
+- [ ] Career path visualization
 
 ---
 

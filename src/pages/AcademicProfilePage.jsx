@@ -107,7 +107,7 @@ function AcademicProfilePage() {
         setIsLoading(true);
 
         try {
-            // Prepare data for API
+            // Prepare data
             const submitData = {
                 ...formData,
                 passing_in_year: formData.passing_in_year ? parseInt(formData.passing_in_year) : null,
@@ -116,11 +116,12 @@ function AcademicProfilePage() {
                 standing_arrears_count: formData.standing_arrears_count ? parseInt(formData.standing_arrears_count) : null
             };
 
-            const result = await submitAcademicProfile(submitData);
+            // Save profile locally (bypass backend for now)
+            localStorage.setItem('academicProfile', JSON.stringify(submitData));
+            localStorage.setItem('profileCompleted', 'true');
 
             // Update auth context
-            updateProfileStatus(result.profile_completed);
-            await refreshProfile();
+            updateProfileStatus(true);
 
             // Clear session storage
             sessionStorage.removeItem('orbitProfile');

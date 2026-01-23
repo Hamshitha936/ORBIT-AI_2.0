@@ -1,0 +1,221 @@
+.goals-page {
+    min-height: 100vh;
+    display: flex;
+}
+
+.goals-page .page-content {
+    flex: 1;
+    min-height: 100vh;
+    padding: 40px var(--spacing-lg) var(--spacing-2xl);
+    transition: margin-left 0.3s ease;
+}
+
+.goals-page .page-content.sidebar-open {
+    margin-left: 260px;
+}
+
+.goals-page .page-content.sidebar-collapsed {
+    margin-left: 72px;
+}
+
+@media (max-width: 768px) {
+
+    .goals-page .page-content.sidebar-open,
+    .goals-page .page-content.sidebar-collapsed {
+        margin-left: 0;
+    }
+}
+
+.goals-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xl);
+}
+
+.progress-card {
+    padding: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: var(--spacing-md);
+}
+
+.progress-header h3 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.progress-bar {
+    height: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-full);
+    transition: width 0.5s ease;
+}
+
+.goals-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.goal-card {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+}
+
+.goal-card.completed {
+    opacity: 0.6;
+}
+
+.goal-card.completed h4 {
+    text-decoration: line-through;
+}
+
+.goal-check {
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: color 0.2s;
+}
+
+.goal-check:hover {
+    color: var(--purple-400);
+}
+
+.goal-card.completed .goal-check {
+    color: #22c55e;
+}
+
+.goal-content {
+    flex: 1;
+}
+
+.goal-category {
+    font-size: 0.75rem;
+    color: var(--purple-400);
+    background: rgba(154, 109, 212, 0.15);
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-full);
+}
+
+.goal-content h4 {
+    margin: var(--spacing-sm) 0;
+    font-size: 1rem;
+}
+
+.goal-meta {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.goal-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.delete-btn {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
+}
+
+.delete-btn:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.empty-state {
+    padding: var(--spacing-2xl);
+    text-align: center;
+}
+
+.empty-state svg {
+    color: var(--purple-400);
+    opacity: 0.4;
+    margin-bottom: var(--spacing-md);
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: var(--spacing-lg);
+}
+
+.add-modal {
+    width: 100%;
+    max-width: 450px;
+    padding: var(--spacing-xl);
+}
+
+.add-modal h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-lg);
+}
+
+.add-modal .form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.add-modal .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: var(--spacing-sm);
+}
+
+.add-modal .form-group input,
+.add-modal .form-group select {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    color: var(--text-primary);
+}
+
+.add-modal .form-group select option {
+    background: #1a1a2e;
+    color: #fff;
+}
+
+.add-modal .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.add-modal .btn {
+    width: 100%;
+    margin-top: var(--spacing-md);
+}
