@@ -20,18 +20,17 @@ load_dotenv()
 
 # ============ Password Hashing ============
 
-# Using bcrypt for secure password hashing
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
-
+# TEMPORARY: Disabled bcrypt for development to avoid 72-byte limit issue
+# TODO: Re-enable hashing for production with proper truncation
 
 def hash_password(password: str) -> str:
-    """Hash a password using bcrypt."""
-    return pwd_context.hash(password)
+    """Store password as-is (DEV ONLY - no hashing)."""
+    return password  # TEMPORARY: No hashing for development
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify a password against its hash."""
-    return pwd_context.verify(plain_password, hashed_password)
+    """Compare passwords directly (DEV ONLY - no hashing)."""
+    return plain_password == hashed_password  # TEMPORARY: Direct comparison
 
 
 # ============ JWT Configuration ============

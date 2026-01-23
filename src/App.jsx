@@ -6,8 +6,7 @@ import LandingPage from './pages/LandingPage';
 import SignUpPage from './pages/SignUpPage';
 import LoginPage from './pages/LoginPage';
 import AcademicProfilePage from './pages/AcademicProfilePage';
-import GeneralDashboard from './pages/GeneralDashboard';
-import FullDashboard from './pages/FullDashboard';
+import DashboardPage from './pages/DashboardPage';
 import Navbar from './components/Navbar';
 import './index.css';
 
@@ -38,7 +37,7 @@ function App() {
                             <Route path="/academic-profile" element={<AcademicProfilePage />} />
 
                             {/* Single Dashboard - handles auth internally */}
-                            <Route path="/dashboard" element={<GeneralDashboard />} />
+                            <Route path="/dashboard" element={<DashboardPage />} />
 
                             {/* Legacy routes redirect to main dashboard */}
                             <Route path="/dashboard/general" element={<Navigate to="/dashboard" replace />} />

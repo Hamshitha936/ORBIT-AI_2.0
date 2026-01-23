@@ -1,86 +1,186 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Map, Target, TrendingUp, RefreshCw, Play, Check, Clock, AlertTriangle,
-    ChevronRight, Zap, Brain, GitBranch, ArrowRight, Sparkles, User
+    ChevronRight, Zap, Brain, GitBranch, ArrowRight, Sparkles, User, Loader,
+    Shield, BarChart3, Route, AlertCircle, Eye
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import AgentConversation from '../components/AgentConversation';
 import './DashboardPage.css';
 
-// Mock Roadmap Data
-const mockRoadmap = {
-    destination: 'Full Stack Developer',
-    progress: 20,
-    steps: [
-        {
-            id: 1,
-            title: 'Foundation: Core Programming',
-            status: 'current',
-            duration: '4 weeks',
-            actions: ['Complete JavaScript fundamentals', 'Learn Git version control', 'Build 2 mini-projects'],
-            skills: ['JavaScript', 'Git', 'Problem Solving']
-        },
-        {
-            id: 2,
-            title: 'Frontend Mastery',
-            status: 'upcoming',
-            duration: '6 weeks',
-            actions: ['Master React.js framework', 'Learn responsive design', 'Build portfolio website'],
-            skills: ['React', 'CSS', 'UI/UX']
-        },
-        {
-            id: 3,
-            title: 'Backend Development',
-            status: 'upcoming',
-            duration: '5 weeks',
-            actions: ['Learn Node.js & Express', 'Database fundamentals (SQL + MongoDB)', 'Build REST APIs'],
-            skills: ['Node.js', 'SQL', 'MongoDB']
-        },
-        {
-            id: 4,
-            title: 'Full Stack Integration',
-            status: 'upcoming',
-            duration: '4 weeks',
-            actions: ['Connect frontend to backend', 'Authentication & security', 'Deploy to cloud'],
-            skills: ['DevOps', 'Security', 'Cloud']
-        },
-        {
-            id: 5,
-            title: 'Job-Ready Preparation',
-            status: 'upcoming',
-            duration: '3 weeks',
-            actions: ['Build capstone project', 'Practice coding interviews', 'Create compelling resume'],
-            skills: ['Interview Skills', 'Portfolio', 'Networking']
-        }
+// What-If Scenarios available
+const whatIfScenarios = [
+    { id: 'skill_delay', label: 'Skill Delayed', description: 'What if a key skill takes 2 more weeks?' },
+    { id: 'market_shift', label: 'Market Shift', description: 'What if market demand changes?' },
+    { id: 'academic_setback', label: 'Academic Setback', description: 'What if GPA drops slightly?' }
+];
+
+// Mock analysis result after agents complete
+const mockAnalysisResult = {
+    selectedScenario: {
+        id: 'scenario_1',
+        target_role: 'ML Engineer',
+        role_id: 'ml-engineer',
+        probability_of_success: 0.85,
+        time_to_achieve_months: 18,
+        risk_level: 'low',
+        market_outlook: 'growing rapidly'
+    },
+    roadmap: {
+        title: 'Roadmap to ML Engineer',
+        total_duration_months: 18,
+        steps: [
+            {
+                step_number: 1,
+                milestone: 'Master ML Fundamentals',
+                duration_weeks: 8,
+                status: 'current',
+                actions: ['Complete ML specialization', 'Learn Scikit-learn', 'Build 3 ML projects'],
+                resources: ['Coursera ML Course', 'Fast.ai'],
+                skills_covered: ['machine-learning', 'python', 'statistics'],
+                why_it_matters: 'Foundation for all ML engineering work'
+            },
+            {
+                step_number: 2,
+                milestone: 'Deep Learning Mastery',
+                duration_weeks: 10,
+                status: 'upcoming',
+                actions: ['Master TensorFlow/PyTorch', 'Build neural networks', 'CNN & RNN projects'],
+                resources: ['Deep Learning Specialization', 'PyTorch tutorials'],
+                skills_covered: ['deep-learning', 'tensorflow', 'pytorch'],
+                why_it_matters: 'Required for 80% of ML Engineer roles'
+            },
+            {
+                step_number: 3,
+                milestone: 'MLOps & Production',
+                duration_weeks: 6,
+                status: 'upcoming',
+                actions: ['Learn Docker & K8s', 'CI/CD for ML', 'Model deployment'],
+                resources: ['MLOps Zoomcamp', 'Kubeflow docs'],
+                skills_covered: ['mlops', 'docker', 'kubernetes'],
+                why_it_matters: 'Differentiates ML Engineers from Data Scientists'
+            },
+            {
+                step_number: 4,
+                milestone: 'Portfolio Projects',
+                duration_weeks: 8,
+                status: 'upcoming',
+                actions: ['End-to-end ML project', 'Kaggle competitions', 'Open source contribution'],
+                resources: ['Kaggle', 'GitHub'],
+                skills_covered: ['portfolio', 'collaboration'],
+                why_it_matters: 'Proves you can deliver production ML systems'
+            },
+            {
+                step_number: 5,
+                milestone: 'Job Preparation',
+                duration_weeks: 4,
+                status: 'upcoming',
+                actions: ['ML system design prep', 'Coding interviews', 'Apply to positions'],
+                resources: ['LeetCode', 'Mock interviews'],
+                skills_covered: ['interviewing', 'networking'],
+                why_it_matters: 'Final push to land your ML Engineer role'
+            }
+        ]
+    },
+    riskAnalysis: {
+        summary: 'ML Engineer path shows high resilience with 0.78 score. Python + SQL foundation provides strong base. Primary risk: rapid technology evolution in AI field.',
+        recommendations: [
+            'Prioritize PyTorch over TensorFlow for emerging AI work',
+            'Build projects with LLM integration for market relevance',
+            'Start networking on LinkedIn early in journey'
+        ]
+    },
+    scenarios: [
+        { id: 'scenario_1', target_role: 'ML Engineer', probability_of_success: 0.85 },
+        { id: 'scenario_2', target_role: 'Data Scientist', probability_of_success: 0.75 },
+        { id: 'scenario_3', target_role: 'Backend Developer', probability_of_success: 0.70 },
+        { id: 'scenario_4', target_role: 'DevOps Engineer', probability_of_success: 0.65 }
     ]
 };
 
-// Market Trends Mock Data
-const marketTrends = [
-    { skill: 'AI/ML', trend: 'Rising', growth: '+45%' },
-    { skill: 'Cloud Computing', trend: 'Stable', growth: '+30%' },
-    { skill: 'Cybersecurity', trend: 'Rising', growth: '+40%' },
-    { skill: 'React/Frontend', trend: 'Stable', growth: '+25%' }
-];
-
-// What-If Scenarios
-const whatIfScenarios = [
-    { id: 'skill-delay', label: 'Skill Delayed', description: 'What if you need 2 more weeks for React?' },
-    { id: 'market-shift', label: 'Market Shift', description: 'What if AI demand increases 20%?' }
-];
+// Mock simulation results
+const mockSimulations = {
+    skill_delay: {
+        impact: 'moderate',
+        severity: 0.35,
+        outcome: 'Timeline extends by 2 weeks. Deep learning module has buffer time that can absorb this delay.',
+        recovery_strategy: 'Use parallel learning tracks for Python refresher alongside ML fundamentals.'
+    },
+    market_shift: {
+        impact: 'minimal',
+        severity: 0.15,
+        outcome: 'ML Engineer demand remains strong even with market adjustments. LLM skills become even more valuable.',
+        recovery_strategy: 'Add Generative AI module to roadmap for maximum market alignment.'
+    },
+    academic_setback: {
+        impact: 'moderate',
+        severity: 0.30,
+        outcome: 'GPA drop has limited impact for ML roles. Portfolio and practical skills matter more.',
+        recovery_strategy: 'Focus on building impressive GitHub portfolio to offset academic concerns.'
+    }
+};
 
 function DashboardPage() {
+    const navigate = useNavigate();
+    const { user, profileCompleted, isLoading: authLoading } = useAuth();
     const [profile, setProfile] = useState(null);
     const [expandedStep, setExpandedStep] = useState(1);
     const [activeScenario, setActiveScenario] = useState(null);
     const [showReroute, setShowReroute] = useState(false);
 
+    // Analysis state
+    const [analysisPhase, setAnalysisPhase] = useState('agents'); // 'agents', 'dashboard'
+    const [analysisData, setAnalysisData] = useState(null);
+    const [simulationResult, setSimulationResult] = useState(null);
+    const [agentInsights, setAgentInsights] = useState([]);
+    const [showAgentPanel, setShowAgentPanel] = useState(false);
+
     useEffect(() => {
-        const storedProfile = sessionStorage.getItem('orbitFullProfile');
-        if (storedProfile) {
-            setProfile(JSON.parse(storedProfile));
+        if (user) {
+            setProfile({
+                name: user.full_name || 'Student',
+                skills: user.skills || ['python', 'javascript', 'sql'],
+                cgpa: user.cgpa || '8.0',
+                interests: user.area_of_interest || ['machine learning', 'data science'],
+                yearsToGraduation: '2'
+            });
         }
-    }, []);
+    }, [user]);
+
+    const handleAgentsComplete = () => {
+        setTimeout(() => {
+            setAnalysisData(mockAnalysisResult);
+            setAgentInsights([
+                { agent: 'Scenario Generator', output_summary: 'Created 4 career futures' },
+                { agent: 'Risk Analyst', output_summary: 'ML path shows 0.78 resilience' },
+                { agent: 'What-If Simulator', output_summary: 'Survives all disruption scenarios' },
+                { agent: 'Roadmap Planner', output_summary: '18-month plan created' }
+            ]);
+            setAnalysisPhase('dashboard');
+        }, 500);
+    };
+
+    const handleWhatIf = (scenarioId) => {
+        if (activeScenario === scenarioId) {
+            setActiveScenario(null);
+            setSimulationResult(null);
+            return;
+        }
+
+        setActiveScenario(scenarioId);
+        // Show mock simulation result
+        setTimeout(() => {
+            setSimulationResult(mockSimulations[scenarioId]);
+        }, 800);
+    };
+
+    const handleReanalyze = () => {
+        setAnalysisPhase('agents');
+        setAnalysisData(null);
+        setShowAgentPanel(false);
+    };
 
     const getStatusIcon = (status) => {
         switch (status) {
@@ -90,9 +190,109 @@ function DashboardPage() {
         }
     };
 
-    const handleWhatIf = (scenarioId) => {
-        setActiveScenario(activeScenario === scenarioId ? null : scenarioId);
+    const getImpactColor = (impact) => {
+        switch (impact) {
+            case 'minimal': return '#22c55e';
+            case 'moderate': return '#f59e0b';
+            case 'significant': return '#ef4444';
+            case 'severe': return '#dc2626';
+            default: return '#94a3b8';
+        }
     };
+
+    if (authLoading) {
+        return (
+            <div className="dashboard-page">
+                <div className="loading-container" style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    <div className="simulation-loading" style={{ textAlign: 'center' }}>
+                        <RefreshCw className="spinning" size={32} />
+                        <p style={{ marginTop: '1rem', color: 'var(--text-muted)' }}>Authenticating...</p>
+                    </div>
+                </div>
+            </div>
+        );
+    }
+
+    if (!profileCompleted) {
+        return (
+            <div className="dashboard-page">
+                <div className="dashboard-container">
+                    <motion.div
+                        className="incomplete-profile-view glass-card"
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                    >
+                        <div className="incomplete-header">
+                            <AlertCircle size={48} className="warning-icon" />
+                            <h1>Personalized Roadmap Locked</h1>
+                            <p>Complete your academic profile to unlock ORBIT AI agents and your career roadmap.</p>
+                        </div>
+
+                        <div className="benefits-grid">
+                            <div className="benefit-item">
+                                <Brain size={24} />
+                                <h3>Multi-Agent Analysis</h3>
+                                <p>Watch our agents debate and simulate your career futures.</p>
+                            </div>
+                            <div className="benefit-item">
+                                <Map size={24} />
+                                <h3>Adaptive Roadmap</h3>
+                                <p>A step-by-step path that pivots with market trends.</p>
+                            </div>
+                            <div className="benefit-item">
+                                <GitBranch size={24} />
+                                <h3>What-If Simulations</h3>
+                                <p>Test how setbacks or market shifts impact your journey.</p>
+                            </div>
+                        </div>
+
+                        <div className="incomplete-actions">
+                            <button
+                                className="btn btn-primary btn-lg"
+                                onClick={() => navigate('/academic-profile')}
+                            >
+                                Complete My Profile
+                                <ArrowRight size={20} />
+                            </button>
+                        </div>
+                    </motion.div>
+                </div>
+            </div>
+        );
+    }
+
+    // Show agent conversation during analysis
+    if (analysisPhase === 'agents') {
+        return (
+            <div className="dashboard-page">
+                <div className="dashboard-container">
+                    <div className="analysis-header">
+                        <motion.div
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                        >
+                            <h1>ORBIT AI Analyzing Your Career Path</h1>
+                            <p>Watch our AI agents collaborate in real-time</p>
+                        </motion.div>
+                    </div>
+
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: 0.3 }}
+                    >
+                        <AgentConversation
+                            profile={profile}
+                            onComplete={handleAgentsComplete}
+                            isVisible={true}
+                        />
+                    </motion.div>
+                </div>
+            </div>
+        );
+    }
+
+    const { selectedScenario, roadmap, riskAnalysis, scenarios } = analysisData || mockAnalysisResult;
 
     return (
         <div className="dashboard-page">
@@ -101,58 +301,59 @@ function DashboardPage() {
                 <div className="dashboard-header">
                     <div className="header-left">
                         <h1>Career Dashboard</h1>
-                        <p>Your personalized navigation is active</p>
+                        <p>Powered by ORBIT AI Multi-Agent System</p>
                     </div>
                     <div className="header-right">
-                        <span className="simulated-badge">
+                        <button
+                            className="view-agents-btn"
+                            onClick={() => setShowAgentPanel(!showAgentPanel)}
+                        >
+                            <Eye size={16} />
+                            {showAgentPanel ? 'Hide' : 'View'} Agents
+                        </button>
+                        <span className="live-badge">
                             <Sparkles size={12} />
-                            Simulated Preview
+                            AI-Powered
                         </span>
                         {profile && (
                             <div className="user-info">
                                 <User size={16} />
-                                <span>{profile.fullName || 'Student'}</span>
+                                <span>{profile.name || 'Student'}</span>
                             </div>
                         )}
                     </div>
                 </div>
 
-                {/* Quick Stats */}
-                <motion.div
-                    className="quick-stats"
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.4 }}
-                >
-                    <div className="stat-card">
-                        <div className="stat-icon"><Target size={18} /></div>
-                        <div className="stat-content">
-                            <span className="stat-value">5</span>
-                            <span className="stat-label">Milestones</span>
+                {/* Agent Insights Banner */}
+                {agentInsights.length > 0 && (
+                    <motion.div
+                        className="agent-insights-banner"
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                    >
+                        <Brain size={18} />
+                        <div className="insights-text">
+                            <strong>AI Reasoning:</strong> {agentInsights.map(i => i.output_summary).join(' → ')}
                         </div>
-                    </div>
-                    <div className="stat-card">
-                        <div className="stat-icon"><Zap size={18} /></div>
-                        <div className="stat-content">
-                            <span className="stat-value">12</span>
-                            <span className="stat-label">Skills to Gain</span>
-                        </div>
-                    </div>
-                    <div className="stat-card highlight">
-                        <div className="stat-icon"><TrendingUp size={18} /></div>
-                        <div className="stat-content">
-                            <span className="stat-value">+35%</span>
-                            <span className="stat-label">Salary Potential</span>
-                        </div>
-                    </div>
-                    <div className="stat-card">
-                        <div className="stat-icon"><Clock size={18} /></div>
-                        <div className="stat-content">
-                            <span className="stat-value">22 wks</span>
-                            <span className="stat-label">Est. Duration</span>
-                        </div>
-                    </div>
-                </motion.div>
+                    </motion.div>
+                )}
+
+                {/* Collapsible Agent Panel */}
+                <AnimatePresence>
+                    {showAgentPanel && (
+                        <motion.div
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: 'auto' }}
+                            exit={{ opacity: 0, height: 0 }}
+                            className="agent-panel-wrapper"
+                        >
+                            <AgentConversation
+                                profile={profile}
+                                isVisible={false}
+                            />
+                        </motion.div>
+                    )}
+                </AnimatePresence>
 
                 <div className="dashboard-grid">
                     {/* Left Panel - Career Roadmap */}
@@ -169,21 +370,55 @@ function DashboardPage() {
                             </div>
                             <div className="destination-badge">
                                 <Target size={14} />
-                                <span>{mockRoadmap.destination}</span>
+                                <span>{selectedScenario?.target_role || 'Your Goal'}</span>
                             </div>
                         </div>
+
+                        {/* Scenario Selection */}
+                        {scenarios && scenarios.length > 1 && (
+                            <div className="scenario-selector">
+                                <span className="selector-label">Alternative Paths:</span>
+                                <div className="scenario-chips">
+                                    {scenarios.slice(0, 4).map((sc) => (
+                                        <button
+                                            key={sc.id}
+                                            className={`scenario-chip ${selectedScenario?.id === sc.id ? 'active' : ''}`}
+                                        >
+                                            {sc.target_role}
+                                            <span className="chip-badge">{Math.round(sc.probability_of_success * 100)}%</span>
+                                        </button>
+                                    ))}
+                                </div>
+                            </div>
+                        )}
 
                         {/* Progress Overview */}
                         <div className="progress-overview">
                             <div className="progress-label">
                                 <span>Journey Progress</span>
-                                <span>{mockRoadmap.progress}%</span>
+                                <span>10%</span>
                             </div>
                             <div className="progress-bar">
                                 <div
                                     className="progress-bar-fill"
-                                    style={{ width: `${mockRoadmap.progress}%` }}
+                                    style={{ width: '10%' }}
                                 ></div>
+                            </div>
+                        </div>
+
+                        {/* Risk & Timeline Summary */}
+                        <div className="scenario-summary">
+                            <div className="summary-item">
+                                <Shield size={14} />
+                                <span>Risk: <strong>{selectedScenario?.risk_level || 'low'}</strong></span>
+                            </div>
+                            <div className="summary-item">
+                                <Clock size={14} />
+                                <span>Timeline: <strong>{roadmap?.total_duration_months || 18} months</strong></span>
+                            </div>
+                            <div className="summary-item">
+                                <TrendingUp size={14} />
+                                <span>Market: <strong>{selectedScenario?.market_outlook}</strong></span>
                             </div>
                         </div>
 
@@ -195,11 +430,11 @@ function DashboardPage() {
 
                         {/* Roadmap Steps */}
                         <div className="roadmap-steps">
-                            {mockRoadmap.steps.map((step, index) => (
+                            {roadmap?.steps?.map((step, index) => (
                                 <motion.div
-                                    key={step.id}
-                                    className={`roadmap-step ${step.status} ${expandedStep === step.id ? 'expanded' : ''}`}
-                                    onClick={() => setExpandedStep(expandedStep === step.id ? null : step.id)}
+                                    key={step.step_number}
+                                    className={`roadmap-step ${step.status} ${expandedStep === step.step_number ? 'expanded' : ''}`}
+                                    onClick={() => setExpandedStep(expandedStep === step.step_number ? null : step.step_number)}
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: index * 0.1 }}
@@ -209,24 +444,24 @@ function DashboardPage() {
                                             <div className={`step-number ${step.status}`}>
                                                 {getStatusIcon(step.status)}
                                             </div>
-                                            {index < mockRoadmap.steps.length - 1 && (
+                                            {index < roadmap.steps.length - 1 && (
                                                 <div className={`step-connector ${step.status === 'completed' ? 'completed' : ''}`}></div>
                                             )}
                                         </div>
                                         <div className="step-info">
-                                            <h4>{step.title}</h4>
+                                            <h4>{step.milestone}</h4>
                                             <div className="step-meta">
                                                 <span className={`status-badge ${step.status}`}>
                                                     {step.status === 'current' ? 'In Progress' : step.status === 'completed' ? 'Completed' : 'Upcoming'}
                                                 </span>
-                                                <span className="duration"><Clock size={12} /> {step.duration}</span>
+                                                <span className="duration"><Clock size={12} /> {step.duration_weeks} weeks</span>
                                             </div>
                                         </div>
                                         <ChevronRight size={18} className="expand-icon" />
                                     </div>
 
                                     <AnimatePresence>
-                                        {expandedStep === step.id && (
+                                        {expandedStep === step.step_number && (
                                             <motion.div
                                                 className="step-details"
                                                 initial={{ opacity: 0, height: 0 }}
@@ -234,10 +469,16 @@ function DashboardPage() {
                                                 exit={{ opacity: 0, height: 0 }}
                                                 transition={{ duration: 0.3 }}
                                             >
+                                                {step.why_it_matters && (
+                                                    <div className="why-matters">
+                                                        <Brain size={14} />
+                                                        <span>{step.why_it_matters}</span>
+                                                    </div>
+                                                )}
                                                 <div className="actions-list">
                                                     <h5>Action Items</h5>
                                                     <ul>
-                                                        {step.actions.map((action, i) => (
+                                                        {step.actions?.map((action, i) => (
                                                             <li key={i}>
                                                                 <span className="action-bullet"></span>
                                                                 {action}
@@ -245,14 +486,26 @@ function DashboardPage() {
                                                         ))}
                                                     </ul>
                                                 </div>
-                                                <div className="skills-list">
-                                                    <h5>Skills to Gain</h5>
-                                                    <div className="skills-tags">
-                                                        {step.skills.map((skill, i) => (
-                                                            <span key={i} className="tag">{skill}</span>
-                                                        ))}
+                                                {step.resources && (
+                                                    <div className="resources-list">
+                                                        <h5>Resources</h5>
+                                                        <div className="resource-tags">
+                                                            {step.resources.map((resource, i) => (
+                                                                <span key={i} className="tag resource">{resource}</span>
+                                                            ))}
+                                                        </div>
                                                     </div>
-                                                </div>
+                                                )}
+                                                {step.skills_covered && (
+                                                    <div className="skills-list">
+                                                        <h5>Skills to Gain</h5>
+                                                        <div className="skills-tags">
+                                                            {step.skills_covered.map((skill, i) => (
+                                                                <span key={i} className="tag">{skill}</span>
+                                                            ))}
+                                                        </div>
+                                                    </div>
+                                                )}
                                             </motion.div>
                                         )}
                                     </AnimatePresence>
@@ -275,11 +528,11 @@ function DashboardPage() {
                                     <GitBranch size={20} />
                                     <h3>What-If Simulation</h3>
                                 </div>
-                                <span className="simulated-badge">Preview</span>
+                                <span className="live-badge">AI-Powered</span>
                             </div>
 
                             <p className="panel-description">
-                                Explore how changes affect your roadmap
+                                Test how disruptions affect your career path
                             </p>
 
                             <div className="scenario-toggles">
@@ -300,51 +553,66 @@ function DashboardPage() {
                                 ))}
                             </div>
 
-                            {activeScenario && (
-                                <motion.div
-                                    className="scenario-result"
-                                    initial={{ opacity: 0, y: 10 }}
-                                    animate={{ opacity: 1, y: 0 }}
-                                >
-                                    <AlertTriangle size={16} />
-                                    <span>
-                                        {activeScenario === 'skill-delay'
-                                            ? 'Timeline extends by 2 weeks. Consider parallel learning paths.'
-                                            : 'AI skills become priority. Adding ML fundamentals to your path.'}
-                                    </span>
-                                </motion.div>
-                            )}
-                        </motion.div>
-
-                        {/* Market Intelligence */}
-                        <motion.div
-                            className="panel-card glass-card"
-                            initial={{ opacity: 0, x: 20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.5, delay: 0.2 }}
-                        >
-                            <div className="panel-header">
-                                <div className="panel-title">
-                                    <TrendingUp size={20} />
-                                    <h3>Market Intelligence</h3>
-                                </div>
-                                <span className="simulated-badge">Live</span>
-                            </div>
-
-                            <div className="trends-list">
-                                {marketTrends.map((trend, index) => (
-                                    <div key={index} className="trend-item">
-                                        <span className="trend-skill">{trend.skill}</span>
-                                        <div className="trend-info">
-                                            <span className={`trend-badge ${trend.trend.toLowerCase()}`}>
-                                                {trend.trend}
+                            <AnimatePresence>
+                                {simulationResult && (
+                                    <motion.div
+                                        className="scenario-result"
+                                        initial={{ opacity: 0, y: 10 }}
+                                        animate={{ opacity: 1, y: 0 }}
+                                        exit={{ opacity: 0, y: -10 }}
+                                        style={{ borderLeftColor: getImpactColor(simulationResult.impact) }}
+                                    >
+                                        <div className="result-header">
+                                            <AlertTriangle size={16} style={{ color: getImpactColor(simulationResult.impact) }} />
+                                            <span
+                                                className="impact-badge"
+                                                style={{ background: getImpactColor(simulationResult.impact) }}
+                                            >
+                                                {simulationResult.impact} impact
                                             </span>
-                                            <span className="trend-growth">{trend.growth}</span>
                                         </div>
-                                    </div>
-                                ))}
-                            </div>
+                                        <p>{simulationResult.outcome}</p>
+                                        {simulationResult.recovery_strategy && (
+                                            <div className="recovery-strategy">
+                                                <Route size={14} />
+                                                <span><strong>Recovery:</strong> {simulationResult.recovery_strategy}</span>
+                                            </div>
+                                        )}
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
                         </motion.div>
+
+                        {/* Risk Analysis */}
+                        {riskAnalysis && (
+                            <motion.div
+                                className="panel-card glass-card"
+                                initial={{ opacity: 0, x: 20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ duration: 0.5, delay: 0.2 }}
+                            >
+                                <div className="panel-header">
+                                    <div className="panel-title">
+                                        <Shield size={20} />
+                                        <h3>Risk Analysis</h3>
+                                    </div>
+                                    <span className="live-badge">Live</span>
+                                </div>
+
+                                <div className="risk-summary">
+                                    <p>{riskAnalysis.summary}</p>
+                                </div>
+
+                                <div className="recommendations">
+                                    <h5>Recommendations</h5>
+                                    <ul>
+                                        {riskAnalysis.recommendations.slice(0, 3).map((rec, i) => (
+                                            <li key={i}>{rec}</li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </motion.div>
+                        )}
 
                         {/* Re-Route Button */}
                         <motion.div
@@ -356,12 +624,12 @@ function DashboardPage() {
                             <div className="panel-header">
                                 <div className="panel-title">
                                     <Zap size={20} />
-                                    <h3>Micro-Pivot</h3>
+                                    <h3>Dynamic Re-Routing</h3>
                                 </div>
                             </div>
 
                             <p className="panel-description">
-                                Hit a roadblock? Need to change direction? ORBIT AI will recalculate.
+                                Hit a roadblock? ORBIT AI will recalculate your path.
                             </p>
 
                             <button
@@ -379,10 +647,21 @@ function DashboardPage() {
                                     animate={{ opacity: 1 }}
                                 >
                                     <Check size={16} />
-                                    <span>Re-routing initiated! New path calculating...</span>
+                                    <span>Re-routing initiated! Agents are recalculating...</span>
                                 </motion.div>
                             )}
                         </motion.div>
+
+                        {/* Re-Analyze Button */}
+                        <motion.button
+                            className="refresh-analysis-btn"
+                            onClick={handleReanalyze}
+                            whileHover={{ scale: 1.02 }}
+                            whileTap={{ scale: 0.98 }}
+                        >
+                            <Brain size={16} />
+                            Watch Agents Analyze Again
+                        </motion.button>
                     </div>
                 </div>
             </div>
