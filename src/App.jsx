@@ -10,6 +10,7 @@ import SmartDashboard from './pages/SmartDashboard';
 import MyAccountPage from './pages/MyAccountPage';
 import SettingsPage from './pages/SettingsPage';
 import AIChatPage from './pages/AIChatPage';
+import AICareerResultPage from './pages/AICareerResultPage';
 import Navbar from './components/Navbar';
 import './index.css';
 
@@ -39,11 +40,12 @@ function App() {
                             {/* Profile Completion (part of signup flow) */}
                             <Route path="/academic-profile" element={<AcademicProfilePage />} />
 
-                            {/* Smart Dashboard - shows AI dashboard when profile complete */}
+                            {/* Dashboard */}
                             <Route path="/dashboard" element={<SmartDashboard />} />
 
-                            {/* AI Chat */}
+                            {/* AI Features */}
                             <Route path="/ai-chat" element={<AIChatPage />} />
+                            <Route path="/ai-result" element={<AICareerResultPage />} />
 
                             {/* Account & Settings */}
                             <Route path="/account" element={<MyAccountPage />} />

@@ -2,7 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Home, Map, TrendingUp, Target, User,
-    Settings, LogOut, Sparkles, MessageSquare,
+    Settings, LogOut, Sparkles, MessageSquare, BarChart3,
     GraduationCap, Briefcase, Award, HelpCircle
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
@@ -11,6 +11,7 @@ import './Sidebar.css';
 const menuItems = [
     { id: 'home', label: 'Dashboard', icon: <Home size={20} />, path: '/dashboard' },
     { id: 'ai-chat', label: 'AI Career Chat', icon: <MessageSquare size={20} />, path: '/ai-chat' },
+    { id: 'ai-result', label: 'AI Career Result', icon: <BarChart3 size={20} />, path: '/ai-result' },
     { id: 'roadmap', label: 'Career Roadmap', icon: <Map size={20} />, path: '/roadmap' },
     { id: 'trends', label: 'Market Trends', icon: <TrendingUp size={20} />, path: '/trends' },
     { id: 'skills', label: 'Skill Analysis', icon: <Sparkles size={20} />, path: '/skills' },

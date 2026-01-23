@@ -1,11 +1,10 @@
 import { useAuth } from '../context/AuthContext';
-import DashboardPage from './DashboardPage';
 import GeneralDashboard from './GeneralDashboard';
 import { RefreshCw } from 'lucide-react';
 
-// Smart Dashboard - shows full AI dashboard when profile is completed
+// Smart Dashboard - shows GeneralDashboard with sidebar
 function SmartDashboard() {
-    const { profileCompleted, isLoading } = useAuth();
+    const { isLoading } = useAuth();
 
     if (isLoading) {
         return (
@@ -24,13 +23,8 @@ function SmartDashboard() {
         );
     }
 
-    // If profile is completed, show full AI dashboard with career roadmap
-    if (profileCompleted) {
-        return <DashboardPage />;
-    }
-
-    // Otherwise show limited dashboard
-    return <GeneralDashboard showSidebar={true} />;
+    // Always show GeneralDashboard - AI results are now on separate page
+    return <GeneralDashboard />;
 }
 
 export default SmartDashboard;
