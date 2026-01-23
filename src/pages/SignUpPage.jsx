@@ -3,8 +3,9 @@ import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
     User, Mail, GraduationCap, Sparkles, Target, ArrowRight,
-    Check, School, FlaskConical, Cpu
+    Check, School, FlaskConical, Cpu, Lock, Eye, EyeOff
 } from 'lucide-react';
+import { signup, login } from '../services/authService';
 import './SignUpPage.css';
 
 const educationLevels = [
@@ -24,10 +25,14 @@ function SignUpPage() {
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
+        password: '',
         educationLevel: '',
         interests: [],
         careerGoal: ''
     });
+    const [showPassword, setShowPassword] = useState(false);
+    const [error, setError] = useState('');
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleInterestToggle = (interest) => {
         setFormData(prev => ({
@@ -38,14 +43,39 @@ function SignUpPage() {
         }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Store profile data
-        sessionStorage.setItem('orbitProfile', JSON.stringify(formData));
-        navigate('/academic-profile');
+        setError('');
+        setIsLoading(true);
+
+        try {
+            // Create account with backend
+            await signup(formData.email, formData.password);
+
+            // Login to get token
+            const loginResult = await login(formData.email, formData.password);
+
+            // Store profile data for the next step
+            sessionStorage.setItem('orbitProfile', JSON.stringify({
+                fullName: formData.fullName,
+                educationLevel: formData.educationLevel,
+                interests: formData.interests,
+                careerGoal: formData.careerGoal
+            }));
+
+            // Store a flag to indicate we need to go to academic profile
+            sessionStorage.setItem('redirectToAcademicProfile', 'true');
+
+            // Redirect to Academic Profile (Step 2)
+            window.location.href = '/academic-profile';
+        } catch (err) {
+            setError(err.message || 'Failed to create account');
+        } finally {
+            setIsLoading(false);
+        }
     };
 
-    const isFormValid = formData.fullName && formData.email && formData.educationLevel;
+    const isFormValid = formData.fullName && formData.email && formData.password && formData.password.length >= 6 && formData.educationLevel;
 
     return (
         <div className="signup-page">
@@ -98,14 +128,22 @@ function SignUpPage() {
                             <div className="step-dot active">1</div>
                             <div className="step-line"></div>
                             <div className="step-dot">2</div>
-                            <div className="step-line"></div>
-                            <div className="step-dot">3</div>
                         </div>
-                        <span className="step-label">Step 1 of 3: Basic Profile</span>
+                        <span className="step-label">Step 1 of 2: Basic Profile</span>
                     </div>
 
                     <h3>Let's Get Started ✨</h3>
                     <p className="form-subtitle">Tell us about yourself so we can personalize your career navigation</p>
+
+                    {error && (
+                        <motion.div
+                            className="error-message"
+                            initial={{ opacity: 0, y: -10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                        >
+                            {error}
+                        </motion.div>
+                    )}
 
                     <form onSubmit={handleSubmit}>
                         {/* Full Name */}
@@ -121,6 +159,7 @@ function SignUpPage() {
                                 value={formData.fullName}
                                 onChange={(e) => setFormData(prev => ({ ...prev, fullName: e.target.value }))}
                                 required
+                                disabled={isLoading}
                             />
                         </div>
 
@@ -137,7 +176,36 @@ function SignUpPage() {
                                 value={formData.email}
                                 onChange={(e) => setFormData(prev => ({ ...prev, email: e.target.value }))}
                                 required
+                                disabled={isLoading}
                             />
+                        </div>
+
+                        {/* Password */}
+                        <div className="form-group">
+                            <label className="form-label">
+                                <Lock size={16} />
+                                Password
+                                <span className="label-hint">(min 6 characters)</span>
+                            </label>
+                            <div className="password-input-wrapper">
+                                <input
+                                    type={showPassword ? 'text' : 'password'}
+                                    className="form-input"
+                                    placeholder="Create a secure password"
+                                    value={formData.password}
+                                    onChange={(e) => setFormData(prev => ({ ...prev, password: e.target.value }))}
+                                    required
+                                    minLength={6}
+                                    disabled={isLoading}
+                                />
+                                <button
+                                    type="button"
+                                    className="password-toggle"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                >
+                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                </button>
+                            </div>
                         </div>
 
                         {/* Education Level */}
@@ -153,6 +221,7 @@ function SignUpPage() {
                                         type="button"
                                         className={`education-option ${formData.educationLevel === level.id ? 'selected' : ''}`}
                                         onClick={() => setFormData(prev => ({ ...prev, educationLevel: level.id }))}
+                                        disabled={isLoading}
                                     >
                                         <div className="option-icon">{level.icon}</div>
                                         <div className="option-info">
@@ -181,6 +250,7 @@ function SignUpPage() {
                                         type="button"
                                         className={`interest-tag ${formData.interests.includes(interest) ? 'selected' : ''}`}
                                         onClick={() => handleInterestToggle(interest)}
+                                        disabled={isLoading}
                                     >
                                         {formData.interests.includes(interest) && <Check size={14} />}
                                         {interest}
@@ -202,6 +272,7 @@ function SignUpPage() {
                                 placeholder="e.g., Software Engineer at Google"
                                 value={formData.careerGoal}
                                 onChange={(e) => setFormData(prev => ({ ...prev, careerGoal: e.target.value }))}
+                                disabled={isLoading}
                             />
                         </div>
 
@@ -212,15 +283,24 @@ function SignUpPage() {
                         <button
                             type="submit"
                             className="btn btn-primary btn-lg submit-btn"
-                            disabled={!isFormValid}
+                            disabled={!isFormValid || isLoading}
                         >
-                            Continue to Academic Profile
-                            <ArrowRight size={20} />
+                            {isLoading ? (
+                                <>
+                                    <span className="loading-spinner"></span>
+                                    Creating Account...
+                                </>
+                            ) : (
+                                <>
+                                    Continue to Academic Profile
+                                    <ArrowRight size={20} />
+                                </>
+                            )}
                         </button>
                     </form>
 
                     <div className="form-footer">
-                        <p>Already have a profile? <Link to="/dashboard">Go to Dashboard</Link></p>
+                        <p>Already have an account? <Link to="/login">Sign In</Link></p>
                     </div>
                 </motion.div>
             </div>
@@ -229,3 +309,4 @@ function SignUpPage() {
 }
 
 export default SignUpPage;
+

@@ -1,0 +1,365 @@
+.full-dashboard {
+    min-height: 100vh;
+    padding: 100px var(--spacing-lg) var(--spacing-2xl);
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-xl);
+}
+
+.header-content h1 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.header-content h1 svg {
+    color: var(--gold-400);
+}
+
+.header-content p {
+    color: var(--text-muted);
+    font-size: 1rem;
+}
+
+.progress-ring {
+    width: 100px;
+    height: 100px;
+    background: conic-gradient(var(--orange-400) 0% 65%, var(--surface-elevated) 65% 100%);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.ring-inner {
+    width: 80px;
+    height: 80px;
+    background: var(--surface-card);
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--orange-400);
+}
+
+.progress-label {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+}
+
+/* Destination Card */
+.destination-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    background: linear-gradient(135deg, rgba(232, 113, 74, 0.1) 0%, rgba(154, 109, 212, 0.1) 100%);
+    border: 1px solid rgba(232, 113, 74, 0.2);
+}
+
+.destination-info {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.destination-info svg {
+    width: 56px;
+    height: 56px;
+    padding: 12px;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-lg);
+    color: white;
+}
+
+.destination-info .label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.destination-info h2 {
+    font-size: 1.5rem;
+}
+
+.destination-stats {
+    display: flex;
+    gap: var(--spacing-xl);
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--purple-400);
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+/* Roadmap Section */
+.roadmap-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-lg);
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 1.25rem;
+}
+
+.feature-badge {
+    padding: 0.25rem 0.75rem;
+    background: var(--gradient-accent);
+    border-radius: var(--radius-full);
+    font-size: 0.75rem;
+    color: white;
+}
+
+/* Roadmap Steps */
+.roadmap-steps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.step-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    border-left: 4px solid transparent;
+}
+
+.step-card:hover {
+    transform: translateX(4px);
+}
+
+.step-card.selected {
+    border-left-color: var(--orange-400);
+    background: rgba(232, 113, 74, 0.05);
+}
+
+.step-card.completed .step-indicator {
+    color: #22c55e;
+}
+
+.step-card.in-progress .step-indicator {
+    color: var(--orange-400);
+}
+
+.step-card.upcoming .step-indicator {
+    color: var(--text-muted);
+}
+
+.step-indicator {
+    flex-shrink: 0;
+}
+
+.step-content {
+    flex: 1;
+}
+
+.step-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: 0.25rem;
+}
+
+.step-number {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.step-status {
+    padding: 0.15rem 0.5rem;
+    border-radius: var(--radius-full);
+    font-size: 0.7rem;
+    text-transform: capitalize;
+}
+
+.step-status.completed {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+.step-status.in-progress {
+    background: rgba(232, 113, 74, 0.1);
+    color: var(--orange-400);
+}
+
+.step-status.upcoming {
+    background: rgba(100, 116, 139, 0.2);
+    color: var(--text-muted);
+}
+
+.step-content h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+}
+
+.step-duration {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.step-actions {
+    margin-top: var(--spacing-md);
+    padding-left: var(--spacing-md);
+}
+
+.step-actions li {
+    position: relative;
+    padding-left: var(--spacing-md);
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.step-actions li::before {
+    content: '•';
+    position: absolute;
+    left: 0;
+    color: var(--purple-400);
+}
+
+.reroute-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    background: rgba(232, 113, 74, 0.1);
+    border: 1px solid rgba(232, 113, 74, 0.3);
+    border-radius: var(--radius-md);
+    color: var(--orange-400);
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.reroute-btn:hover {
+    background: rgba(232, 113, 74, 0.2);
+}
+
+/* What-If Section */
+.whatif-section {
+    margin-bottom: var(--spacing-2xl);
+}
+
+.whatif-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.whatif-card {
+    padding: var(--spacing-lg);
+}
+
+.whatif-card h4 {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-sm);
+}
+
+.whatif-impact {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #22c55e;
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.whatif-risk {
+    font-size: 0.8rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.risk-low {
+    color: #22c55e;
+}
+
+.risk-medium {
+    color: #f59e0b;
+}
+
+.risk-high {
+    color: #ef4444;
+}
+
+/* Insights Card */
+.insights-card {
+    padding: var(--spacing-xl);
+    background: linear-gradient(135deg, rgba(154, 109, 212, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+    border: 1px solid rgba(154, 109, 212, 0.2);
+}
+
+.insights-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+}
+
+.insights-header svg {
+    color: var(--purple-400);
+}
+
+.insights-header h3 {
+    font-size: 1.1rem;
+}
+
+.insights-card p {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .dashboard-header {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+        text-align: center;
+    }
+
+    .destination-card {
+        flex-direction: column;
+        gap: var(--spacing-lg);
+        text-align: center;
+    }
+
+    .destination-info {
+        flex-direction: column;
+    }
+}

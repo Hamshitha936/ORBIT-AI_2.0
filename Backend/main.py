@@ -5,13 +5,15 @@ from typing import List, Optional
 import os
 from career_engine import CareerEngine
 from market_data import MarketData
+from auth_routes import router as auth_router
+from database import engine, Base
 
 app = FastAPI(title="Career Navigation API", version="1.0.0")
 
 # CORS configuration
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173", "http://localhost:3000"],
+    allow_origins=["http://localhost:5173", "http://localhost:3000", "*"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -20,6 +22,17 @@ app.add_middleware(
 # Initialize services
 career_engine = CareerEngine()
 market_data = MarketData()
+
+
+# Create database tables on startup
+@app.on_event("startup")
+async def startup_event():
+    """Create database tables if they don't exist."""
+    Base.metadata.create_all(bind=engine)
+
+
+# Include authentication routes
+app.include_router(auth_router)
 
 
 class StudentProfile(BaseModel):
@@ -131,3 +144,4 @@ async def get_market_trends(role_id: str):
 if __name__ == "__main__":
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=8000)
+

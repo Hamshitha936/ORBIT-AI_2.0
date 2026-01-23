@@ -1,0 +1,104 @@
+import { createContext, useContext, useState, useEffect } from 'react';
+import { getProfile, logout as logoutService, isAuthenticated as checkAuth } from '../services/authService';
+
+const AuthContext = createContext(null);
+
+export function AuthProvider({ children }) {
+    const [user, setUser] = useState(null);
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
+    const [profileCompleted, setProfileCompleted] = useState(false);
+    const [isLoading, setIsLoading] = useState(true);
+
+    // Check auth status on mount
+    useEffect(() => {
+        checkAuthStatus();
+    }, []);
+
+    const checkAuthStatus = async () => {
+        setIsLoading(true);
+
+        if (checkAuth()) {
+            try {
+                const profile = await getProfile();
+                setUser(profile);
+                setIsAuthenticated(true);
+                setProfileCompleted(profile.profile_completed || false);
+            } catch (error) {
+                // Token invalid or expired
+                console.error('Auth check failed:', error);
+                setIsAuthenticated(false);
+                setProfileCompleted(false);
+                setUser(null);
+            }
+        } else {
+            setIsAuthenticated(false);
+            setProfileCompleted(false);
+            setUser(null);
+        }
+
+        setIsLoading(false);
+    };
+
+    const login = (userData, profileComplete) => {
+        setUser(userData);
+        setIsAuthenticated(true);
+        setProfileCompleted(profileComplete);
+    };
+
+    const logout = async () => {
+        await logoutService();
+        setUser(null);
+        setIsAuthenticated(false);
+        setProfileCompleted(false);
+    };
+
+    const updateProfileStatus = (completed) => {
+        setProfileCompleted(completed);
+        if (user) {
+            setUser({ ...user, profile_completed: completed });
+        }
+    };
+
+    const refreshProfile = async () => {
+        if (checkAuth()) {
+            try {
+                const profile = await getProfile();
+                setUser(profile);
+                setProfileCompleted(profile.profile_completed || false);
+                return profile;
+            } catch (error) {
+                console.error('Failed to refresh profile:', error);
+                return null;
+            }
+        }
+        return null;
+    };
+
+    const value = {
+        user,
+        isAuthenticated,
+        profileCompleted,
+        isLoading,
+        login,
+        logout,
+        updateProfileStatus,
+        refreshProfile,
+        checkAuthStatus
+    };
+
+    return (
+        <AuthContext.Provider value={value}>
+            {children}
+        </AuthContext.Provider>
+    );
+}
+
+export function useAuth() {
+    const context = useContext(AuthContext);
+    if (!context) {
+        throw new Error('useAuth must be used within an AuthProvider');
+    }
+    return context;
+}
+
+export default AuthContext;
