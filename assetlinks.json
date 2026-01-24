@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.onrender.ai_powered_career_navigation_system_1.twa",
+        "sha256_cert_fingerprints": ["A1:45:65:2A:30:F8:C1:BB:D2:CB:6C:98:48:D7:54:7C:99:6C:D3:95:41:0A:7A:63:7A:2E:BD:C5:AA:40:71:30"]
+      }
+    }]
