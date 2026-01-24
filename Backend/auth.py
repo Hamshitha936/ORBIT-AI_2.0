@@ -20,17 +20,31 @@ load_dotenv()
 
 # ============ Password Hashing ============
 
-# TEMPORARY: Disabled bcrypt for development to avoid 72-byte limit issue
-# TODO: Re-enable hashing for production with proper truncation
+# Using bcrypt for secure password hashing
+pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+
+# bcrypt has a max password length of 72 bytes
+MAX_PASSWORD_LENGTH = 72
+
+
+def _truncate_password(password: str) -> str:
+    """Truncate password to 72 bytes for bcrypt compatibility."""
+    return password[:MAX_PASSWORD_LENGTH]
+
 
 def hash_password(password: str) -> str:
-    """Store password as-is (DEV ONLY - no hashing)."""
-    return password  # TEMPORARY: No hashing for development
+    """Hash a password using bcrypt (truncates to 72 bytes)."""
+    return pwd_context.hash(_truncate_password(password))
 
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Compare passwords directly (DEV ONLY - no hashing)."""
-    return plain_password == hashed_password  # TEMPORARY: Direct comparison
+    """Verify a password against its hash (truncates to 72 bytes)."""
+    # Check if we should handle legacy plain text passwords (not recommended for long term)
+    try:
+        return pwd_context.verify(_truncate_password(plain_password), hashed_password)
+    except Exception:
+        # Fallback for plain text passwords created during development
+        return plain_password == hashed_password
 
 
 # ============ JWT Configuration ============

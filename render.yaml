@@ -3,6 +3,7 @@ services:
   - type: web
     name: orbit-ai-backend
     runtime: python
+    rootDir: Backend
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn main:app -k uvicorn.workers.UvicornWorker --bind 0.0.0.0:$PORT
     region: singapore
@@ -14,7 +15,7 @@ services:
       - key: SECRET_KEY
         generateValue: true
       - key: PYTHON_VERSION
-        value: 3.10.0
+        value: 3.10.14
 
   # Frontend React Static Site
   - type: static
