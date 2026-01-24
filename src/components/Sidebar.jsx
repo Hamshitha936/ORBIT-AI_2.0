@@ -21,6 +21,7 @@ const menuItems = [
 
     // Unlocked pages (no profile required)
     { id: 'career-quiz', label: 'Career Quiz', icon: <Brain size={20} />, path: '/career-quiz' },
+    { id: 'skill-assessment', label: 'Skill Assessment', icon: <Target size={20} />, path: '/skill-assessment' },
     { id: 'college-predictor', label: 'College Predictor', icon: <School size={20} />, path: '/college-predictor' },
     { id: 'market-trends', label: 'Market Trends', icon: <LineChart size={20} />, path: '/market-trends' },
     { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },

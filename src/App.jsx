@@ -25,6 +25,7 @@ import SkillsGapPage from './pages/SkillsGapPage';
 import MentorProfilesPage from './pages/MentorProfilesPage';
 import MarketTrendsPage from './pages/MarketTrendsPage';
 import LearningRoadmapPage from './pages/LearningRoadmapPage';
+import SkillAssessmentPage from './pages/SkillAssessmentPage';
 import HelpSupportPage from './pages/HelpSupportPage';
 import Navbar from './components/Navbar';
 import ChatBot from './components/ChatBot';
@@ -77,6 +78,7 @@ function App() {
                                     <Route path="/mentors" element={<MentorProfilesPage />} />
                                     <Route path="/market-trends" element={<MarketTrendsPage />} />
                                     <Route path="/learning-roadmap" element={<LearningRoadmapPage />} />
+                                    <Route path="/skill-assessment" element={<SkillAssessmentPage />} />
 
                                     {/* Account & Settings */}
                                     <Route path="/account" element={<MyAccountPage />} />
