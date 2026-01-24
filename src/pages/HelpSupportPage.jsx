@@ -5,6 +5,7 @@ import {
     Book, Video, FileText, ExternalLink, Search, Send, CheckCircle
 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './HelpSupportPage.css';
 
 const faqs = [
@@ -126,8 +127,8 @@ function HelpSupportPage() {
                     <div className="header-content">
                         <HelpCircle size={32} className="header-icon" />
                         <div>
-                            <h1>Help & Support</h1>
-                            <p>Find answers, get help, and contact our team</p>
+                            <h1><TranslatedText>Help & Support</TranslatedText></h1>
+                            <p><TranslatedText>Find answers, get help, and contact our team</TranslatedText></p>
                         </div>
                     </div>
                 </motion.div>
@@ -146,7 +147,7 @@ function HelpSupportPage() {
                 <div className="help-content">
                     {/* FAQs */}
                     <section className="faq-section">
-                        <h2>Frequently Asked Questions</h2>
+                        <h2><TranslatedText>Frequently Asked Questions</TranslatedText></h2>
                         {filteredFaqs.map((category, catIdx) => (
                             <div key={catIdx} className="faq-category">
                                 <h3>{category.category}</h3>
@@ -189,7 +190,7 @@ function HelpSupportPage() {
                     <aside className="help-sidebar">
                         {/* Quick Resources */}
                         <div className="resources-section glass-card">
-                            <h3>Quick Resources</h3>
+                            <h3><TranslatedText>Quick Resources</TranslatedText></h3>
                             {resources.map((res, idx) => (
                                 <a key={idx} href={res.link} className="resource-item">
                                     <res.icon size={20} />
@@ -204,7 +205,7 @@ function HelpSupportPage() {
 
                         {/* Contact Info */}
                         <div className="contact-info glass-card">
-                            <h3>Contact Us</h3>
+                            <h3><TranslatedText>Contact Us</TranslatedText></h3>
                             <div className="contact-item">
                                 <Mail size={18} />
                                 <span>support@orbitai.in</span>
@@ -215,17 +216,17 @@ function HelpSupportPage() {
                             </div>
                             <div className="contact-item">
                                 <MessageCircle size={18} />
-                                <span>Live chat: 9 AM - 6 PM IST</span>
+                                <span><TranslatedText>Live chat: 9 AM - 6 PM IST</TranslatedText></span>
                             </div>
                         </div>
 
                         {/* Contact Form */}
                         <div className="contact-form glass-card">
-                            <h3>Send us a Message</h3>
+                            <h3><TranslatedText>Send us a Message</TranslatedText></h3>
                             {submitted ? (
                                 <div className="success-message">
                                     <CheckCircle size={32} />
-                                    <p>Message sent successfully! We'll get back to you soon.</p>
+                                    <p><TranslatedText>Message sent successfully! We'll get back to you soon.</TranslatedText></p>
                                 </div>
                             ) : (
                                 <form onSubmit={handleSubmit}>
@@ -251,7 +252,7 @@ function HelpSupportPage() {
                                         required
                                     />
                                     <button type="submit" className="btn btn-primary">
-                                        <Send size={16} /> Send Message
+                                        <Send size={16} /> <TranslatedText>Send Message</TranslatedText>
                                     </button>
                                 </form>
                             )}

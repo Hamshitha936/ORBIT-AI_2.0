@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Bot, User, RefreshCw, Sparkles, Minimize2 } from 'lucide-react';
+import TranslatedText from './TranslatedText';
 import './ChatBot.css';
 
 const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
@@ -171,7 +172,7 @@ function ChatBot() {
                                     <h3>ORBIT AI</h3>
                                     <span className="status">
                                         <span className="status-dot" />
-                                        Online
+                                        <TranslatedText>Online</TranslatedText>
                                     </span>
                                 </div>
                             </div>
@@ -216,7 +217,7 @@ function ChatBot() {
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.2 }}
                                 >
-                                    <p className="suggestions-label">Quick questions:</p>
+                                    <p className="suggestions-label"><TranslatedText>Quick questions:</TranslatedText></p>
                                     <div className="suggestions-grid">
                                         {quickSuggestions.map((suggestion, index) => (
                                             <motion.button

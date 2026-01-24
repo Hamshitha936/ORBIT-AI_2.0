@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './SettingsPage.css';
 
 function SettingsPage() {
@@ -40,8 +41,8 @@ function SettingsPage() {
                     >
                         <Settings size={32} />
                         <div>
-                            <h1>Settings</h1>
-                            <p>Customize your ORBIT AI experience</p>
+                            <h1><TranslatedText>Settings</TranslatedText></h1>
+                            <p><TranslatedText>Customize your ORBIT AI experience</TranslatedText></p>
                         </div>
                     </motion.div>
 
@@ -56,15 +57,15 @@ function SettingsPage() {
                         >
                             <div className="card-header">
                                 <Palette size={20} />
-                                <h3>Appearance</h3>
+                                <h3><TranslatedText>Appearance</TranslatedText></h3>
                             </div>
                             <div className="settings-list">
                                 <div className="setting-item">
                                     <div className="setting-info">
                                         <Moon size={18} />
                                         <div>
-                                            <span className="setting-label">Dark Mode</span>
-                                            <span className="setting-desc">Use dark theme</span>
+                                            <span className="setting-label"><TranslatedText>Dark Mode</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Use dark theme</TranslatedText></span>
                                         </div>
                                     </div>
                                     <button
@@ -78,8 +79,8 @@ function SettingsPage() {
                                     <div className="setting-info">
                                         <Globe size={18} />
                                         <div>
-                                            <span className="setting-label">Language</span>
-                                            <span className="setting-desc">Select your language</span>
+                                            <span className="setting-label"><TranslatedText>Language</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Select your language</TranslatedText></span>
                                         </div>
                                     </div>
                                     <select
@@ -103,15 +104,15 @@ function SettingsPage() {
                         >
                             <div className="card-header">
                                 <Bell size={20} />
-                                <h3>Notifications</h3>
+                                <h3><TranslatedText>Notifications</TranslatedText></h3>
                             </div>
                             <div className="settings-list">
                                 <div className="setting-item">
                                     <div className="setting-info">
                                         <Bell size={18} />
                                         <div>
-                                            <span className="setting-label">Push Notifications</span>
-                                            <span className="setting-desc">Receive push notifications</span>
+                                            <span className="setting-label"><TranslatedText>Push Notifications</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Receive push notifications</TranslatedText></span>
                                         </div>
                                     </div>
                                     <button
@@ -125,8 +126,8 @@ function SettingsPage() {
                                     <div className="setting-info">
                                         {settings.soundEnabled ? <Volume2 size={18} /> : <VolumeX size={18} />}
                                         <div>
-                                            <span className="setting-label">Sound</span>
-                                            <span className="setting-desc">Enable notification sounds</span>
+                                            <span className="setting-label"><TranslatedText>Sound</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Enable notification sounds</TranslatedText></span>
                                         </div>
                                     </div>
                                     <button
@@ -140,8 +141,8 @@ function SettingsPage() {
                                     <div className="setting-info">
                                         <Monitor size={18} />
                                         <div>
-                                            <span className="setting-label">Market Updates</span>
-                                            <span className="setting-desc">Get job market trend alerts</span>
+                                            <span className="setting-label"><TranslatedText>Market Updates</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Get job market trend alerts</TranslatedText></span>
                                         </div>
                                     </div>
                                     <button
@@ -155,8 +156,8 @@ function SettingsPage() {
                                     <div className="setting-info">
                                         <Bell size={18} />
                                         <div>
-                                            <span className="setting-label">Career Tips</span>
-                                            <span className="setting-desc">Weekly career improvement tips</span>
+                                            <span className="setting-label"><TranslatedText>Career Tips</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Weekly career improvement tips</TranslatedText></span>
                                         </div>
                                     </div>
                                     <button
@@ -178,32 +179,32 @@ function SettingsPage() {
                         >
                             <div className="card-header">
                                 <Shield size={20} />
-                                <h3>Privacy & Security</h3>
+                                <h3><TranslatedText>Privacy & Security</TranslatedText></h3>
                             </div>
                             <div className="settings-list">
                                 <div className="setting-item">
                                     <div className="setting-info">
                                         {settings.profileVisibility === 'public' ? <Eye size={18} /> : <EyeOff size={18} />}
                                         <div>
-                                            <span className="setting-label">Profile Visibility</span>
-                                            <span className="setting-desc">Who can see your profile</span>
+                                            <span className="setting-label"><TranslatedText>Profile Visibility</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Who can see your profile</TranslatedText></span>
                                         </div>
                                     </div>
                                     <select
                                         value={settings.profileVisibility}
                                         onChange={(e) => setSettings({ ...settings, profileVisibility: e.target.value })}
                                     >
-                                        <option value="public">Public</option>
-                                        <option value="private">Private</option>
-                                        <option value="connections">Connections Only</option>
+                                        <option value="public"><TranslatedText>Public</TranslatedText></option>
+                                        <option value="private"><TranslatedText>Private</TranslatedText></option>
+                                        <option value="connections"><TranslatedText>Connections Only</TranslatedText></option>
                                     </select>
                                 </div>
                                 <div className="setting-item">
                                     <div className="setting-info">
                                         <Lock size={18} />
                                         <div>
-                                            <span className="setting-label">Two-Factor Auth</span>
-                                            <span className="setting-desc">Add extra security layer</span>
+                                            <span className="setting-label"><TranslatedText>Two-Factor Auth</TranslatedText></span>
+                                            <span className="setting-desc"><TranslatedText>Add extra security layer</TranslatedText></span>
                                         </div>
                                     </div>
                                     <button
@@ -225,12 +226,12 @@ function SettingsPage() {
                         >
                             <div className="card-header">
                                 <Lock size={20} />
-                                <h3>Account</h3>
+                                <h3><TranslatedText>Account</TranslatedText></h3>
                             </div>
                             <div className="account-actions">
-                                <button className="btn btn-outline">Change Password</button>
-                                <button className="btn btn-outline">Export Data</button>
-                                <button className="btn btn-danger">Delete Account</button>
+                                <button className="btn btn-outline"><TranslatedText>Change Password</TranslatedText></button>
+                                <button className="btn btn-outline"><TranslatedText>Export Data</TranslatedText></button>
+                                <button className="btn btn-danger"><TranslatedText>Delete Account</TranslatedText></button>
                             </div>
                         </motion.div>
                     </div>

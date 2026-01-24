@@ -431,13 +431,25 @@
 
 /* Responsive */
 @media (max-width: 900px) {
+    .signup-page {
+        padding: 1rem;
+        padding-top: 70px;
+        align-items: flex-start;
+    }
+
     .signup-container {
         grid-template-columns: 1fr;
         max-width: 500px;
+        min-height: auto;
     }
 
     .signup-visual {
-        padding: var(--spacing-xl);
+        padding: var(--spacing-xl) var(--spacing-lg);
+    }
+
+    .signup-visual::after {
+        width: 200px;
+        height: 200px;
     }
 
     .avatar-container {
@@ -449,11 +461,200 @@
     .avatar-placeholder {
         width: 80px;
         height: 80px;
+        margin: 10px;
+    }
+
+    .visual-content h2 {
+        font-size: 1.35rem;
+    }
+
+    .visual-content p {
+        font-size: 0.9rem;
+        margin-bottom: var(--spacing-lg);
     }
 
     .visual-features {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: center;
+        gap: var(--spacing-xs);
+    }
+
+    .visual-feature {
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+
+    .signup-form-container {
+        padding: var(--spacing-lg);
+        max-height: none;
+    }
+
+    .signup-form-container h3 {
+        font-size: 1.35rem;
+    }
+
+    .form-subtitle {
+        font-size: 0.9rem;
+    }
+
+    .education-option {
+        padding: var(--spacing-sm) var(--spacing-md);
+    }
+
+    .option-icon {
+        width: 40px;
+        height: 40px;
+    }
+
+    .option-label {
+        font-size: 0.95rem;
+    }
+
+    .option-desc {
+        font-size: 0.75rem;
+    }
+
+    .interest-tag {
+        font-size: 0.8rem;
+        padding: var(--spacing-xs) var(--spacing-sm);
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .signup-page {
+        padding: 0.75rem;
+        padding-top: 60px;
+    }
+
+    .signup-container {
+        border-radius: var(--radius-lg);
+    }
+
+    .signup-visual {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .signup-visual::after {
+        display: none;
+    }
+
+    .avatar-container {
+        width: 80px;
+        height: 80px;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .avatar-placeholder {
+        width: 64px;
+        height: 64px;
+        margin: 8px;
+    }
+
+    .avatar-ring.ring-2 {
+        display: none;
+    }
+
+    .visual-content h2 {
+        font-size: 1.2rem;
+    }
+
+    .visual-content p {
+        font-size: 0.8rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .visual-feature {
+        font-size: 0.7rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .signup-form-container {
+        padding: var(--spacing-md);
+    }
+
+    .signup-form-container h3 {
+        font-size: 1.2rem;
+    }
+
+    .form-subtitle {
+        font-size: 0.85rem;
+        margin-bottom: var(--spacing-md);
+    }
+
+    .form-header {
+        margin-bottom: var(--spacing-md);
+    }
+
+    .step-indicator {
+        margin-bottom: 0.25rem;
+    }
+
+    .step-label {
+        font-size: 0.75rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+    }
+
+    .form-input {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+        border-radius: 8px;
+    }
+
+    .education-option {
+        padding: var(--spacing-sm);
+    }
+
+    .option-icon {
+        width: 36px;
+        height: 36px;
+    }
+
+    .option-label {
+        font-size: 0.9rem;
+    }
+
+    .option-desc {
+        font-size: 0.7rem;
+    }
+
+    .option-check {
+        width: 22px;
+        height: 22px;
+    }
+
+    .interests-grid {
+        gap: var(--spacing-xs);
+    }
+
+    .interest-tag {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+    }
+
+    .form-helper {
+        padding: var(--spacing-sm);
+    }
+
+    .form-helper p {
+        font-size: 0.8rem;
+    }
+
+    .submit-btn {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+
+    .form-footer {
+        margin-top: var(--spacing-md);
+    }
+
+    .form-footer p {
+        font-size: 0.8rem;
     }
 }

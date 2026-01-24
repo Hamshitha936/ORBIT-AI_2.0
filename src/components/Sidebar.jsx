@@ -4,40 +4,51 @@ import {
     Home, Map, TrendingUp, Target, User,
     Settings, LogOut, Sparkles, MessageSquare, BarChart3,
     GraduationCap, Briefcase, Award, HelpCircle, FileText,
-    Brain, School, CheckSquare, Mic, Users, LineChart, Menu, X
+    Brain, School, CheckSquare, Mic, Users, LineChart, Menu, X,
+    Volume2, VolumeX
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { useTTS } from '../context/TTSContext';
 import LanguageSelector from './LanguageSelector';
 import TranslatedText from './TranslatedText';
 import './Sidebar.css';
 
 const menuItems = [
+    // Always accessible - keep first 3
     { id: 'home', label: 'Dashboard', icon: <Home size={20} />, path: '/dashboard' },
     { id: 'ai-chat', label: 'AI Career Chat', icon: <MessageSquare size={20} />, path: '/ai-chat' },
     { id: 'ai-result', label: 'AI Career Result', icon: <BarChart3 size={20} />, path: '/ai-result' },
-    { id: 'resume', label: 'Resume Analyzer', icon: <FileText size={20} />, path: '/resume-analyzer' },
+
+    // Unlocked pages (no profile required)
     { id: 'career-quiz', label: 'Career Quiz', icon: <Brain size={20} />, path: '/career-quiz' },
     { id: 'college-predictor', label: 'College Predictor', icon: <School size={20} />, path: '/college-predictor' },
-    { id: 'goal-tracker', label: 'Goal Tracker', icon: <CheckSquare size={20} />, path: '/goal-tracker' },
-    { id: 'mock-interview', label: 'Mock Interview', icon: <Mic size={20} />, path: '/mock-interview' },
-    { id: 'skills-gap', label: 'Skills Gap', icon: <Sparkles size={20} />, path: '/skills-gap' },
-    { id: 'mentors', label: 'Mentors', icon: <Users size={20} />, path: '/mentors' },
     { id: 'market-trends', label: 'Market Trends', icon: <LineChart size={20} />, path: '/market-trends' },
+    { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },
+
+    // Locked pages (profile required)
+    { id: 'resume', label: 'Resume Analyzer', icon: <FileText size={20} />, path: '/resume-analyzer' },
+    { id: 'learning-roadmap', label: 'Learning Roadmap', icon: <Map size={20} />, path: '/learning-roadmap' },
     { id: 'courses', label: 'Courses', icon: <TrendingUp size={20} />, path: '/courses' },
     { id: 'education', label: 'Higher Studies', icon: <GraduationCap size={20} />, path: '/education' },
-    { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },
-    { id: 'learning-roadmap', label: 'Learning Roadmap', icon: <Map size={20} />, path: '/learning-roadmap' },
+    { id: 'skills-gap', label: 'Skills Gap', icon: <Sparkles size={20} />, path: '/skills-gap' },
+    { id: 'mock-interview', label: 'Mock Interview', icon: <Mic size={20} />, path: '/mock-interview' },
+    { id: 'goal-tracker', label: 'Goal Tracker', icon: <CheckSquare size={20} />, path: '/goal-tracker' },
+    { id: 'mentors', label: 'Mentors', icon: <Users size={20} />, path: '/mentors' },
 ];
 
 const bottomItems = [
-    { id: 'account', label: 'My Account', icon: <User size={20} />, path: '/account' },
-    { id: 'settings', label: 'Settings', icon: <Settings size={20} />, path: '/settings' },
-    { id: 'help', label: 'Help & Support', icon: <HelpCircle size={20} />, path: '/help' },
+    { id: 'account', label: 'My Account', icon: <User size={20} />, path: '/account', isAccount: true },
+    { id: 'settings', label: 'Settings', icon: <Settings size={20} />, path: '/settings', isAccount: true },
+    { id: 'help', label: 'Help & Support', icon: <HelpCircle size={20} />, path: '/help', isAccount: true },
 ];
+
+// Combined menu items for single scrollable list
+const allMenuItems = [...menuItems, ...bottomItems];
 
 function Sidebar({ isOpen, setIsOpen }) {
     const location = useLocation();
     const { user, logout } = useAuth();
+    const { isSpeaking, toggle: toggleTTS, isSupported } = useTTS();
 
     const handleLogout = async () => {
         await logout();
@@ -80,7 +91,11 @@ function Sidebar({ isOpen, setIsOpen }) {
                 {/* Logo */}
                 <div className="sidebar-logo">
                     <div className="logo-icon">
-                        <Target size={24} />
+                        <img
+                            src="/orbit-logo.png"
+                            alt="ORBIT AI"
+                            style={{ width: 32, height: 32, borderRadius: '8px' }}
+                        />
                     </div>
                     <AnimatePresence>
                         {isOpen && (
@@ -97,12 +112,11 @@ function Sidebar({ isOpen, setIsOpen }) {
                     </AnimatePresence>
                 </div>
 
-                {/* Main Navigation */}
+                {/* Main Navigation - Single Scrollable List */}
                 <nav className="sidebar-nav">
                     <div className="nav-section">
-                        {isOpen && <span className="nav-section-label"><TranslatedText>Navigation</TranslatedText></span>}
                         <ul className="nav-list">
-                            {menuItems.map((item) => (
+                            {allMenuItems.map((item) => (
                                 <li key={item.id}>
                                     <Link
                                         to={item.path}
@@ -127,23 +141,14 @@ function Sidebar({ isOpen, setIsOpen }) {
                                     </Link>
                                 </li>
                             ))}
-                        </ul>
-                    </div>
-                </nav>
-
-                {/* Bottom Section */}
-                <div className="sidebar-bottom">
-                    {isOpen && <span className="nav-section-label"><TranslatedText>Account</TranslatedText></span>}
-                    <ul className="nav-list">
-                        {bottomItems.map((item) => (
-                            <li key={item.id}>
-                                <Link
-                                    to={item.path}
-                                    className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
-                                    title={!isOpen ? item.label : ''}
-                                    onClick={handleNavClick}
+                            {/* Logout Button */}
+                            <li>
+                                <button
+                                    className="nav-item logout-btn"
+                                    onClick={handleLogout}
+                                    title={!isOpen ? 'Logout' : ''}
                                 >
-                                    <span className="nav-icon">{item.icon}</span>
+                                    <span className="nav-icon"><LogOut size={20} /></span>
                                     <AnimatePresence>
                                         {isOpen && (
                                             <motion.span
@@ -153,20 +158,51 @@ function Sidebar({ isOpen, setIsOpen }) {
                                                 exit={{ opacity: 0, x: -10 }}
                                                 transition={{ duration: 0.2 }}
                                             >
-                                                <TranslatedText>{item.label}</TranslatedText>
+                                                <TranslatedText>Logout</TranslatedText>
                                             </motion.span>
                                         )}
                                     </AnimatePresence>
-                                </Link>
+                                </button>
                             </li>
-                        ))}
-                        <li>
+                        </ul>
+                    </div>
+                </nav>
+
+                {/* Bottom Section - Only User Info, Language & TTS */}
+                <div className="sidebar-bottom">
+
+
+                    {/* Language Selector */}
+                    {isOpen && (
+                        <div style={{ padding: '12px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                            <LanguageSelector />
+                        </div>
+                    )}
+
+                    {/* TTS Button */}
+                    {isSupported && (
+                        <div style={{ padding: '8px 12px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
                             <button
-                                className="nav-item logout-btn"
-                                onClick={handleLogout}
-                                title={!isOpen ? 'Logout' : ''}
+                                className={`nav-item tts-btn ${isSpeaking ? 'speaking' : ''}`}
+                                onClick={toggleTTS}
+                                title={isSpeaking ? 'Stop reading' : 'Read page aloud'}
+                                style={{
+                                    width: '100%',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    gap: '12px',
+                                    padding: '10px 12px',
+                                    borderRadius: '8px',
+                                    border: 'none',
+                                    background: isSpeaking ? 'rgba(255, 107, 53, 0.2)' : 'transparent',
+                                    color: isSpeaking ? 'var(--orange-400)' : 'var(--text-muted)',
+                                    cursor: 'pointer',
+                                    transition: 'all 0.2s ease'
+                                }}
                             >
-                                <span className="nav-icon"><LogOut size={20} /></span>
+                                <span className="nav-icon">
+                                    {isSpeaking ? <VolumeX size={20} /> : <Volume2 size={20} />}
+                                </span>
                                 <AnimatePresence>
                                     {isOpen && (
                                         <motion.span
@@ -176,36 +212,11 @@ function Sidebar({ isOpen, setIsOpen }) {
                                             exit={{ opacity: 0, x: -10 }}
                                             transition={{ duration: 0.2 }}
                                         >
-                                            <TranslatedText>Logout</TranslatedText>
+                                            <TranslatedText>{isSpeaking ? 'Stop Reading' : 'Read Page'}</TranslatedText>
                                         </motion.span>
                                     )}
                                 </AnimatePresence>
                             </button>
-                        </li>
-                    </ul>
-
-                    {/* User Info */}
-                    {isOpen && user && (
-                        <motion.div
-                            className="user-info"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.1 }}
-                        >
-                            <div className="user-avatar">
-                                <User size={18} />
-                            </div>
-                            <div className="user-details">
-                                <span className="user-name">{user.full_name || 'User'}</span>
-                                <span className="user-email">{user.email}</span>
-                            </div>
-                        </motion.div>
-                    )}
-
-                    {/* Language Selector */}
-                    {isOpen && (
-                        <div style={{ padding: '12px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-                            <LanguageSelector />
                         </div>
                     )}
                 </div>

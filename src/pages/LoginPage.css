@@ -409,20 +409,170 @@
 
 /* Responsive */
 @media (max-width: 768px) {
+    .login-page {
+        padding: 1rem;
+        align-items: flex-start;
+        padding-top: 2rem;
+    }
+
     .login-container {
         flex-direction: column;
+        border-radius: 20px;
     }
 
     .login-visual {
-        padding: 2rem;
+        padding: 2rem 1.5rem;
+    }
+
+    .login-visual h2 {
+        font-size: 1.5rem;
+    }
+
+    .login-visual p {
+        font-size: 0.9rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .avatar-container {
+        width: 100px;
+        height: 100px;
+        margin-bottom: 1.5rem;
+    }
+
+    .avatar-placeholder {
+        width: 70px;
+        height: 70px;
+    }
+
+    .visual-features {
+        gap: 0.5rem;
+    }
+
+    .visual-feature {
+        font-size: 0.85rem;
+        padding: 0.4rem 1rem;
     }
 
     .login-form-container {
-        padding: 2rem;
+        padding: 1.5rem;
         max-height: none;
+    }
+
+    .login-form-container h3 {
+        font-size: 1.35rem;
+    }
+
+    .form-subtitle {
+        font-size: 0.85rem;
     }
 
     .social-row {
         flex-direction: column;
+    }
+
+    .social-btn {
+        padding: 0.75rem 1rem;
+        font-size: 0.9rem;
+    }
+
+    .form-input {
+        padding: 0.875rem 1rem;
+        font-size: 1rem;
+    }
+
+    .submit-btn {
+        padding: 0.875rem;
+        font-size: 0.95rem;
+    }
+
+    .form-footer {
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+    }
+
+    .form-footer p {
+        font-size: 0.85rem;
+    }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+    .login-page {
+        padding: 0.75rem;
+        padding-top: 1rem;
+    }
+
+    .login-container {
+        border-radius: 16px;
+    }
+
+    .login-visual {
+        padding: 1.5rem 1rem;
+    }
+
+    .login-visual h2 {
+        font-size: 1.25rem;
+    }
+
+    .login-visual p {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .avatar-container {
+        width: 80px;
+        height: 80px;
+        margin-bottom: 1rem;
+    }
+
+    .avatar-placeholder {
+        width: 56px;
+        height: 56px;
+    }
+
+    .visual-feature {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.75rem;
+    }
+
+    .login-form-container {
+        padding: 1.25rem 1rem;
+    }
+
+    .login-form-container h3 {
+        font-size: 1.2rem;
+    }
+
+    .form-subtitle {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+    }
+
+    .form-input {
+        padding: 0.75rem;
+        font-size: 0.95rem;
+        border-radius: 8px;
+    }
+
+    .submit-btn {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+        border-radius: 8px;
+    }
+
+    .divider {
+        margin: 1rem 0;
+    }
+
+    .divider span {
+        font-size: 0.75rem;
+    }
+
+    .form-footer p {
+        font-size: 0.8rem;
     }
 }

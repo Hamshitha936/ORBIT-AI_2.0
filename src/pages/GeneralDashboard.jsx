@@ -370,7 +370,7 @@ Provide a JSON response (ONLY JSON, no markdown) with:
                                     </div>
                                     <div className="click-hint">
                                         <Eye size={14} />
-                                        <span>Click for details</span>
+                                        <span><TranslatedText>Click for details</TranslatedText></span>
                                     </div>
                                 </motion.div>
                             ))}

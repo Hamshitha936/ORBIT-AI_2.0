@@ -1,4 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { getTechnicalTranslation } from '../data/translations';
 
 const LanguageContext = createContext();
 
@@ -54,13 +55,20 @@ export function useLanguage() {
     return context;
 }
 
-// Translate function using Google Cloud Translation API
+// Translate function using Technical Terms Dictionary + Google Cloud Translation API
 export async function translateText(text, targetLang) {
     if (!text || targetLang === 'en') return text;
 
     const cacheKey = `${text}_${targetLang}`;
     if (translationCache[cacheKey]) {
         return translationCache[cacheKey];
+    }
+
+    // First, check if this is a technical term with pre-defined translation
+    const technicalTranslation = getTechnicalTranslation(text, targetLang);
+    if (technicalTranslation) {
+        translationCache[cacheKey] = technicalTranslation;
+        return technicalTranslation;
     }
 
     const GOOGLE_TRANSLATE_API_KEY = 'AIzaSyCFSTxVBypOMmLvhb3NWG3H1oz44WupMv4';
@@ -92,6 +100,7 @@ export async function translateText(text, targetLang) {
         return text;
     }
 }
+
 
 // Hook for translating text
 export function useTranslate() {

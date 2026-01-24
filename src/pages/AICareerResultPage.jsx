@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import TranslatedText from '../components/TranslatedText';
 import './AICareerResultPage.css';
 
 // Mock analysis result 
@@ -152,7 +153,7 @@ function AICareerResultPage() {
                 <div className="page-content sidebar-collapsed">
                     <div className="loading-container">
                         <RefreshCw className="spinning" size={32} />
-                        <p>Loading...</p>
+                        <p><TranslatedText>Loading...</TranslatedText></p>
                     </div>
                 </div>
             </div>
@@ -174,26 +175,26 @@ function AICareerResultPage() {
                             <div className="locked-icon">
                                 <Lock size={48} />
                             </div>
-                            <h1>AI Career Analysis Locked</h1>
-                            <p>Complete your academic profile to unlock personalized career roadmap and AI analysis.</p>
+                            <h1><TranslatedText>AI Career Analysis Locked</TranslatedText></h1>
+                            <p><TranslatedText>Complete your academic profile to unlock personalized career roadmap and AI analysis.</TranslatedText></p>
 
                             <div className="locked-features">
                                 <div className="feature">
                                     <Map size={24} />
-                                    <span>5-Step Career Roadmap</span>
+                                    <span><TranslatedText>5-Step Career Roadmap</TranslatedText></span>
                                 </div>
                                 <div className="feature">
                                     <GitBranch size={24} />
-                                    <span>What-If Simulations</span>
+                                    <span><TranslatedText>What-If Simulations</TranslatedText></span>
                                 </div>
                                 <div className="feature">
                                     <Shield size={24} />
-                                    <span>Risk Analysis</span>
+                                    <span><TranslatedText>Risk Analysis</TranslatedText></span>
                                 </div>
                             </div>
 
                             <Link to="/academic-profile" className="btn btn-primary btn-lg">
-                                Complete Profile
+                                <TranslatedText>Complete Profile</TranslatedText>
                                 <ArrowRight size={20} />
                             </Link>
                         </motion.div>
@@ -219,14 +220,14 @@ function AICareerResultPage() {
                         <div className="header-left">
                             <h1>
                                 <BarChart3 size={28} />
-                                Career Analysis Result
+                                <TranslatedText>Career Analysis Result</TranslatedText>
                             </h1>
-                            <p>Powered by ORBIT AI Multi-Agent System</p>
+                            <p><TranslatedText>Powered by ORBIT AI Multi-Agent System</TranslatedText></p>
                         </div>
                         <div className="header-right">
                             <span className="ai-badge">
                                 <Sparkles size={14} />
-                                AI-Powered
+                                <TranslatedText>AI-Powered</TranslatedText>
                             </span>
                             <span className="user-badge">
                                 <User size={14} />
@@ -244,7 +245,7 @@ function AICareerResultPage() {
                     >
                         <Brain size={18} />
                         <span>
-                            <strong>AI Reasoning:</strong> Created 4 career futures → ML path shows 0.78 resilience → Survives all disruption scenarios → 18-month plan created
+                            <strong><TranslatedText>AI Reasoning:</TranslatedText></strong> <TranslatedText>Created 4 career futures → ML path shows 0.78 resilience → Survives all disruption scenarios → 18-month plan created</TranslatedText>
                         </span>
                     </motion.div>
 
@@ -259,7 +260,7 @@ function AICareerResultPage() {
                             <div className="panel-header">
                                 <div className="panel-title">
                                     <Map size={20} />
-                                    <h2>Career Roadmap</h2>
+                                    <h2><TranslatedText>Career Roadmap</TranslatedText></h2>
                                 </div>
                                 <span className="role-badge">
                                     <Target size={14} />
@@ -269,7 +270,7 @@ function AICareerResultPage() {
 
                             {/* Alternative Paths */}
                             <div className="alternative-paths">
-                                <span className="label">Alternative Paths:</span>
+                                <span className="label"><TranslatedText>Alternative Paths:</TranslatedText></span>
                                 <div className="paths-list">
                                     {scenarios.map(s => (
                                         <span key={s.id} className="path-tag">
@@ -282,7 +283,7 @@ function AICareerResultPage() {
                             {/* Progress */}
                             <div className="journey-progress">
                                 <div className="progress-header">
-                                    <span>Journey Progress</span>
+                                    <span><TranslatedText>Journey Progress</TranslatedText></span>
                                     <span>10%</span>
                                 </div>
                                 <div className="progress-bar">
@@ -294,22 +295,22 @@ function AICareerResultPage() {
                             <div className="roadmap-stats">
                                 <div className="stat">
                                     <Shield size={16} />
-                                    <span>Risk: <strong>{selectedScenario.risk_level}</strong></span>
+                                    <span><TranslatedText>Risk:</TranslatedText> <strong>{selectedScenario.risk_level}</strong></span>
                                 </div>
                                 <div className="stat">
                                     <Clock size={16} />
-                                    <span>Timeline: <strong>{selectedScenario.time_to_achieve_months} months</strong></span>
+                                    <span><TranslatedText>Timeline:</TranslatedText> <strong>{selectedScenario.time_to_achieve_months} <TranslatedText>months</TranslatedText></strong></span>
                                 </div>
                                 <div className="stat">
                                     <TrendingUp size={16} />
-                                    <span>Market: <strong>{selectedScenario.market_outlook}</strong></span>
+                                    <span><TranslatedText>Market:</TranslatedText> <strong>{selectedScenario.market_outlook}</strong></span>
                                 </div>
                             </div>
 
                             {/* Adaptive Note */}
                             <div className="adaptive-note">
                                 <RefreshCw size={14} />
-                                <span>This roadmap adapts as your profile and market conditions change.</span>
+                                <span><TranslatedText>This roadmap adapts as your profile and market conditions change.</TranslatedText></span>
                             </div>
 
                             {/* Roadmap Steps */}
@@ -330,10 +331,10 @@ function AICareerResultPage() {
                                                 <h4>{step.milestone}</h4>
                                                 <div className="step-meta">
                                                     <span className={`status-badge ${step.status}`}>
-                                                        {step.status === 'current' ? 'In Progress' : step.status}
+                                                        {step.status === 'current' ? <TranslatedText>In Progress</TranslatedText> : step.status}
                                                     </span>
                                                     <span className="duration">
-                                                        <Clock size={12} /> {step.duration_weeks} weeks
+                                                        <Clock size={12} /> {step.duration_weeks} <TranslatedText>weeks</TranslatedText>
                                                     </span>
                                                 </div>
                                             </div>
@@ -353,7 +354,7 @@ function AICareerResultPage() {
                                                         {step.why_it_matters}
                                                     </p>
                                                     <div className="actions">
-                                                        <h5>Action Items</h5>
+                                                        <h5><TranslatedText>Action Items</TranslatedText></h5>
                                                         <ul>
                                                             {step.actions.map((action, i) => (
                                                                 <li key={i}>{action}</li>
@@ -361,7 +362,7 @@ function AICareerResultPage() {
                                                         </ul>
                                                     </div>
                                                     <div className="resources">
-                                                        <h5>Resources</h5>
+                                                        <h5><TranslatedText>Resources</TranslatedText></h5>
                                                         <div className="resource-tags">
                                                             {step.resources.map((r, i) => (
                                                                 <span key={i} className="resource-tag">{r}</span>
@@ -369,7 +370,7 @@ function AICareerResultPage() {
                                                         </div>
                                                     </div>
                                                     <div className="skills">
-                                                        <h5>Skills to Gain</h5>
+                                                        <h5><TranslatedText>Skills to Gain</TranslatedText></h5>
                                                         <div className="skill-tags">
                                                             {step.skills_covered.map((s, i) => (
                                                                 <span key={i} className="skill-tag">{s}</span>
@@ -396,11 +397,11 @@ function AICareerResultPage() {
                                 <div className="panel-header">
                                     <div className="panel-title">
                                         <GitBranch size={20} />
-                                        <h3>What-If Simulation</h3>
+                                        <h3><TranslatedText>What-If Simulation</TranslatedText></h3>
                                     </div>
-                                    <span className="ai-badge">AI-Powered</span>
+                                    <span className="ai-badge"><TranslatedText>AI-Powered</TranslatedText></span>
                                 </div>
-                                <p className="panel-desc">Test how disruptions affect your career path</p>
+                                <p className="panel-desc"><TranslatedText>Test how disruptions affect your career path</TranslatedText></p>
 
                                 <div className="scenarios-list">
                                     {whatIfScenarios.map(scenario => (
@@ -434,7 +435,7 @@ function AICareerResultPage() {
                                         </div>
                                         <div className="recovery">
                                             <Sparkles size={14} />
-                                            <strong>Recovery:</strong> {simulationResult.recovery}
+                                            <strong><TranslatedText>Recovery:</TranslatedText></strong> {simulationResult.recovery}
                                         </div>
                                     </motion.div>
                                 )}
@@ -450,15 +451,15 @@ function AICareerResultPage() {
                                 <div className="panel-header">
                                     <div className="panel-title">
                                         <Shield size={20} />
-                                        <h3>Risk Analysis</h3>
+                                        <h3><TranslatedText>Risk Analysis</TranslatedText></h3>
                                     </div>
-                                    <span className="live-badge">Live</span>
+                                    <span className="live-badge"><TranslatedText>Live</TranslatedText></span>
                                 </div>
 
                                 <p className="risk-summary">{riskAnalysis.summary}</p>
 
                                 <div className="recommendations">
-                                    <h5>Recommendations</h5>
+                                    <h5><TranslatedText>Recommendations</TranslatedText></h5>
                                     <ul>
                                         {riskAnalysis.recommendations.map((rec, i) => (
                                             <li key={i}>{rec}</li>

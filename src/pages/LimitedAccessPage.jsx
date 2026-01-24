@@ -4,6 +4,7 @@ import {
     Lock, TrendingUp, Rocket, Building, GraduationCap, Map,
     ArrowRight, Sparkles, Eye, EyeOff
 } from 'lucide-react';
+import TranslatedText from '../components/TranslatedText';
 import './LimitedAccessPage.css';
 
 // Mock General Trends
@@ -49,10 +50,10 @@ function LimitedAccessPage() {
                 <div className="page-header">
                     <span className="simulated-badge">
                         <Eye size={12} />
-                        Preview Mode
+                        <TranslatedText>Preview Mode</TranslatedText>
                     </span>
-                    <h1>Career Intelligence Preview</h1>
-                    <p>Explore general market trends. Complete your profile to unlock personalized navigation.</p>
+                    <h1><TranslatedText>Career Intelligence Preview</TranslatedText></h1>
+                    <p><TranslatedText>Explore general market trends. Complete your profile to unlock personalized navigation.</TranslatedText></p>
                 </div>
 
                 {/* General Trends */}
@@ -60,9 +61,9 @@ function LimitedAccessPage() {
                     <div className="section-header">
                         <h2>
                             <TrendingUp size={24} />
-                            Booming Career Domains
+                            <TranslatedText>Booming Career Domains</TranslatedText>
                         </h2>
-                        <span className="public-badge">Public Data</span>
+                        <span className="public-badge"><TranslatedText>Public Data</TranslatedText></span>
                     </div>
 
                     <div className="trends-grid">
@@ -92,9 +93,9 @@ function LimitedAccessPage() {
                     <div className="section-header">
                         <h2>
                             <GraduationCap size={24} />
-                            Higher Studies Overview
+                            <TranslatedText>Higher Studies Overview</TranslatedText>
                         </h2>
-                        <span className="public-badge">General Info</span>
+                        <span className="public-badge"><TranslatedText>General Info</TranslatedText></span>
                     </div>
 
                     <div className="studies-grid">
@@ -139,33 +140,33 @@ function LimitedAccessPage() {
                             <div className="lock-icon">
                                 <Lock size={32} />
                             </div>
-                            <h3>Personalized Roadmap Locked</h3>
-                            <p>Complete your profile to unlock adaptive career navigation tailored just for you.</p>
+                            <h3><TranslatedText>Personalized Roadmap Locked</TranslatedText></h3>
+                            <p><TranslatedText>Complete your profile to unlock adaptive career navigation tailored just for you.</TranslatedText></p>
                             <Link to="/signup" className="btn btn-primary btn-lg">
-                                Complete Your Profile
+                                <TranslatedText>Complete Your Profile</TranslatedText>
                                 <ArrowRight size={20} />
                             </Link>
                         </div>
                     </div>
 
                     <div className="locked-features">
-                        <h4>What you'll unlock:</h4>
+                        <h4><TranslatedText>What you'll unlock:</TranslatedText></h4>
                         <ul>
                             <li>
                                 <Map size={16} />
-                                <span>Personalized 5-step career roadmap</span>
+                                <span><TranslatedText>Personalized 5-step career roadmap</TranslatedText></span>
                             </li>
                             <li>
                                 <Sparkles size={16} />
-                                <span>AI-powered skill gap analysis</span>
+                                <span><TranslatedText>AI-powered skill gap analysis</TranslatedText></span>
                             </li>
                             <li>
                                 <TrendingUp size={16} />
-                                <span>Real-time market adaptation</span>
+                                <span><TranslatedText>Real-time market adaptation</TranslatedText></span>
                             </li>
                             <li>
                                 <Rocket size={16} />
-                                <span>What-if career simulation</span>
+                                <span><TranslatedText>What-if career simulation</TranslatedText></span>
                             </li>
                         </ul>
                     </div>
@@ -173,9 +174,9 @@ function LimitedAccessPage() {
 
                 {/* CTA */}
                 <div className="page-cta">
-                    <p>Ready to navigate your future with intelligence?</p>
+                    <p><TranslatedText>Ready to navigate your future with intelligence?</TranslatedText></p>
                     <Link to="/signup" className="btn btn-primary btn-lg">
-                        Get Started Free
+                        <TranslatedText>Get Started Free</TranslatedText>
                         <ArrowRight size={20} />
                     </Link>
                 </div>

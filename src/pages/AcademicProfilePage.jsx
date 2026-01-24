@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { submitAcademicProfile } from '../services/authService';
 import { useAuth } from '../context/AuthContext';
+import TranslatedText from '../components/TranslatedText';
 import './AcademicProfilePage.css';
 
 const educationLevels = [
@@ -164,21 +165,21 @@ function AcademicProfilePage() {
                             </div>
                         </div>
 
-                        <h2>Academic Profile</h2>
-                        <p>Tell us about your education to unlock personalized career navigation.</p>
+                        <h2><TranslatedText>Academic Profile</TranslatedText></h2>
+                        <p><TranslatedText>Tell us about your education to unlock personalized career navigation.</TranslatedText></p>
 
                         <div className="visual-features">
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Personalized Roadmaps</span>
+                                <span><TranslatedText>Personalized Roadmaps</TranslatedText></span>
                             </div>
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Skill Gap Analysis</span>
+                                <span><TranslatedText>Skill Gap Analysis</TranslatedText></span>
                             </div>
                             <div className="visual-feature">
                                 <Check size={16} />
-                                <span>Career Recommendations</span>
+                                <span><TranslatedText>Career Recommendations</TranslatedText></span>
                             </div>
                         </div>
                     </div>
@@ -197,11 +198,11 @@ function AcademicProfilePage() {
                             <div className="step-line active"></div>
                             <div className="step-dot active">2</div>
                         </div>
-                        <span className="step-label">Step 2 of 2: Academic Details</span>
+                        <span className="step-label"><TranslatedText>Step 2 of 2: Academic Details</TranslatedText></span>
                     </div>
 
-                    <h3>Complete Your Academic Profile 🎓</h3>
-                    <p className="form-subtitle">This helps us create an adaptive career roadmap just for you</p>
+                    <h3><TranslatedText>Complete Your Academic Profile</TranslatedText> 🎓</h3>
+                    <p className="form-subtitle"><TranslatedText>This helps us create an adaptive career roadmap just for you</TranslatedText></p>
 
                     {error && (
                         <motion.div
@@ -216,7 +217,7 @@ function AcademicProfilePage() {
                     <form onSubmit={handleSubmit}>
                         {/* Education Level */}
                         <div className="form-section">
-                            <h4><GraduationCap size={18} /> Education Level</h4>
+                            <h4><GraduationCap size={18} /> <TranslatedText>Education Level</TranslatedText></h4>
                             <div className="education-grid">
                                 {educationLevels.map((level) => (
                                     <button
@@ -238,10 +239,10 @@ function AcademicProfilePage() {
 
                         {/* Institution Details */}
                         <div className="form-section">
-                            <h4><Building size={18} /> Institution Details</h4>
+                            <h4><Building size={18} /> <TranslatedText>Institution Details</TranslatedText></h4>
 
                             <div className="form-group">
-                                <label className="form-label">Institution Name *</label>
+                                <label className="form-label"><TranslatedText>Institution Name</TranslatedText> *</label>
                                 <input
                                     type="text"
                                     className="form-input"
@@ -255,7 +256,7 @@ function AcademicProfilePage() {
 
                             <div className="form-row">
                                 <div className="form-group">
-                                    <label className="form-label">Degree/Program</label>
+                                    <label className="form-label"><TranslatedText>Degree/Program</TranslatedText></label>
                                     <input
                                         type="text"
                                         className="form-input"
@@ -266,7 +267,7 @@ function AcademicProfilePage() {
                                     />
                                 </div>
                                 <div className="form-group">
-                                    <label className="form-label">Department</label>
+                                    <label className="form-label"><TranslatedText>Department</TranslatedText></label>
                                     <input
                                         type="text"
                                         className="form-input"
@@ -280,7 +281,7 @@ function AcademicProfilePage() {
 
                             <div className="form-row">
                                 <div className="form-group">
-                                    <label className="form-label">Current Semester/Grade</label>
+                                    <label className="form-label"><TranslatedText>Current Semester/Grade</TranslatedText></label>
                                     <input
                                         type="text"
                                         className="form-input"
@@ -291,7 +292,7 @@ function AcademicProfilePage() {
                                     />
                                 </div>
                                 <div className="form-group">
-                                    <label className="form-label">Passing Out Year</label>
+                                    <label className="form-label"><TranslatedText>Passing Out Year</TranslatedText></label>
                                     <input
                                         type="number"
                                         className="form-input"
@@ -308,11 +309,11 @@ function AcademicProfilePage() {
 
                         {/* Academic Performance */}
                         <div className="form-section">
-                            <h4><Award size={18} /> Academic Performance</h4>
+                            <h4><Award size={18} /> <TranslatedText>Academic Performance</TranslatedText></h4>
 
                             <div className="form-row">
                                 <div className="form-group">
-                                    <label className="form-label">CGPA/Grade *</label>
+                                    <label className="form-label"><TranslatedText>CGPA/Grade</TranslatedText> *</label>
                                     <input
                                         type="text"
                                         className="form-input"
@@ -324,7 +325,7 @@ function AcademicProfilePage() {
                                     />
                                 </div>
                                 <div className="form-group">
-                                    <label className="form-label">Grading Scale</label>
+                                    <label className="form-label"><TranslatedText>Grading Scale</TranslatedText></label>
                                     <select
                                         className="form-input"
                                         value={formData.grading_scale}
@@ -341,10 +342,10 @@ function AcademicProfilePage() {
 
                         {/* Arrear Status */}
                         <div className="form-section">
-                            <h4><AlertCircle size={18} /> Academic Setbacks</h4>
+                            <h4><AlertCircle size={18} /> <TranslatedText>Academic Setbacks</TranslatedText></h4>
 
                             <div className="form-group">
-                                <label className="form-label">Do you have any arrears/backlogs?</label>
+                                <label className="form-label"><TranslatedText>Do you have any arrears/backlogs?</TranslatedText></label>
                                 <div className="radio-options">
                                     <label className={`radio-option ${!formData.has_arrears ? 'selected' : ''}`}>
                                         <input
@@ -355,7 +356,7 @@ function AcademicProfilePage() {
                                             disabled={isLoading}
                                         />
                                         <span className="radio-indicator"></span>
-                                        <span>No arrears</span>
+                                        <span><TranslatedText>No arrears</TranslatedText></span>
                                     </label>
                                     <label className={`radio-option ${formData.has_arrears ? 'selected' : ''}`}>
                                         <input
@@ -366,7 +367,7 @@ function AcademicProfilePage() {
                                             disabled={isLoading}
                                         />
                                         <span className="radio-indicator"></span>
-                                        <span>Yes, I have arrears</span>
+                                        <span><TranslatedText>Yes, I have arrears</TranslatedText></span>
                                     </label>
                                 </div>
                             </div>
@@ -380,7 +381,7 @@ function AcademicProfilePage() {
                                 >
                                     <div className="form-row">
                                         <div className="form-group">
-                                            <label className="form-label">Cleared Arrears</label>
+                                            <label className="form-label"><TranslatedText>Cleared Arrears</TranslatedText></label>
                                             <input
                                                 type="number"
                                                 className="form-input"
@@ -392,7 +393,7 @@ function AcademicProfilePage() {
                                             />
                                         </div>
                                         <div className="form-group">
-                                            <label className="form-label">Standing Arrears</label>
+                                            <label className="form-label"><TranslatedText>Standing Arrears</TranslatedText></label>
                                             <input
                                                 type="number"
                                                 className="form-input"
@@ -405,7 +406,7 @@ function AcademicProfilePage() {
                                         </div>
                                     </div>
                                     <div className="form-group">
-                                        <label className="form-label">Standing Arrear Subjects</label>
+                                        <label className="form-label"><TranslatedText>Standing Arrear Subjects</TranslatedText></label>
                                         <input
                                             type="text"
                                             className="form-input"
@@ -421,7 +422,7 @@ function AcademicProfilePage() {
 
                         {/* Skills */}
                         <div className="form-section">
-                            <h4><Sparkles size={18} /> Skills</h4>
+                            <h4><Sparkles size={18} /> <TranslatedText>Skills</TranslatedText></h4>
 
                             <div className="form-group">
                                 <div className="skill-input-container">
@@ -472,7 +473,7 @@ function AcademicProfilePage() {
 
                         {/* Areas of Interest */}
                         <div className="form-section">
-                            <h4><BookOpen size={18} /> Areas of Interest *</h4>
+                            <h4><BookOpen size={18} /> <TranslatedText>Areas of Interest</TranslatedText> *</h4>
 
                             <div className="interests-grid">
                                 {interestOptions.map((interest) => (
@@ -494,15 +495,15 @@ function AcademicProfilePage() {
                         <div className="adaptive-note">
                             <Info size={20} />
                             <div>
-                                <strong>ORBIT AI will adapt your path</strong>
-                                <p>Based on your profile, we'll create a roadmap that accounts for your strengths. Setbacks become detours, not dead ends.</p>
+                                <strong><TranslatedText>ORBIT AI will adapt your path</TranslatedText></strong>
+                                <p><TranslatedText>Based on your profile, we'll create a roadmap that accounts for your strengths. Setbacks become detours, not dead ends.</TranslatedText></p>
                             </div>
                         </div>
 
                         <div className="form-actions">
                             <Link to="/dashboard" className="btn btn-secondary">
                                 <ArrowLeft size={18} />
-                                Skip for now
+                                <TranslatedText>Skip for now</TranslatedText>
                             </Link>
                             <button
                                 type="submit"
@@ -512,11 +513,11 @@ function AcademicProfilePage() {
                                 {isLoading ? (
                                     <>
                                         <span className="loading-spinner"></span>
-                                        Saving...
+                                        <TranslatedText>Saving...</TranslatedText>
                                     </>
                                 ) : (
                                     <>
-                                        Complete Profile
+                                        <TranslatedText>Complete Profile</TranslatedText>
                                         <ArrowRight size={20} />
                                     </>
                                 )}
