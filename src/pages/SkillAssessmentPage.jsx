@@ -206,25 +206,7 @@ Return ONLY valid JSON (no markdown):
         return domainStats;
     };
 
-    if (!profileCompleted) {
-        return (
-            <div className="assessment-page">
-                <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
-                <div className={`page-content ${sidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'}`}>
-                    <div className="container">
-                        <motion.div className="locked-card glass-card" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
-                            <Brain size={48} />
-                            <h2><TranslatedText>Skill Assessment Locked</TranslatedText></h2>
-                            <p><TranslatedText>Complete your profile to access diagnostic assessments.</TranslatedText></p>
-                            <button className="btn btn-primary" onClick={() => navigate('/academic-profile')}>
-                                <TranslatedText>Complete Profile</TranslatedText>
-                            </button>
-                        </motion.div>
-                    </div>
-                </div>
-            </div>
-        );
-    }
+    // Page is always accessible - no profile lock
 
     return (
         <div className="assessment-page">
