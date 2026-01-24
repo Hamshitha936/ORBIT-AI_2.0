@@ -7,7 +7,7 @@ import Sidebar from '../components/Sidebar';
 import TranslatedText from '../components/TranslatedText';
 import './MarketTrendsPage.css';
 
-const GEMINI_API_KEY = 'AIzaSyAYBPhO3Xm4-ml4My0g_Y0mk3qfFxhqJpM';
+const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
 
 const industries = [
     'Technology', 'Healthcare', 'Finance', 'E-commerce',

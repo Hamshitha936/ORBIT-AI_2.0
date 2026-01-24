@@ -26,6 +26,7 @@ const menuItems = [
     { id: 'courses', label: 'Courses', icon: <TrendingUp size={20} />, path: '/courses' },
     { id: 'education', label: 'Higher Studies', icon: <GraduationCap size={20} />, path: '/education' },
     { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },
+    { id: 'learning-roadmap', label: 'Learning Roadmap', icon: <Map size={20} />, path: '/learning-roadmap' },
 ];
 
 const bottomItems = [

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { MessageCircle, X, Send, Bot, User, RefreshCw, Sparkles, Minimize2 } from 'lucide-react';
 import './ChatBot.css';
 
-const GEMINI_API_KEY = 'AIzaSyB5AxCCq2fZgdljffIh6z9ypFqctGo32Hk';
+const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
 
 const SYSTEM_PROMPT = `You are ORBIT AI, a friendly and helpful career guidance assistant for the ORBIT Career Navigator platform. 
 

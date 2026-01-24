@@ -12,7 +12,7 @@ import Sidebar from '../components/Sidebar';
 import './HigherStudiesPage.css';
 
 // Gemini API key
-const GEMINI_API_KEY = 'AIzaSyB5AxCCq2fZgdljffIh6z9ypFqctGo32Hk';
+const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
 
 const countries = ['USA', 'Canada', 'UK', 'Germany', 'Australia', 'India', 'Singapore', 'Netherlands', 'Ireland', 'France'];
 const courseTypes = ['Masters (MS/MSc)', 'MBA', 'M.Tech', 'PhD', 'PG Diploma', 'Professional Certificate'];

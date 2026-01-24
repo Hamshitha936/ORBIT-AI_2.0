@@ -10,7 +10,7 @@ import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
 import './JobsPage.css';
 
-const GEMINI_API_KEY = 'AIzaSyB5AxCCq2fZgdljffIh6z9ypFqctGo32Hk';
+const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
 
 const interestOptions = [
     'Software Developer', 'Data Scientist', 'Frontend Developer', 'Backend Developer',

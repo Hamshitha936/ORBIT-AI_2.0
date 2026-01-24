@@ -11,7 +11,7 @@ import Sidebar from '../components/Sidebar';
 import './ResumeAnalyzerPage.css';
 
 // Gemini API configuration
-const GEMINI_API_KEY = 'AIzaSyB5AxCCq2fZgdljffIh6z9ypFqctGo32Hk';
+const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
 
 function ResumeAnalyzerPage() {
     const { user, profileCompleted } = useAuth();
