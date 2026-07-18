@@ -175,9 +175,12 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
     const [error, setError] = useState(null);
     const messagesEndRef = useRef(null);
     const conversationRef = useRef(null);
+    const hasStartedRef = useRef(false);
 
     useEffect(() => {
-        if (!isVisible || isComplete || messages.length > 0) return;
+        if (!isVisible || isComplete || hasStartedRef.current) return;
+        
+        hasStartedRef.current = true;
 
         let isMounted = true;
         let messageIndex = 0;
@@ -185,6 +188,7 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
 
         // Start cycling generic thinking messages purely for visual pacing
         const startThinkingAnimation = () => {
+            console.log("[DEBUG] startThinkingAnimation triggered");
             // Immediately show the first message
             const firstMsg = genericThinkingMessages[0];
             setActiveAgent(firstMsg.agent);
@@ -200,6 +204,7 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                 }
 
                 const msg = genericThinkingMessages[messageIndex];
+                console.log(`[DEBUG] Interval ticked! Showing step ${messageIndex}: ${msg.agent}`);
                 setActiveAgent(msg.agent);
                 setMessages(prev => [...prev, { ...msg, id: Date.now() + Math.random() }]);
                 messageIndex++;
@@ -208,16 +213,22 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
 
         const runAnalysis = async () => {
             try {
+                console.log("[DEBUG] Starting runAnalysis flow");
                 // Kick off simple visual pacing animation
                 startThinkingAnimation();
                 
                 // Setup 30s hard timeout safety net
                 const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 30000);
+                const timeoutId = setTimeout(() => {
+                    console.log("[DEBUG] 30-second timeout fired! Aborting fetch...");
+                    controller.abort();
+                }, 30000);
                 
+                console.log("[DEBUG] Fetching from orbitApi.analyzeCareer...");
                 // SINGLE awaited API call
                 const analysisResult = await orbitApi.analyzeCareer(profile, {}, { signal: controller.signal });
                 
+                console.log("[DEBUG] Fetch resolved successfully!");
                 clearTimeout(timeoutId);
                 if (!isMounted) return;
                 
@@ -270,12 +281,18 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                 }, 1500);
                 
             } catch (err) {
-                if (!isMounted) return;
+                console.log("[DEBUG] Caught error in runAnalysis:", err.name, err.message);
+                if (!isMounted) {
+                    console.log("[DEBUG] Component unmounted, ignoring error.");
+                    return;
+                }
                 clearInterval(animationInterval);
                 
                 if (err.name === 'AbortError') {
+                    console.log("[DEBUG] Setting AbortError state.");
                     setError('Analysis is taking longer than expected — try again');
                 } else {
+                    console.log("[DEBUG] Setting normal Error state.");
                     setError(err.message || 'Analysis failed. Please try again.');
                 }
             }
@@ -309,7 +326,7 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
             isMounted = false;
             clearInterval(animationInterval);
         };
-    }, [isVisible, isComplete, messages.length, profile, onComplete]);
+    }, [isVisible, isComplete, profile, onComplete]);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
