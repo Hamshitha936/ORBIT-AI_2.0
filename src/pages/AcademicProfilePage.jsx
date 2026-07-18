@@ -127,8 +127,8 @@ function AcademicProfilePage() {
             // Clear session storage
             sessionStorage.removeItem('orbitProfile');
 
-            // Redirect to dashboard with full access
-            navigate('/dashboard');
+            // Redirect to learning-path
+            navigate('/learning-path');
         } catch (err) {
             setError(err.message || 'Failed to save profile');
         } finally {

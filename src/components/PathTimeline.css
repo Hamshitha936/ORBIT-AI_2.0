@@ -1,0 +1,13 @@
+.path-timeline {
+    position: relative;
+    padding-left: 20px; /* space for the timeline line */
+    display: flex;
+    flex-direction: column;
+    gap: 0; /* Gap is managed by MilestoneCard's connector and margin */
+    margin-top: var(--spacing-xl);
+}
+
+/* Ensure the last milestone's connector line doesn't extend forever */
+.path-timeline .milestone-card:last-child .step-connector {
+    display: none;
+}

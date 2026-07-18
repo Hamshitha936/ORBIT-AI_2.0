@@ -18,18 +18,18 @@ DATABASE_URL = os.getenv("DATABASE_URL", "")
 if not DATABASE_URL or DATABASE_URL == "sqlite":
     # Use SQLite for development/testing
     DATABASE_URL = "sqlite:///./orbit_ai.db"
-    print("⚠️  Warning: No DATABASE_URL found. Using SQLite database (development mode)")
+    print("[WARNING] No DATABASE_URL found. Using SQLite database (development mode)")
     print("   Setting: sqlite:///./orbit_ai.db")
     engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
 else:
     # Handle Render/Heroku style postgres:// URLs
     if DATABASE_URL.startswith("postgres://"):
         DATABASE_URL = DATABASE_URL.replace("postgres://", "postgresql://", 1)
-        print("💡 Converted legacy postgres:// to postgresql://")
+        print("[INFO] Converted legacy postgres:// to postgresql://")
     
     # Log connection attempt (sanitize password for logs)
     sanitized_url = DATABASE_URL.split("@")[-1] if "@" in DATABASE_URL else "local/unknown"
-    print(f"✅ Connecting to PostgreSQL database: ...@{sanitized_url}")
+    print(f"[OK] Connecting to PostgreSQL database: ...@{sanitized_url}")
     engine = create_engine(DATABASE_URL)
 
 # Create session factory

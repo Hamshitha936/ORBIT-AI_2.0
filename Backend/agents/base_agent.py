@@ -4,14 +4,16 @@ All specialized agents inherit from this base class.
 """
 import os
 import json
+import requests
 from typing import Dict, List, Optional, Any
 from abc import ABC, abstractmethod
+from dotenv import load_dotenv
 
-try:
-    import google.generativeai as genai
-    GEMINI_AVAILABLE = True
-except ImportError:
-    GEMINI_AVAILABLE = False
+# Load environment variables from .env file
+load_dotenv()
+
+GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions"
+GROQ_MODEL = "llama-3.3-70b-versatile"
 
 
 class BaseAgent(ABC):
@@ -20,25 +22,36 @@ class BaseAgent(ABC):
     def __init__(self, name: str, description: str):
         self.name = name
         self.description = description
+        self.api_key = os.getenv("GROQ_API_KEY", "")
         self.gemini_model = None
-        self._initialize_llm()
-    
-    def _initialize_llm(self):
-        """Initialize Gemini LLM if available."""
-        if GEMINI_AVAILABLE:
-            api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
-            if api_key:
-                genai.configure(api_key=api_key)
-                self.gemini_model = genai.GenerativeModel("gemini-1.5-flash")
     
     def _call_llm(self, prompt: str) -> Optional[str]:
-        """Call the LLM with a prompt and return the response."""
-        if not self.gemini_model:
+        """Call the Groq LLM with a prompt and return the response."""
+        if not self.api_key:
             return None
         
         try:
-            response = self.gemini_model.generate_content(prompt)
-            return response.text
+            response = requests.post(
+                GROQ_API_URL,
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {self.api_key}"
+                },
+                json={
+                    "model": GROQ_MODEL,
+                    "messages": [
+                        {"role": "user", "content": prompt}
+                    ],
+                    "temperature": 0.7,
+                    "max_tokens": 2000
+                },
+                timeout=30
+            )
+            data = response.json()
+            if "error" in data:
+                print(f"[{self.name}] Groq API error: {data['error']}")
+                return None
+            return data["choices"][0]["message"]["content"]
         except Exception as e:
             print(f"[{self.name}] LLM call failed: {e}")
             return None

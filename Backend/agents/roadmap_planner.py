@@ -49,7 +49,7 @@ class RoadmapPlannerAgent(BaseAgent):
             }
         
         # Try AI-generated roadmap first
-        if self.gemini_model:
+        if self.api_key:
             ai_roadmap = self._generate_ai_roadmap(scenario, profile, preferences)
             if ai_roadmap:
                 return ai_roadmap

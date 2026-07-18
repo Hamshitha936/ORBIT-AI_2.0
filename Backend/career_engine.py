@@ -1,6 +1,10 @@
 import os
 import json
 from typing import Dict, List, Optional
+from dotenv import load_dotenv
+
+# Load environment variables from .env file
+load_dotenv()
 
 # Try to import Google's Generative AI, fall back to mock if not available
 try:

@@ -79,8 +79,8 @@ export function PublicOnlyRoute({ children }) {
             return <Navigate to="/academic-profile" replace />;
         }
 
-        // Redirect to dashboard
-        return <Navigate to="/dashboard" replace />;
+        // Redirect to learning path dashboard
+        return <Navigate to="/learning-path" replace />;
     }
 
     return children;

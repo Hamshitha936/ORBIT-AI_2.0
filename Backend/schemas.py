@@ -3,7 +3,7 @@ Pydantic schemas for request/response validation.
 Ensures proper data validation and safe response formatting.
 """
 
-from typing import Optional, List
+from typing import Optional, List, Literal
 from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime
 
@@ -115,4 +115,40 @@ class MessageResponse(BaseModel):
 class ErrorResponse(BaseModel):
     """Error response format."""
     detail: str
+
+
+# ============ Learning Path Schemas ============
+
+class ResourceSchema(BaseModel):
+    title: str
+    type: Literal["video", "article", "course", "docs"]
+    url: str
+
+class MilestoneSchema(BaseModel):
+    week_range: str
+    title: str
+    topics: list[str]
+    estimated_hours: int
+    skills_gained: list[str]
+    resources: list[ResourceSchema]
+
+class LearningPathGenerateRequest(BaseModel):
+    topic: str
+    current_level: Literal["beginner", "intermediate", "advanced"]
+    learning_style: Literal["visual", "auditory", "reading", "kinesthetic"]
+    hours_per_week: int
+    goal: str
+    deadline_weeks: int
+
+class LearningPathGeneratedContent(BaseModel):
+    title: str
+    total_weeks: int
+    milestones: list[MilestoneSchema]
+
+class MilestoneUpdateRequest(BaseModel):
+    is_completed: bool | None = None
+    struggle_flagged: bool | None = None
+
+class RerouteRequest(BaseModel):
+    struggle_reason: str
 

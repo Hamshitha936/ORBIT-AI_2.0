@@ -5,7 +5,7 @@ Defines User and UserProfile database tables.
 
 import uuid
 from datetime import datetime
-from sqlalchemy import Column, String, Boolean, Integer, DateTime, ForeignKey, Text
+from sqlalchemy import Column, String, Boolean, Integer, DateTime, ForeignKey, Text, JSON
 from sqlalchemy.orm import relationship
 
 from database import Base
@@ -82,4 +82,37 @@ class UserProfile(Base):
 
     def __repr__(self):
         return f"<UserProfile {self.full_name}>"
+
+
+class LearningPath(Base):
+    __tablename__ = "learning_paths"
+    id = Column(Integer, primary_key=True, index=True)
+    user_id = Column(String(36), ForeignKey("users.id"), nullable=False)
+    topic = Column(String, nullable=False)
+    current_level = Column(String, nullable=False)  # beginner/intermediate/advanced
+    learning_style = Column(String, nullable=False)  # visual/auditory/reading/kinesthetic
+    hours_per_week = Column(Integer, nullable=False)
+    goal = Column(String, nullable=False)
+    deadline_weeks = Column(Integer, nullable=False)
+    title = Column(String, nullable=True)
+    status = Column(String, default="active")  # active/completed/archived
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    milestones = relationship("Milestone", back_populates="path", cascade="all, delete-orphan")
+
+
+class Milestone(Base):
+    __tablename__ = "milestones"
+    id = Column(Integer, primary_key=True, index=True)
+    path_id = Column(Integer, ForeignKey("learning_paths.id"), nullable=False)
+    order_index = Column(Integer, nullable=False)
+    week_range = Column(String, nullable=False)
+    title = Column(String, nullable=False)
+    topics = Column(JSON, nullable=False)  # list[str]
+    estimated_hours = Column(Integer, nullable=False)
+    skills_gained = Column(JSON, nullable=False)  # list[str]
+    resources = Column(JSON, nullable=False)  # list[{title, type, url}]
+    is_completed = Column(Boolean, default=False)
+    struggle_flagged = Column(Boolean, default=False)
+    path = relationship("LearningPath", back_populates="milestones")
 

@@ -46,7 +46,7 @@ function LoginPage() {
         try {
             await login(formData.email, formData.password);
             // Navigate to dashboard
-            navigate('/dashboard');
+            navigate('/learning-path');
         } catch (err) {
             setError(err.message || 'Invalid email or password');
         } finally {

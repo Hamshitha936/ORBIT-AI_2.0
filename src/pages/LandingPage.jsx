@@ -2,12 +2,19 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
     Orbit, Network, GitBranch, RefreshCw, ArrowRight,
-    Map, Sparkles, Target, GraduationCap, FlaskConical, Cpu, BookOpen
+    Map, Sparkles, Target, GraduationCap, FlaskConical, Cpu, BookOpen, Compass
 } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
 import TranslatedText from '../components/TranslatedText';
 import './LandingPage.css';
 
 const features = [
+    {
+        icon: <Compass size={32} />,
+        title: 'Personalized Learning Paths',
+        description: 'AI-generated, week-by-week curriculum built specifically for your goals, pace, and learning style.',
+        tag: 'Core Feature'
+    },
     {
         icon: <Network size={32} />,
         title: 'Career Knowledge Graph',
@@ -47,6 +54,8 @@ const userTypes = [
 ];
 
 function LandingPage() {
+    const { isAuthenticated } = useAuth();
+    
     return (
         <div className="landing-page">
             {/* Hero Section */}
@@ -75,18 +84,18 @@ function LandingPage() {
                         </div>
 
                         <h2 className="tagline">
-                            <TranslatedText>Navigate Your Career</TranslatedText>
+                            <TranslatedText>Navigate Your Learning</TranslatedText>
                             <br />
-                            <span className="highlight-orange"><TranslatedText>Like a GPS, Not a Guess</TranslatedText></span>
+                            <span className="highlight-orange"><TranslatedText>Like a GPS</TranslatedText></span>
                         </h2>
 
                         <p className="hero-description">
-                            <TranslatedText>ORBIT AI treats career planning as a navigation problem. We map the route from your education and skills to your dream career—with real-time adaptation when obstacles arise.</TranslatedText>
+                            <TranslatedText>Get an AI-powered, personalized learning roadmap built for your goals, pace, and style — and when you fall behind, we re-route automatically.</TranslatedText>
                         </p>
 
                         <div className="hero-actions">
-                            <Link to="/signup" className="btn btn-primary btn-lg">
-                                <TranslatedText>Get Started</TranslatedText>
+                            <Link to={isAuthenticated ? "/learning-path/new" : "/signup"} className="btn btn-primary btn-lg">
+                                <TranslatedText>Generate Your Learning Path</TranslatedText>
                                 <ArrowRight size={20} />
                             </Link>
                             <Link to="/limited-access" className="btn btn-secondary btn-lg">
@@ -237,8 +246,8 @@ function LandingPage() {
                             <p><TranslatedText>Start your intelligent career navigation journey today</TranslatedText></p>
                         </div>
                         <div className="cta-actions">
-                            <Link to="/signup" className="btn btn-primary btn-lg">
-                                <TranslatedText>Get Started</TranslatedText>
+                            <Link to={isAuthenticated ? "/learning-path/new" : "/signup"} className="btn btn-primary btn-lg">
+                                <TranslatedText>Generate Your Learning Path</TranslatedText>
                                 <ArrowRight size={20} />
                             </Link>
                         </div>

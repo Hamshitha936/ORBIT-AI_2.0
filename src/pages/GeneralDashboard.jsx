@@ -13,7 +13,7 @@ import TranslatedText from '../components/TranslatedText';
 import './GeneralDashboard.css';
 
 // Gemini API key
-const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
+const GEMINI_API_KEY = 'AIzaSyAt-RyZg6G7b65UtHmG0Jki-TXRteDJJrc';
 
 // Enhanced career domain data with detailed information
 const generalTrends = [

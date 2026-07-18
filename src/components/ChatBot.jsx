@@ -4,7 +4,8 @@ import { MessageCircle, X, Send, Bot, User, RefreshCw, Sparkles, Minimize2 } fro
 import TranslatedText from './TranslatedText';
 import './ChatBot.css';
 
-const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
+const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY || '';
+const GROQ_MODEL = 'llama-3.3-70b-versatile';
 
 const SYSTEM_PROMPT = `You are ORBIT AI, a friendly and helpful career guidance assistant for the ORBIT Career Navigator platform. 
 
@@ -57,33 +58,41 @@ function ChatBot() {
         }
     }, [isOpen]);
 
-    // Core send function
-    const sendToGemini = async (userMessage) => {
+    // Core send function using Groq API
+    const sendToGroq = async (userMessage) => {
         try {
             const history = messages.map(m => ({
-                role: m.role === 'user' ? 'user' : 'model',
-                parts: [{ text: m.content }]
+                role: m.role === 'user' ? 'user' : 'assistant',
+                content: m.content
             }));
 
             const response = await fetch(
-                `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`,
+                'https://api.groq.com/openai/v1/chat/completions',
                 {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${GROQ_API_KEY}`
+                    },
                     body: JSON.stringify({
-                        contents: [
-                            { role: 'user', parts: [{ text: SYSTEM_PROMPT }] },
-                            { role: 'model', parts: [{ text: 'Understood! I am ORBIT AI, ready to help with career guidance.' }] },
+                        model: GROQ_MODEL,
+                        messages: [
+                            { role: 'system', content: SYSTEM_PROMPT },
                             ...history,
-                            { role: 'user', parts: [{ text: userMessage }] }
+                            { role: 'user', content: userMessage }
                         ],
-                        generationConfig: { temperature: 0.7, maxOutputTokens: 500 }
+                        temperature: 0.7,
+                        max_tokens: 500
                     })
                 }
             );
 
             const data = await response.json();
-            return data.candidates?.[0]?.content?.parts?.[0]?.text || "Sorry, I couldn't process that. Please try again.";
+            if (data.error) {
+                console.error('Groq API error:', data.error);
+                return `Sorry, there was an API error: ${data.error.message || 'Unknown error'}. Please try again.`;
+            }
+            return data.choices?.[0]?.message?.content || "Sorry, I couldn't process that. Please try again.";
         } catch (error) {
             console.error('Chat error:', error);
             return "Sorry, I'm having trouble connecting. Please try again.";
@@ -100,7 +109,7 @@ function ChatBot() {
         setIsLoading(true);
         setShowSuggestions(false);
 
-        const reply = await sendToGemini(userMessage);
+        const reply = await sendToGroq(userMessage);
         setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
         setIsLoading(false);
     };
@@ -113,7 +122,7 @@ function ChatBot() {
         setIsLoading(true);
         setShowSuggestions(false);
 
-        const reply = await sendToGemini(suggestion);
+        const reply = await sendToGroq(suggestion);
         setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
         setIsLoading(false);
     };

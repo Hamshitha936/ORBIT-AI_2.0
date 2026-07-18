@@ -10,7 +10,7 @@ import Sidebar from '../components/Sidebar';
 import TranslatedText from '../components/TranslatedText';
 import './SkillAssessmentPage.css';
 
-const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
+const GEMINI_API_KEY = 'AIzaSyAt-RyZg6G7b65UtHmG0Jki-TXRteDJJrc';
 
 const skillDomains = [
     { id: 'web-dev', name: 'Web Development', icon: '💻', color: '#3b82f6' },
@@ -39,6 +39,37 @@ function SkillAssessmentPage() {
         const history = JSON.parse(localStorage.getItem('assessmentHistory') || '[]');
         setAssessmentHistory(history);
     }, []);
+
+    // Fallback sample questions for each domain
+    const getFallbackQuestions = (domainId) => {
+        const fallbackData = {
+            'web-dev': [
+                { id: 1, question: "What does HTML stand for?", options: ["A) Hyper Text Markup Language", "B) High Tech Modern Language", "C) Hyper Transfer Markup Language", "D) Home Tool Markup Language"], correct: 0, difficulty: "easy", topic: "HTML Basics" },
+                { id: 2, question: "Which CSS property is used to change text color?", options: ["A) text-color", "B) font-color", "C) color", "D) text-style"], correct: 2, difficulty: "easy", topic: "CSS Styling" },
+                { id: 3, question: "What is the correct syntax to create a function in JavaScript?", options: ["A) function = myFunc()", "B) function myFunc()", "C) create myFunc()", "D) func myFunc()"], correct: 1, difficulty: "easy", topic: "JavaScript Functions" },
+                { id: 4, question: "Which HTTP method is used to send data to a server?", options: ["A) GET", "B) PUT", "C) POST", "D) SEND"], correct: 2, difficulty: "medium", topic: "HTTP Methods" },
+                { id: 5, question: "What is the purpose of the 'useEffect' hook in React?", options: ["A) To create state", "B) To handle side effects", "C) To render components", "D) To define props"], correct: 1, difficulty: "medium", topic: "React Hooks" },
+                { id: 6, question: "What does API stand for?", options: ["A) Application Programming Interface", "B) Applied Program Integration", "C) Application Process Integration", "D) Applied Programming Interface"], correct: 0, difficulty: "medium", topic: "Web APIs" },
+                { id: 7, question: "Which of these is NOT a JavaScript framework?", options: ["A) React", "B) Angular", "C) Django", "D) Vue"], correct: 2, difficulty: "medium", topic: "JavaScript Frameworks" },
+                { id: 8, question: "What is the purpose of a closure in JavaScript?", options: ["A) To close the browser", "B) To maintain access to outer scope variables", "C) To end a function", "D) To close a connection"], correct: 1, difficulty: "hard", topic: "JavaScript Closures" },
+                { id: 9, question: "What is the virtual DOM in React?", options: ["A) A copy of the browser DOM", "B) A lightweight representation of the real DOM", "C) A database for storing DOM elements", "D) A CSS framework"], correct: 1, difficulty: "hard", topic: "React Virtual DOM" },
+                { id: 10, question: "What is the time complexity of Array.prototype.map()?", options: ["A) O(1)", "B) O(log n)", "C) O(n)", "D) O(n²)"], correct: 2, difficulty: "hard", topic: "JavaScript Performance" }
+            ],
+            'data-science': [
+                { id: 1, question: "What is a DataFrame in Pandas?", options: ["A) A graph", "B) A 2D labeled data structure", "C) A database", "D) A machine learning model"], correct: 1, difficulty: "easy", topic: "Pandas Basics" },
+                { id: 2, question: "Which Python library is used for data visualization?", options: ["A) NumPy", "B) Matplotlib", "C) Pandas", "D) Scikit-learn"], correct: 1, difficulty: "easy", topic: "Data Visualization" },
+                { id: 3, question: "What does SQL stand for?", options: ["A) Structured Query Language", "B) Simple Query Language", "C) Standard Query Logic", "D) Structured Question Language"], correct: 0, difficulty: "easy", topic: "SQL Basics" },
+                { id: 4, question: "What is the purpose of data normalization?", options: ["A) To delete data", "B) To scale features to a similar range", "C) To increase data size", "D) To corrupt data"], correct: 1, difficulty: "medium", topic: "Data Preprocessing" },
+                { id: 5, question: "Which metric is used for classification problems?", options: ["A) Mean Squared Error", "B) R-squared", "C) Accuracy", "D) Mean Absolute Error"], correct: 2, difficulty: "medium", topic: "ML Metrics" },
+                { id: 6, question: "What is overfitting?", options: ["A) Model fits training data too well", "B) Model doesn't fit any data", "C) Model is too small", "D) Model is too fast"], correct: 0, difficulty: "medium", topic: "Model Evaluation" },
+                { id: 7, question: "What type of chart is best for showing proportions?", options: ["A) Line chart", "B) Bar chart", "C) Pie chart", "D) Scatter plot"], correct: 2, difficulty: "medium", topic: "Data Visualization" },
+                { id: 8, question: "What is the purpose of cross-validation?", options: ["A) To test on multiple subsets", "B) To increase training data", "C) To speed up training", "D) To reduce features"], correct: 0, difficulty: "hard", topic: "Model Validation" },
+                { id: 9, question: "What is a p-value in hypothesis testing?", options: ["A) The probability of observing results given H0 is true", "B) The price value", "C) The percentage value", "D) The power value"], correct: 0, difficulty: "hard", topic: "Statistics" },
+                { id: 10, question: "What is feature engineering?", options: ["A) Building physical features", "B) Creating new features from existing data", "C) Removing all features", "D) Copying features"], correct: 1, difficulty: "hard", topic: "Feature Engineering" }
+            ]
+        };
+        return fallbackData[domainId] || fallbackData['web-dev'];
+    };
 
     // Generate diagnostic questions
     const startAssessment = async (domain) => {
@@ -84,16 +115,28 @@ Return ONLY valid JSON (no markdown):
                 }
             );
 
+            if (!response.ok) {
+                // API failed, use fallback questions
+                console.log('API unavailable, using fallback questions');
+                setQuestions(getFallbackQuestions(domain.id));
+                setIsLoading(false);
+                return;
+            }
+
             const data = await response.json();
             const text = data.candidates?.[0]?.content?.parts?.[0]?.text;
             const jsonMatch = text?.match(/\{[\s\S]*\}/);
 
             if (jsonMatch) {
                 const result = JSON.parse(jsonMatch[0]);
-                setQuestions(result.questions || []);
+                setQuestions(result.questions || getFallbackQuestions(domain.id));
+            } else {
+                setQuestions(getFallbackQuestions(domain.id));
             }
         } catch (error) {
             console.error('Failed to generate questions:', error);
+            // Use fallback on error
+            setQuestions(getFallbackQuestions(domain.id));
         }
         setIsLoading(false);
     };
@@ -300,22 +343,27 @@ Return ONLY valid JSON (no markdown):
                             </div>
 
                             <div className="question-card glass-card">
-                                <span className={`difficulty-badge ${questions[currentQuestion].difficulty}`}>
-                                    {questions[currentQuestion].difficulty}
-                                </span>
-                                <h3>{questions[currentQuestion].question}</h3>
+                                <div className="question-number">
+                                    Question {currentQuestion + 1} of {questions.length}
+                                    <span className={`difficulty-badge ${questions[currentQuestion].difficulty}`}>
+                                        {questions[currentQuestion].difficulty}
+                                    </span>
+                                </div>
+
+                                <h3 className="question-text">{questions[currentQuestion].question}</h3>
 
                                 <div className="options-list">
                                     {questions[currentQuestion].options.map((option, idx) => (
-                                        <motion.button
+                                        <div
                                             key={idx}
-                                            className={`option-btn ${answers[currentQuestion] === idx ? 'selected' : ''}`}
+                                            className={`option-item ${answers[currentQuestion] === idx ? 'selected' : ''}`}
                                             onClick={() => handleAnswer(idx)}
-                                            whileHover={{ scale: 1.01 }}
-                                            whileTap={{ scale: 0.99 }}
                                         >
-                                            {option}
-                                        </motion.button>
+                                            <div className="option-checkbox">
+                                                {answers[currentQuestion] === idx && <CheckCircle size={16} />}
+                                            </div>
+                                            <span className="option-text">{option}</span>
+                                        </div>
                                     ))}
                                 </div>
 

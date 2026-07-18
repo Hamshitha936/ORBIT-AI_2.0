@@ -37,7 +37,7 @@ class ScenarioGeneratorAgent(BaseAgent):
         years_available = int(profile.get("yearsToGraduation", "2"))
         
         # Use LLM if available for richer scenarios
-        if self.gemini_model:
+        if self.api_key:
             scenarios = self._generate_ai_scenarios(profile)
             if scenarios:
                 return scenarios

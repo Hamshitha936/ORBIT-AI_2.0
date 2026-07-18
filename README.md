@@ -85,6 +85,19 @@ ORBIT AI is an **AI-powered career navigation platform** designed to help studen
 - **Mentor Connect** — Connect with industry professionals
 - **Goal Tracker** — Set and track career milestones
 
+### 🎓 Learning & Development
+- **Learning Roadmap** — Interactive train-track learning path with milestones
+- **Skill Assessment** — Evaluate your current skill levels with AI analysis
+- **Personalized Recommendations** — AI-curated courses and resources
+
+### 🤖 Multi-Agent AI System
+ORBIT AI uses a collaborative AI architecture with 5 specialized agents:
+- **Scenario Generator** — Creates possible career futures
+- **Risk & Fragility Agent** — Evaluates career path risks
+- **What-If Simulator** — Tests counterfactual scenarios
+- **Roadmap Planner** — Creates step-by-step learning paths
+- **Re-Routing Agent** — Adjusts paths when setbacks occur
+
 ### 🔐 Profile-Locked Features
 Advanced features unlock after completing your academic profile:
 - AI Mock Interview
@@ -113,6 +126,8 @@ Advanced features unlock after completing your academic profile:
 | **Career Quiz** | Personality-based career discovery |
 | **College Predictor** | Predict colleges by exam scores |
 | **Goal Tracker** | Set and track career milestones |
+| **Learning Roadmap** | Interactive train-track learning path |
+| **Skill Assessment** | Evaluate current skill levels |
 | **Mock Interview** | AI-powered interview practice 🔒 |
 | **Skills Gap** | AI skill gap analysis 🔒 |
 | **Mentors** | Connect with industry experts 🔒 |
@@ -121,6 +136,8 @@ Advanced features unlock after completing your academic profile:
 | **Courses** | Course recommendations |
 | **Higher Studies** | Graduate study options |
 | **Jobs** | Job opportunities |
+| **My Account** | User profile & settings |
+| **Settings** | App preferences & accessibility |
 | **Help & Support** | FAQs and contact |
 
 🔒 = Requires profile completion
@@ -245,13 +262,30 @@ Ai-Powered-Career-Navigation-System/
 
 ## 🔌 API Endpoints
 
+### Authentication
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| POST | `/auth/signup` | Create new user account |
-| POST | `/auth/login` | Login and get JWT token |
-| GET | `/auth/profile` | Get current user profile |
-| PUT | `/auth/profile/academic` | Update academic profile |
-| GET | `/health` | Health check endpoint |
+| POST | `/api/auth/signup` | Create new user account |
+| POST | `/api/auth/login` | Login and get JWT token |
+| GET | `/api/auth/me` | Get current user profile |
+| PUT | `/api/auth/profile` | Update user profile |
+| POST | `/api/auth/academic-profile` | Submit academic profile |
+
+### Career Navigation
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/generate-roadmap` | Generate career roadmap |
+| POST | `/api/reroute` | Generate alternative path |
+| GET | `/api/market-trends/{role_id}` | Get market trends for role |
+
+### ORBIT AI (Multi-Agent)
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| POST | `/api/orbit/analyze` | Full career analysis |
+| POST | `/api/orbit/scenarios` | Generate career scenarios |
+| POST | `/api/orbit/simulate` | Run what-if simulation |
+| POST | `/api/orbit/roadmap` | Generate detailed roadmap |
+| GET | `/api/health` | Health check endpoint |
 
 ---
 
@@ -284,6 +318,11 @@ Ai-Powered-Career-Navigation-System/
 - [x] Help & Support page
 - [x] Mobile-responsive sidebar
 - [x] Profile-based page locking
+- [x] Learning Roadmap with train animation
+- [x] Skill Assessment page
+- [x] Multi-Agent AI System (5 agents)
+- [x] Text-to-Speech accessibility
+- [x] Android APK build
 
 ### 🚧 In Progress
 - [ ] Multi-language support (Hindi, Tamil, Telugu)
@@ -314,6 +353,27 @@ Ai-Powered-Career-Navigation-System/
 3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
 4. Push to the branch (`git push origin feature/AmazingFeature`)
 5. Open a Pull Request
+
+---
+
+## 📱 Mobile App
+
+ORBIT AI is available as an Android application:
+
+- **APK:** `ORBIT AI.apk` — Direct installation
+- **AAB:** `ORBIT AI.aab` — Play Store bundle
+
+### Building from Source
+```bash
+# Build production frontend
+npm run build
+
+# Sync with Android (requires Capacitor setup)
+npx cap sync android
+
+# Open in Android Studio
+npx cap open android
+```
 
 ---
 

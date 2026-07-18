@@ -1,11 +1,12 @@
 import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import { useState } from 'react';
 import {
     Home, Map, TrendingUp, Target, User,
     Settings, LogOut, Sparkles, MessageSquare, BarChart3,
     GraduationCap, Briefcase, Award, HelpCircle, FileText,
     Brain, School, CheckSquare, Mic, Users, LineChart, Menu, X,
-    Volume2, VolumeX
+    Volume2, VolumeX, Compass, ChevronDown, ChevronRight, Grip
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTTS } from '../context/TTSContext';
@@ -13,28 +14,27 @@ import LanguageSelector from './LanguageSelector';
 import TranslatedText from './TranslatedText';
 import './Sidebar.css';
 
-const menuItems = [
-    // Always accessible - keep first 3
+const topItems = [
+    { id: 'learning-path', label: 'Learning Path', icon: <Compass size={20} className="text-orange-500" />, path: '/learning-path' },
     { id: 'home', label: 'Dashboard', icon: <Home size={20} />, path: '/dashboard' },
     { id: 'ai-chat', label: 'AI Career Chat', icon: <MessageSquare size={20} />, path: '/ai-chat' },
     { id: 'ai-result', label: 'AI Career Result', icon: <BarChart3 size={20} />, path: '/ai-result' },
-
-    // Unlocked pages (no profile required)
     { id: 'career-quiz', label: 'Career Quiz', icon: <Brain size={20} />, path: '/career-quiz' },
-    { id: 'skill-assessment', label: 'Skill Assessment', icon: <Target size={20} />, path: '/skill-assessment' },
-    { id: 'college-predictor', label: 'College Predictor', icon: <School size={20} />, path: '/college-predictor' },
+    { id: 'skills-gap', label: 'Skills Gap Analysis', icon: <Sparkles size={20} />, path: '/skills-gap' },
     { id: 'market-trends', label: 'Market Trends', icon: <LineChart size={20} />, path: '/market-trends' },
-    { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },
-
-    // Locked pages (profile required)
-    { id: 'resume', label: 'Resume Analyzer', icon: <FileText size={20} />, path: '/resume-analyzer' },
-    { id: 'learning-roadmap', label: 'Learning Roadmap', icon: <Map size={20} />, path: '/learning-roadmap' },
+    { id: 'skill-assessment', label: 'Skill Assessment', icon: <Target size={20} />, path: '/skill-assessment' },
+    { id: 'learning-roadmap', label: 'Legacy Roadmap', icon: <Map size={20} />, path: '/learning-roadmap' },
     { id: 'courses', label: 'Courses', icon: <TrendingUp size={20} />, path: '/courses' },
     { id: 'education', label: 'Higher Studies', icon: <GraduationCap size={20} />, path: '/education' },
-    { id: 'skills-gap', label: 'Skills Gap', icon: <Sparkles size={20} />, path: '/skills-gap' },
-    { id: 'mock-interview', label: 'Mock Interview', icon: <Mic size={20} />, path: '/mock-interview' },
     { id: 'goal-tracker', label: 'Goal Tracker', icon: <CheckSquare size={20} />, path: '/goal-tracker' },
-    { id: 'mentors', label: 'Mentors', icon: <Users size={20} />, path: '/mentors' },
+];
+
+const moreTools = [
+    { id: 'mock-interview', label: 'Mock Interview', icon: <Mic size={20} />, path: '/mock-interview' },
+    { id: 'resume', label: 'Resume Analyzer', icon: <FileText size={20} />, path: '/resume-analyzer' },
+    { id: 'mentors', label: 'Mentor Connect', icon: <Users size={20} />, path: '/mentors' },
+    { id: 'college-predictor', label: 'College Predictor', icon: <School size={20} />, path: '/college-predictor' },
+    { id: 'jobs', label: 'Job Opportunities', icon: <Briefcase size={20} />, path: '/jobs' },
 ];
 
 const bottomItems = [
@@ -43,13 +43,11 @@ const bottomItems = [
     { id: 'help', label: 'Help & Support', icon: <HelpCircle size={20} />, path: '/help', isAccount: true },
 ];
 
-// Combined menu items for single scrollable list
-const allMenuItems = [...menuItems, ...bottomItems];
-
 function Sidebar({ isOpen, setIsOpen }) {
     const location = useLocation();
     const { user, logout } = useAuth();
     const { isSpeaking, toggle: toggleTTS, isSupported } = useTTS();
+    const [isMoreToolsOpen, setIsMoreToolsOpen] = useState(false);
 
     const handleLogout = async () => {
         await logout();
@@ -117,7 +115,7 @@ function Sidebar({ isOpen, setIsOpen }) {
                 <nav className="sidebar-nav">
                     <div className="nav-section">
                         <ul className="nav-list">
-                            {allMenuItems.map((item) => (
+                            {topItems.map((item) => (
                                 <li key={item.id}>
                                     <Link
                                         to={item.path}
@@ -142,6 +140,93 @@ function Sidebar({ isOpen, setIsOpen }) {
                                     </Link>
                                 </li>
                             ))}
+
+                            {/* Collapsible More Tools */}
+                            <li>
+                                <button 
+                                    className="nav-item more-tools-btn"
+                                    onClick={() => {
+                                        if (!isOpen) setIsOpen(true);
+                                        setIsMoreToolsOpen(!isMoreToolsOpen);
+                                    }}
+                                    title={!isOpen ? 'More Tools' : ''}
+                                    style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'transparent', border: 'none', cursor: 'pointer', padding: '10px 12px', color: 'var(--text-muted)' }}
+                                >
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                                        <span className="nav-icon"><Grip size={20} /></span>
+                                        <AnimatePresence>
+                                            {isOpen && (
+                                                <motion.span
+                                                    className="nav-label"
+                                                    initial={{ opacity: 0, x: -10 }}
+                                                    animate={{ opacity: 1, x: 0 }}
+                                                    exit={{ opacity: 0, x: -10 }}
+                                                    transition={{ duration: 0.2 }}
+                                                >
+                                                    <TranslatedText>More Tools</TranslatedText>
+                                                </motion.span>
+                                            )}
+                                        </AnimatePresence>
+                                    </div>
+                                    {isOpen && (
+                                        isMoreToolsOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />
+                                    )}
+                                </button>
+                            </li>
+
+                            <AnimatePresence>
+                                {isOpen && isMoreToolsOpen && (
+                                    <motion.div
+                                        initial={{ opacity: 0, height: 0 }}
+                                        animate={{ opacity: 1, height: 'auto' }}
+                                        exit={{ opacity: 0, height: 0 }}
+                                        style={{ overflow: 'hidden' }}
+                                    >
+                                        {moreTools.map((item) => (
+                                            <li key={item.id}>
+                                                <Link
+                                                    to={item.path}
+                                                    className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
+                                                    onClick={handleNavClick}
+                                                    style={{ paddingLeft: '44px' }}
+                                                >
+                                                    <span className="nav-icon">{item.icon}</span>
+                                                    <span className="nav-label"><TranslatedText>{item.label}</TranslatedText></span>
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+
+                            <hr style={{ borderColor: 'rgba(255,255,255,0.1)', margin: '12px 0' }} />
+
+                            {bottomItems.map((item) => (
+                                <li key={item.id}>
+                                    <Link
+                                        to={item.path}
+                                        className={`nav-item ${location.pathname === item.path ? 'active' : ''}`}
+                                        title={!isOpen ? item.label : ''}
+                                        onClick={handleNavClick}
+                                    >
+                                        <span className="nav-icon">{item.icon}</span>
+                                        <AnimatePresence>
+                                            {isOpen && (
+                                                <motion.span
+                                                    className="nav-label"
+                                                    initial={{ opacity: 0, x: -10 }}
+                                                    animate={{ opacity: 1, x: 0 }}
+                                                    exit={{ opacity: 0, x: -10 }}
+                                                    transition={{ duration: 0.2 }}
+                                                >
+                                                    <TranslatedText>{item.label}</TranslatedText>
+                                                </motion.span>
+                                            )}
+                                        </AnimatePresence>
+                                    </Link>
+                                </li>
+                            ))}
+                            
                             {/* Logout Button */}
                             <li>
                                 <button

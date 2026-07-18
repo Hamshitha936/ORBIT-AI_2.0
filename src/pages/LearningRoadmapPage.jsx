@@ -11,7 +11,7 @@ import Sidebar from '../components/Sidebar';
 import TranslatedText from '../components/TranslatedText';
 import './LearningRoadmapPage.css';
 
-const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
+const GEMINI_API_KEY = 'AIzaSyAt-RyZg6G7b65UtHmG0Jki-TXRteDJJrc';
 
 // Provider logos
 const providers = {

@@ -6,6 +6,8 @@ import os
 from career_engine import CareerEngine
 from market_data import MarketData
 from auth_routes import router as auth_router
+from routes.orbit_routes import router as orbit_router
+from routes.learning_path_routes import router as learning_path_router
 from database import engine, Base
 
 app = FastAPI(title="Career Navigation API", version="1.0.0")
@@ -33,6 +35,8 @@ async def startup_event():
 
 # Include authentication routes
 app.include_router(auth_router)
+app.include_router(orbit_router)
+app.include_router(learning_path_router)
 
 
 class StudentProfile(BaseModel):

@@ -27,6 +27,9 @@ import MarketTrendsPage from './pages/MarketTrendsPage';
 import LearningRoadmapPage from './pages/LearningRoadmapPage';
 import SkillAssessmentPage from './pages/SkillAssessmentPage';
 import HelpSupportPage from './pages/HelpSupportPage';
+import LearningPathFormPage from './pages/LearningPathFormPage';
+import LearningPathResultPage from './pages/LearningPathResultPage';
+import LearningPathDashboard from './pages/LearningPathDashboard';
 import Navbar from './components/Navbar';
 import ChatBot from './components/ChatBot';
 import './index.css';
@@ -80,6 +83,17 @@ function App() {
                                     <Route path="/learning-roadmap" element={<LearningRoadmapPage />} />
                                     <Route path="/skill-assessment" element={<SkillAssessmentPage />} />
 
+                                    {/* Learning Path */}
+                                    <Route path="/learning-path" element={
+                                        <ProtectedRoute><LearningPathDashboard /></ProtectedRoute>
+                                    } />
+                                    <Route path="/learning-path/new" element={
+                                        <ProtectedRoute><LearningPathFormPage /></ProtectedRoute>
+                                    } />
+                                    <Route path="/learning-path/:id" element={
+                                        <ProtectedRoute><LearningPathResultPage /></ProtectedRoute>
+                                    } />
+
                                     {/* Account & Settings */}
                                     <Route path="/account" element={<MyAccountPage />} />
                                     <Route path="/settings" element={<SettingsPage />} />
@@ -90,7 +104,7 @@ function App() {
                                     <Route path="/dashboard/full" element={<Navigate to="/dashboard" replace />} />
 
                                     {/* Catch all - redirect to dashboard if logged in, otherwise home */}
-                                    <Route path="*" element={<Navigate to="/dashboard" replace />} />
+                                    <Route path="*" element={<Navigate to="/learning-path" replace />} />
                                 </Routes>
                             </AnimatePresence>
                         </div>

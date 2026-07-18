@@ -67,45 +67,66 @@
     flex: 1;
 }
 
-.milestone-title {
+.milestone-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
     margin-bottom: var(--spacing-sm);
-    font-size: 1.1rem;
+    gap: var(--spacing-md);
+}
+
+.milestone-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.3;
+    margin: 0;
 }
 
 .milestone-meta {
     display: flex;
     align-items: center;
-    gap: var(--spacing-md);
 }
 
 .status-badge {
     display: inline-flex;
     align-items: center;
     gap: var(--spacing-xs);
-    padding: var(--spacing-xs) var(--spacing-sm);
+    padding: 4px 10px;
     border-radius: var(--radius-full);
-    font-size: 0.8rem;
-    font-weight: 500;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-badge svg {
+    width: 14px;
+    height: 14px;
 }
 
 .status-badge.status-completed {
-    background: rgba(34, 197, 94, 0.2);
+    background: rgba(34, 197, 94, 0.15);
     color: var(--success);
+    border: 1px solid rgba(34, 197, 94, 0.3);
 }
 
 .status-badge.status-current {
-    background: rgba(59, 130, 246, 0.2);
+    background: rgba(59, 130, 246, 0.15);
     color: var(--accent-blue);
+    border: 1px solid rgba(59, 130, 246, 0.3);
 }
 
 .status-badge.status-upcoming {
-    background: rgba(148, 163, 184, 0.2);
+    background: rgba(148, 163, 184, 0.15);
     color: var(--text-secondary);
+    border: 1px solid rgba(148, 163, 184, 0.3);
 }
 
 .status-badge.status-failed {
-    background: rgba(239, 68, 68, 0.2);
+    background: rgba(239, 68, 68, 0.15);
     color: var(--error);
+    border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .duration {
@@ -114,6 +135,8 @@
     gap: var(--spacing-xs);
     color: var(--text-muted);
     font-size: 0.85rem;
+    white-space: nowrap;
+    padding-top: 4px;
 }
 
 .expand-btn {
@@ -146,35 +169,84 @@
 }
 
 .actions-section {
-    margin-top: var(--spacing-lg);
-}
-
-.actions-section h5 {
-    font-size: 0.9rem;
-    color: var(--text-secondary);
-    margin-bottom: var(--spacing-md);
-}
-
-.actions-list {
-    list-style: none;
+    margin-top: var(--spacing-md);
     display: flex;
     flex-direction: column;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-lg);
 }
 
-.action-item {
+.section-subtitle {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: var(--spacing-sm);
+}
+
+.topics-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.resource-card {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.resource-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--accent-blue);
+    transform: translateY(-2px);
+}
+
+.resource-icon {
     display: flex;
     align-items: center;
-    gap: var(--spacing-sm);
-    color: var(--text-primary);
-    font-size: 0.95rem;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-sm);
+    color: var(--accent-cyan);
+    flex-shrink: 0;
 }
 
-.action-bullet {
-    width: 6px;
-    height: 6px;
-    background: var(--accent-cyan);
-    border-radius: var(--radius-full);
+.resource-content {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    overflow: hidden;
+}
+
+.resource-title {
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.resource-type {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
 }
 
 .milestone-actions {

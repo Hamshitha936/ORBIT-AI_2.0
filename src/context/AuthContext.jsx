@@ -28,31 +28,22 @@ export function AuthProvider({ children }) {
                 setIsAuthenticated(true);
                 setProfileCompleted(profile.profile_completed || localProfileCompleted);
             } catch (error) {
-                // Token invalid - but still check local storage for profile
+                // Token invalid - do not fallback to local profile, require login
                 console.error('Auth check failed:', error);
-
-                // If we have local profile, user can still use the app
-                if (localProfileCompleted && localProfile) {
-                    setIsAuthenticated(true);
-                    setProfileCompleted(true);
-                    setUser({ profile_completed: true, ...JSON.parse(localProfile) });
-                } else {
-                    setIsAuthenticated(false);
-                    setProfileCompleted(false);
-                    setUser(null);
-                }
-            }
-        } else {
-            // No token - check if we have local profile anyway
-            if (localProfileCompleted && localProfile) {
-                setIsAuthenticated(true);
-                setProfileCompleted(true);
-                setUser({ profile_completed: true, ...JSON.parse(localProfile) });
-            } else {
+                
                 setIsAuthenticated(false);
                 setProfileCompleted(false);
                 setUser(null);
+                
+                // Clear any remaining local state
+                localStorage.removeItem('orbitToken');
+                localStorage.removeItem('orbitProfileCompleted');
             }
+        } else {
+            // No token - do not authenticate
+            setIsAuthenticated(false);
+            setProfileCompleted(false);
+            setUser(null);
         }
 
         setIsLoading(false);

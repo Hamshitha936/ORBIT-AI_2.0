@@ -7,7 +7,7 @@ import Sidebar from '../components/Sidebar';
 import TranslatedText from '../components/TranslatedText';
 import './SkillsGapPage.css';
 
-const GEMINI_API_KEY = 'AIzaSyDXKdtKKTVaDGF4n0q6Ad8u-s2tbuqjXIQ';
+const GEMINI_API_KEY = 'AIzaSyAt-RyZg6G7b65UtHmG0Jki-TXRteDJJrc';
 
 const targetRoles = [
     'Software Developer', 'Data Scientist', 'Frontend Developer', 'Backend Developer',
