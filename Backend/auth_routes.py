@@ -67,7 +67,7 @@ async def signup(user_data: UserCreate, db: Session = Depends(get_db)):
         )
     except Exception as e:
         db.rollback()
-        print(f"⚠️ Signup error: {type(e).__name__}: {e}")
+        print(f"[WARNING] Signup error: {type(e).__name__}: {e}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Failed to create user: {str(e)}"

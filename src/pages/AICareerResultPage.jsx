@@ -145,17 +145,22 @@ function AICareerResultPage() {
             return;
         }
         setActiveScenario(scenarioId);
-        
-        // Find simulation result from actual backend data
-        const simResults = analysisResult?.simulations?.simulation_results || [];
-        const simData = simResults.find(s => s.scenario === scenarioId);
-        
+
+        // Read locally-computed simulation data: simulations[type] is a list of
+        // {role, original_score, adjusted_score} ranked by scenario fit.
+        const simList = analysisResult?.simulations?.[scenarioId] || [];
+        const simData = simList[0];
+
         if (simData) {
+            const delta = simData.adjusted_score - simData.original_score;
+            const impact = Math.abs(delta) < 5 ? 'minimal' : Math.abs(delta) < 15 ? 'moderate' : 'significant';
             setTimeout(() => {
                 setSimulationResult({
-                    impact: simData.impact,
-                    outcome: simData.analysis,
-                    recovery: simData.mitigation
+                    impact,
+                    outcome: `${simData.role}'s match score shifts from ${simData.original_score}% to ${simData.adjusted_score}% under this disruption.`,
+                    recovery: delta < 0
+                        ? 'Diversify skills toward adjacent roles to stay resilient against this disruption.'
+                        : 'This path remains resilient - continue as planned.'
                 });
             }, 500);
         } else {
@@ -236,19 +241,57 @@ function AICareerResultPage() {
         );
     }
 
-    // Extract from actual backend response (with robust type checking for LLM anomalies)
+    // Extract from the local orchestrator response (agents/orchestrator.py::orchestrate).
+    // selected_scenario/summary are derived server-side; scenarios/risk_analysis/roadmap
+    // are the raw per-agent outputs, so we reshape them here for this page's layout.
     const selectedScenario = analysisResult.selected_scenario || analysisResult.selectedScenario || {};
-    const roadmap = analysisResult.roadmap || { steps: [] };
-    const riskAnalysis = analysisResult.risk_analysis || analysisResult.riskAnalysis || { summary: '', mitigation_strategies: [] };
+
+    // scenarios: [{role, match_score, data}]
     const scenarios = Array.isArray(analysisResult.scenarios) ? analysisResult.scenarios : [];
-    
-    // Ensure roadmap.steps is an array
-    const safeSteps = Array.isArray(roadmap.steps) ? roadmap.steps : [];
-    
-    // Ensure mitigation strategies is an array
-    const safeMitigations = Array.isArray(riskAnalysis.mitigation_strategies) 
-        ? riskAnalysis.mitigation_strategies 
-        : (Array.isArray(riskAnalysis.recommendations) ? riskAnalysis.recommendations : []);
+
+    // risk_analysis: [{role, risk_score, risk_level, factors}] - pick the entry for the
+    // recommended role (falls back to the top-ranked one).
+    const riskList = Array.isArray(analysisResult.risk_analysis) ? analysisResult.risk_analysis : [];
+    const topRisk = riskList.find(r => r.role === selectedScenario.target_role) || riskList[0] || {};
+    const riskAnalysis = {
+        summary: analysisResult.summary ||
+            `${selectedScenario.target_role || 'This path'} carries ${topRisk.risk_level || 'medium'} risk (score ${topRisk.risk_score ?? 'N/A'}/100).`
+    };
+    const safeMitigations = Array.isArray(topRisk.factors) ? topRisk.factors : [];
+
+    // roadmap: [{skill, week_range, estimated_hours, order_index}] - wrap into the
+    // step-card shape this page renders.
+    const rawRoadmap = Array.isArray(analysisResult.roadmap) ? analysisResult.roadmap : [];
+    const parseWeekRange = (weekRange) => {
+        const match = /Week (\d+)-(\d+)/.exec(weekRange || '');
+        return match ? [parseInt(match[1], 10), parseInt(match[2], 10)] : [1, 1];
+    };
+    const safeSteps = rawRoadmap.map((item, index) => {
+        const [startWeek, endWeek] = parseWeekRange(item.week_range);
+        return {
+            step_number: index + 1,
+            milestone: `Learn ${item.skill}`,
+            status: index === 0 ? 'current' : 'upcoming',
+            duration_weeks: Math.max(1, endWeek - startWeek + 1),
+            actions: [
+                `Study the fundamentals of ${item.skill}`,
+                `Build a small practice project using ${item.skill}`,
+                `Review and reinforce ${item.skill} through exercises`
+            ],
+            resources: [
+                `Official documentation for ${item.skill}`,
+                `A structured online course covering ${item.skill}`
+            ],
+            skills_covered: [item.skill],
+            why_it_matters: `Skill ${index + 1} of ${rawRoadmap.length} toward becoming a ${selectedScenario.target_role || 'professional'} - budgeted ${item.estimated_hours}h.`
+        };
+    });
+    const totalWeeks = rawRoadmap.reduce((max, item) => Math.max(max, parseWeekRange(item.week_range)[1]), 0);
+    const roadmap = {
+        title: `Roadmap to ${selectedScenario.target_role || 'Your Goal'}`,
+        total_duration_months: totalWeeks ? Math.round((totalWeeks / 4.33) * 10) / 10 : 0,
+        steps: safeSteps
+    };
 
     return (
         <div className="ai-result-page">
@@ -317,8 +360,8 @@ function AICareerResultPage() {
                                 <span className="label"><TranslatedText>Alternative Paths:</TranslatedText></span>
                                 <div className="paths-list">
                                     {scenarios.map((s, index) => (
-                                        <span key={s?.target_role || index} className="path-tag">
-                                            {s?.target_role || 'Alternative'} {s?.probability_of_success ? Math.round(s.probability_of_success * 100) : 75}%
+                                        <span key={s?.role || index} className="path-tag">
+                                            {s?.role || 'Alternative'} {s?.match_score ?? 75}%
                                         </span>
                                     ))}
                                 </div>
@@ -503,7 +546,7 @@ function AICareerResultPage() {
                                 <p className="risk-summary">{riskAnalysis.summary}</p>
 
                                 <div className="recommendations">
-                                    <h5><TranslatedText>Mitigation Strategies</TranslatedText></h5>
+                                    <h5><TranslatedText>Risk Factors to Watch</TranslatedText></h5>
                                     <ul>
                                         {safeMitigations.map((rec, idx) => (
                                             <li key={idx}>

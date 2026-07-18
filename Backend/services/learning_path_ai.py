@@ -13,6 +13,19 @@ import asyncio
 from services.resource_search import resolve_all_milestone_resources
 import logging
 
+logger = logging.getLogger(__name__)
+
+_DEV_MODE = os.getenv("DEV_MODE", "False").lower() in ("true", "1", "yes")
+if _DEV_MODE:
+    logger.warning(
+        "=" * 70 + "\n"
+        "DEV_MODE=true - Learning Path generation is serving HARDCODED STUB\n"
+        "content ('Python Programming Mastery') regardless of the topic/goal\n"
+        "requested. Real Groq generation is DISABLED. Unset DEV_MODE in .env\n"
+        "before relying on generated output.\n" + "=" * 70
+    )
+
+
 class RateLimitException(Exception):
     pass
 
@@ -135,7 +148,11 @@ def _get_stub_reroute_milestones(completed_count: int, deadline_weeks: int) -> l
 def generate_learning_path(request: LearningPathGenerateRequest) -> LearningPathGeneratedContent:
     dev_mode = os.getenv("DEV_MODE", "False").lower() in ("true", "1", "yes")
     if dev_mode:
-        print("DEV_MODE is active: returning stubbed learning path.")
+        logger.warning(
+            f"[LEARNING_PATH_STUB] DEV_MODE active - returning stub content "
+            f"for requested topic='{request.topic}' goal='{request.goal}' "
+            f"(stub is unrelated to this request)."
+        )
         return _get_stub_learning_path()
 
     # STEP A: Skill sequencing
@@ -144,7 +161,10 @@ def generate_learning_path(request: LearningPathGenerateRequest) -> LearningPath
     try:
         skills_response = call_groq(step_a_prompt)
     except RateLimitException as e:
-        print(f"[WARNING] Gemini API Rate Limit reached during generate step A. Falling back to stub.")
+        logger.warning(
+            f"[LEARNING_PATH_STUB] Groq rate limit during generate step A for "
+            f"topic='{request.topic}' - falling back to stub content. error={e}"
+        )
         return _get_stub_learning_path()
     skills_clean = skills_response.strip()
     if skills_clean.startswith("```json"):
@@ -188,7 +208,10 @@ Rules:
     try:
         result = parse_json_with_retry(step_b_prompt, LearningPathGeneratedContent)
     except RateLimitException as e:
-        print(f"[WARNING] Gemini API Rate Limit reached during generate step B. Falling back to stub.")
+        logger.warning(
+            f"[LEARNING_PATH_STUB] Groq rate limit during generate step B for "
+            f"topic='{request.topic}' - falling back to stub content. error={e}"
+        )
         return _get_stub_learning_path()
     
     # Resolve all resource links concurrently
@@ -208,6 +231,10 @@ def generate_career_context(topic: str) -> dict:
     """Generate career context data for a given learning topic using AI."""
     dev_mode = os.getenv("DEV_MODE", "False").lower() in ("true", "1", "yes")
     if dev_mode:
+        logger.warning(
+            f"[LEARNING_PATH_STUB] DEV_MODE active - returning stub career_context "
+            f"for requested topic='{topic}' (stub is unrelated to this request)."
+        )
         return {
             "avg_salary_range": "$80,000 - $130,000",
             "demand_level": "High",
@@ -226,8 +253,10 @@ def generate_career_context(topic: str) -> dict:
     try:
         result = parse_json_with_retry(prompt, CareerContextSchema, max_attempts=2)
         return result.dict()
-    except Exception:
-        # Non-critical — return None if it fails, don't block path generation
+    except Exception as e:
+        # Non-critical — return None if it fails, don't block path generation,
+        # but still log so a silent Groq failure isn't invisible.
+        logger.warning(f"[LEARNING_PATH_STUB] career_context generation failed for topic='{topic}', returning None. error={e}")
         return None
 
 
@@ -240,7 +269,11 @@ def reroute_learning_path(path, completed_milestones, current_milestone, struggl
     completed_count = len(completed_milestones)
     
     if dev_mode:
-        print("DEV_MODE is active: returning stubbed reroute milestones.")
+        logger.warning(
+            f"[LEARNING_PATH_STUB] DEV_MODE active - returning stub reroute "
+            f"milestones for path_id={getattr(path, 'id', '?')} topic='{getattr(path, 'topic', '?')}' "
+            f"(stub is unrelated to this request)."
+        )
         return _get_stub_reroute_milestones(completed_count, path.deadline_weeks)
 
     total_milestones_count = len(path.milestones)
@@ -259,7 +292,10 @@ CRITICAL RESOURCE RULE: Do NOT return a 'url' or 'title' for resources. Instead,
     try:
         wrapper = parse_json_with_retry(prompt, RerouteResponseWrapper)
     except RateLimitException as e:
-        print(f"[WARNING] Gemini API Rate Limit reached during reroute. Falling back to stub.")
+        logger.warning(
+            f"[LEARNING_PATH_STUB] Groq rate limit during reroute for "
+            f"path_id={getattr(path, 'id', '?')} - falling back to stub content. error={e}"
+        )
         return _get_stub_reroute_milestones(completed_count, path.deadline_weeks)
     
     # Resolve all resource links concurrently

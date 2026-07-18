@@ -19,7 +19,9 @@ function AIChatPage() {
     const [formData, setFormData] = useState({
         areaOfInterest: user?.area_of_interest ? user.area_of_interest.join(', ') : '',
         skillLevel: 'intermediate',
-        goalConcern: ''
+        goalConcern: '',
+        hoursPerWeek: 10,
+        deadlineWeeks: 12
     });
 
     // Build base profile object
@@ -42,7 +44,9 @@ function AIChatPage() {
         ...baseProfile,
         area_of_interest: formData.areaOfInterest.split(',').map(s => s.trim()).filter(Boolean),
         current_skill_level: formData.skillLevel,
-        goal_concern: formData.goalConcern
+        goal: formData.goalConcern,
+        hours_per_week: parseInt(formData.hoursPerWeek) || 10,
+        deadline_weeks: parseInt(formData.deadlineWeeks) || 12
     };
 
     // Handle when AI analysis completes
@@ -130,19 +134,78 @@ function AIChatPage() {
                         </div>
                     </motion.div>
 
-                    {/* Initial State / Start Button */}
+                    {/* Initial State / Start Form */}
                     {!chatStarted && (
-                        <div className="glass-card" style={{ padding: '3rem', textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}>
+                        <form
+                            className="glass-card"
+                            style={{ padding: '3rem', textAlign: 'center', maxWidth: '600px', margin: '0 auto' }}
+                            onSubmit={handleStartAnalysis}
+                        >
                             <Brain size={48} style={{ color: 'var(--primary)', marginBottom: '1rem', marginLeft: 'auto', marginRight: 'auto' }} />
                             <h2>Ready for your Career Analysis?</h2>
                             <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
                                 Our multi-agent AI system will analyze your profile, generate potential career futures, simulate disruptions, and build an optimal roadmap.
                             </p>
-                            <button className="btn btn-primary btn-lg" onClick={handleStartAnalysis}>
+
+                            <div style={{ textAlign: 'left', display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
+                                <div className="form-group">
+                                    <label className="form-label" htmlFor="areaOfInterest">Area of Interest</label>
+                                    <input
+                                        id="areaOfInterest"
+                                        className="form-input"
+                                        type="text"
+                                        placeholder="e.g. Machine Learning, Digital Marketing"
+                                        value={formData.areaOfInterest}
+                                        onChange={(e) => setFormData(prev => ({ ...prev, areaOfInterest: e.target.value }))}
+                                        required
+                                    />
+                                </div>
+                                <div className="form-group">
+                                    <label className="form-label" htmlFor="goalConcern">Goal or concern (optional)</label>
+                                    <input
+                                        id="goalConcern"
+                                        className="form-input"
+                                        type="text"
+                                        placeholder="e.g. I want a high-growth role"
+                                        value={formData.goalConcern}
+                                        onChange={(e) => setFormData(prev => ({ ...prev, goalConcern: e.target.value }))}
+                                    />
+                                </div>
+                                <div style={{ display: 'flex', gap: '1rem' }}>
+                                    <div className="form-group" style={{ flex: 1 }}>
+                                        <label className="form-label" htmlFor="hoursPerWeek">Hours per week</label>
+                                        <input
+                                            id="hoursPerWeek"
+                                            className="form-input"
+                                            type="number"
+                                            min="1"
+                                            max="80"
+                                            value={formData.hoursPerWeek}
+                                            onChange={(e) => setFormData(prev => ({ ...prev, hoursPerWeek: e.target.value }))}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-group" style={{ flex: 1 }}>
+                                        <label className="form-label" htmlFor="deadlineWeeks">Deadline (weeks)</label>
+                                        <input
+                                            id="deadlineWeeks"
+                                            className="form-input"
+                                            type="number"
+                                            min="1"
+                                            max="104"
+                                            value={formData.deadlineWeeks}
+                                            onChange={(e) => setFormData(prev => ({ ...prev, deadlineWeeks: e.target.value }))}
+                                            required
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" className="btn btn-primary btn-lg">
                                 Start Analysis
                                 <ArrowRight size={20} />
                             </button>
-                        </div>
+                        </form>
                     )}
 
                     {/* Agent Conversation Component */}

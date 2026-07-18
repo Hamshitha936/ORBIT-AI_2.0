@@ -1,31 +1,31 @@
 """
-ORBIT AI Multi-Agent System
+ORBIT AI Career Navigation - local computation pipeline.
 
-This package contains all the AI agents for career navigation:
-- ScenarioGeneratorAgent: Generates career futures
-- RiskFragilityAgent: Evaluates risks
-- WhatIfSimulatorAgent: Tests counterfactuals
-- RoadmapPlannerAgent: Creates roadmaps
-- ReRoutingAgent: Monitors and adjusts
-- AgentOrchestrator: Coordinates all agents
+All reasoning here is pure Python running against a curated local dataset
+(backend/data/career_data.json) and a local sentence-transformer embedding
+model. There are no external LLM/API calls in this package.
+
+- scenario_generator: ranks career_data entries via local embedding similarity
+- risk_analyst: derives risk score/level from dataset market_demand_score
+- whatif_simulator: applies deterministic disruption multipliers
+- roadmap_planner: paces required_skills against the student's deadline
+- reroute: rebuilds the roadmap around unfinished skills
+- orchestrate: runs the full pipeline and returns the combined result
 """
 
-from .base_agent import BaseAgent, AgentMessage
-from .scenario_generator import ScenarioGeneratorAgent
-from .risk_fragility import RiskFragilityAgent
-from .whatif_simulator import WhatIfSimulatorAgent
-from .roadmap_planner import RoadmapPlannerAgent
-from .rerouting_agent import ReRoutingAgent
-from .orchestrator import AgentOrchestrator, analyze_career
+from .scenario_generator import scenario_generator
+from .risk_fragility import risk_analyst
+from .whatif_simulator import whatif_simulator
+from .roadmap_planner import roadmap_planner
+from .rerouting_agent import reroute
+from .orchestrator import orchestrate, analyze_career
 
 __all__ = [
-    "BaseAgent",
-    "AgentMessage",
-    "ScenarioGeneratorAgent",
-    "RiskFragilityAgent",
-    "WhatIfSimulatorAgent",
-    "RoadmapPlannerAgent",
-    "ReRoutingAgent",
-    "AgentOrchestrator",
-    "analyze_career"
+    "scenario_generator",
+    "risk_analyst",
+    "whatif_simulator",
+    "roadmap_planner",
+    "reroute",
+    "orchestrate",
+    "analyze_career",
 ]

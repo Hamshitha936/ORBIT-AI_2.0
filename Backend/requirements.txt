@@ -1,6 +1,6 @@
 annotated-types==0.7.0
 anyio==4.12.1
-bcrypt
+bcrypt==4.0.1
 certifi==2026.1.4
 charset-normalizer==3.4.4
 click==8.1.8
@@ -39,3 +39,7 @@ uvicorn==0.27.0
 gunicorn
 psycopg2-binary
 openai
+sentence-transformers
+scikit-learn
+numpy
+pandas

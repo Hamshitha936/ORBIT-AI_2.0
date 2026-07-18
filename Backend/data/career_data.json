@@ -1,0 +1,222 @@
+[
+  {
+    "role": "Machine Learning Engineer",
+    "description": "Builds, trains, and deploys machine learning models into production systems, focusing on data pipelines, model optimization, and MLOps infrastructure.",
+    "required_skills": ["Python", "Statistics & Linear Algebra", "SQL", "Scikit-learn", "Deep Learning (PyTorch/TensorFlow)", "Model Deployment & MLOps", "Distributed Training & Cloud ML Platforms"],
+    "avg_salary_min": 95000,
+    "avg_salary_max": 175000,
+    "market_demand_score": 0.93,
+    "growth_trend": "rising",
+    "risk_factors": ["Fast-moving research field requires continuous upskilling", "High competition for senior roles", "Compute costs can limit experimentation at smaller companies"],
+    "related_roles": ["Data Scientist", "AI Researcher", "MLOps Engineer", "Data Engineer"]
+  },
+  {
+    "role": "Data Scientist",
+    "description": "Analyzes large datasets to extract actionable business insights, builds predictive models, and communicates findings to stakeholders through visualization and statistics.",
+    "required_skills": ["Python or R", "SQL", "Statistics & Probability", "Data Visualization", "Machine Learning", "A/B Testing & Experiment Design", "Business Communication"],
+    "avg_salary_min": 90000,
+    "avg_salary_max": 160000,
+    "market_demand_score": 0.85,
+    "growth_trend": "rising",
+    "risk_factors": ["Role scope varies widely between companies causing skill mismatch", "Overlap with analyst and ML engineer roles creates job-title confusion", "Requires strong stakeholder communication, not just technical skill"],
+    "related_roles": ["Machine Learning Engineer", "Business Analyst", "Data Analyst", "Quantitative Analyst"]
+  },
+  {
+    "role": "Full Stack Developer",
+    "description": "Designs and builds both client-facing interfaces and server-side logic, working across the entire web application stack from database to UI.",
+    "required_skills": ["HTML/CSS", "JavaScript", "React or Vue", "Node.js or Python/Django", "SQL & Database Design", "REST/GraphQL APIs", "Cloud Deployment (AWS/Vercel)"],
+    "avg_salary_min": 75000,
+    "avg_salary_max": 140000,
+    "market_demand_score": 0.82,
+    "growth_trend": "stable",
+    "risk_factors": ["Frontend frameworks churn quickly, requiring frequent relearning", "Market is relatively saturated with junior candidates", "AI code-generation tools are compressing entry-level demand"],
+    "related_roles": ["Frontend Developer", "Backend Developer", "DevOps Engineer", "Mobile App Developer"]
+  },
+  {
+    "role": "PCB/Hardware Design Engineer",
+    "description": "Designs printed circuit boards and electronic hardware systems, from schematic capture through layout, signal integrity analysis, and prototype validation.",
+    "required_skills": ["Circuit Theory & Electronics Fundamentals", "Schematic Capture", "PCB Layout Tools (Altium/KiCad)", "Signal Integrity & EMI/EMC Basics", "Component Sourcing & DFM", "Oscilloscope & Lab Instrumentation", "High-Speed Digital Design"],
+    "avg_salary_min": 70000,
+    "avg_salary_max": 125000,
+    "market_demand_score": 0.62,
+    "growth_trend": "stable",
+    "risk_factors": ["Global chip shortages can delay projects and hiring", "Fewer entry-level openings compared to software roles", "Requires expensive lab equipment access to build a portfolio"],
+    "related_roles": ["Embedded Systems Engineer", "Electrical Engineer", "Robotics Engineer", "RF Engineer"]
+  },
+  {
+    "role": "Embedded Systems Engineer",
+    "description": "Writes low-level firmware and software that runs directly on microcontrollers and embedded hardware, bridging electronics and software for devices like IoT products and automotive systems.",
+    "required_skills": ["C/C++", "Microcontroller Architecture", "RTOS Fundamentals", "Digital Electronics", "Communication Protocols (I2C/SPI/UART/CAN)", "Debugging with JTAG/Oscilloscope", "Power Management & Low-Level Optimization"],
+    "avg_salary_min": 80000,
+    "avg_salary_max": 140000,
+    "market_demand_score": 0.68,
+    "growth_trend": "rising",
+    "risk_factors": ["Smaller talent pool but also fewer job postings than web/software", "Long product development cycles slow career skill feedback loops", "Automotive/IoT sector demand tied to hardware cycles"],
+    "related_roles": ["PCB/Hardware Design Engineer", "Robotics Engineer", "IoT Developer", "Firmware Engineer"]
+  },
+  {
+    "role": "Cybersecurity Analyst",
+    "description": "Monitors, detects, and responds to security threats across an organization's systems and networks, performing vulnerability assessments and incident response.",
+    "required_skills": ["Networking Fundamentals (TCP/IP)", "Operating Systems (Linux/Windows)", "Security Frameworks (NIST/ISO 27001)", "SIEM Tools & Log Analysis", "Vulnerability Scanning & Penetration Testing Basics", "Scripting (Python/Bash)", "Incident Response & Forensics"],
+    "avg_salary_min": 75000,
+    "avg_salary_max": 145000,
+    "market_demand_score": 0.91,
+    "growth_trend": "rising",
+    "risk_factors": ["High-stress, always-on nature of incident response can cause burnout", "Threat landscape evolves constantly requiring ongoing certification", "Compliance-heavy industries add regulatory overhead"],
+    "related_roles": ["Security Engineer", "Penetration Tester", "DevOps Engineer", "Cloud Architect"]
+  },
+  {
+    "role": "DevOps Engineer",
+    "description": "Builds and maintains CI/CD pipelines, infrastructure automation, and cloud environments to enable fast, reliable software delivery and system reliability.",
+    "required_skills": ["Linux Fundamentals", "Scripting (Bash/Python)", "Git & CI/CD Pipelines", "Docker & Containerization", "Kubernetes", "Cloud Platforms (AWS/Azure/GCP)", "Infrastructure as Code (Terraform)"],
+    "avg_salary_min": 90000,
+    "avg_salary_max": 160000,
+    "market_demand_score": 0.87,
+    "growth_trend": "rising",
+    "risk_factors": ["On-call responsibilities can affect work-life balance", "Tooling landscape changes rapidly (new IaC/orchestration tools)", "Requires broad cross-domain knowledge that takes years to build"],
+    "related_roles": ["Cloud Architect", "Site Reliability Engineer", "Cybersecurity Analyst", "Backend Developer"]
+  },
+  {
+    "role": "UI/UX Designer",
+    "description": "Researches user needs and designs intuitive, visually compelling interfaces for digital products, from wireframes and prototypes to final visual design.",
+    "required_skills": ["User Research Methods", "Wireframing & Prototyping", "Visual Design Principles", "Figma/Sketch", "Interaction Design", "Usability Testing", "Design Systems"],
+    "avg_salary_min": 65000,
+    "avg_salary_max": 120000,
+    "market_demand_score": 0.72,
+    "growth_trend": "stable",
+    "risk_factors": ["Often first to be cut in budget downturns since seen as non-engineering", "AI design tools are automating some routine prototyping work", "Portfolio quality matters more than credentials, high entry competition"],
+    "related_roles": ["Product Manager", "Frontend Developer", "Content Strategist", "Digital Marketing Specialist"]
+  },
+  {
+    "role": "Digital Marketing Specialist",
+    "description": "Plans and executes online marketing campaigns across search, social, and content channels, using analytics to optimize conversion and audience growth.",
+    "required_skills": ["SEO Fundamentals", "Content Marketing", "Google Analytics & Data Interpretation", "Paid Advertising (Google/Meta Ads)", "Email Marketing Automation", "Social Media Strategy", "Marketing Analytics & A/B Testing"],
+    "avg_salary_min": 50000,
+    "avg_salary_max": 95000,
+    "market_demand_score": 0.66,
+    "growth_trend": "stable",
+    "risk_factors": ["Low barrier to entry creates high competition for junior roles", "Platform algorithm changes can disrupt strategies overnight", "AI content tools are reducing demand for routine content production"],
+    "related_roles": ["Content Strategist", "Product Manager", "Business Analyst", "UI/UX Designer"]
+  },
+  {
+    "role": "Product Manager",
+    "description": "Defines product strategy and roadmap, coordinating between engineering, design, and business stakeholders to ship features that meet user and market needs.",
+    "required_skills": ["Market & User Research", "Roadmapping & Prioritization", "Data-Informed Decision Making", "Cross-functional Communication", "Agile/Scrum Methodology", "Basic Technical Literacy", "Stakeholder & Executive Communication"],
+    "avg_salary_min": 90000,
+    "avg_salary_max": 165000,
+    "market_demand_score": 0.75,
+    "growth_trend": "stable",
+    "risk_factors": ["Few structured entry paths, often requires internal transfer or MBA", "Success is hard to attribute to a single individual, career growth can be slow", "Highly sensitive to company reorganizations and layoffs"],
+    "related_roles": ["Business Analyst", "UI/UX Designer", "Data Scientist", "Content Strategist"]
+  },
+  {
+    "role": "Mechanical Engineer",
+    "description": "Designs, analyzes, and tests mechanical systems and products, using CAD modeling and simulation to bring physical designs from concept to manufacturing.",
+    "required_skills": ["Engineering Mechanics & Thermodynamics", "CAD Modeling (SolidWorks/AutoCAD)", "Materials Science", "Finite Element Analysis (FEA)", "Manufacturing Processes", "GD&T & Tolerancing", "Product Design & Prototyping"],
+    "avg_salary_min": 65000,
+    "avg_salary_max": 115000,
+    "market_demand_score": 0.60,
+    "growth_trend": "stable",
+    "risk_factors": ["Manufacturing sector hiring is cyclical with economic conditions", "Automation is reducing some routine design and drafting roles", "Regional demand varies heavily by local industry presence"],
+    "related_roles": ["Robotics Engineer", "Civil Engineer", "PCB/Hardware Design Engineer", "QA/Test Engineer"]
+  },
+  {
+    "role": "Civil Engineer",
+    "description": "Plans, designs, and oversees construction of infrastructure projects such as roads, bridges, and buildings, ensuring safety, regulatory compliance, and structural integrity.",
+    "required_skills": ["Structural Analysis", "AutoCAD/Civil 3D", "Construction Materials & Methods", "Geotechnical Engineering Basics", "Project Management", "Regulatory Codes & Permitting", "Site Surveying"],
+    "avg_salary_min": 62000,
+    "avg_salary_max": 110000,
+    "market_demand_score": 0.58,
+    "growth_trend": "stable",
+    "risk_factors": ["Project timelines are long, slowing early-career skill accumulation", "Government infrastructure budgets drive demand fluctuations", "Requires professional licensure (PE) for career advancement in many regions"],
+    "related_roles": ["Mechanical Engineer", "Business Analyst", "Product Manager", "QA/Test Engineer"]
+  },
+  {
+    "role": "Business Analyst",
+    "description": "Bridges business needs and technical solutions by gathering requirements, analyzing processes, and recommending data-driven improvements to stakeholders.",
+    "required_skills": ["Requirements Gathering", "SQL & Data Analysis", "Process Mapping", "Excel & Spreadsheet Modeling", "Data Visualization (Power BI/Tableau)", "Stakeholder Communication", "Basic Statistics"],
+    "avg_salary_min": 60000,
+    "avg_salary_max": 110000,
+    "market_demand_score": 0.70,
+    "growth_trend": "stable",
+    "risk_factors": ["Role definition varies widely, causing ambiguous career progression", "Often first target for process-automation initiatives", "Advancement typically requires developing a specialization (data, product, or domain)"],
+    "related_roles": ["Data Scientist", "Product Manager", "Financial Analyst", "Digital Marketing Specialist"]
+  },
+  {
+    "role": "Financial Analyst",
+    "description": "Evaluates financial data, builds forecasting models, and advises on investment or budgeting decisions for companies or clients.",
+    "required_skills": ["Financial Accounting", "Excel Financial Modeling", "Valuation Techniques", "Corporate Finance Fundamentals", "SQL/Data Analysis", "Financial Reporting Standards", "Presentation & Communication"],
+    "avg_salary_min": 60000,
+    "avg_salary_max": 120000,
+    "market_demand_score": 0.68,
+    "growth_trend": "stable",
+    "risk_factors": ["Career progression often requires certifications (CFA/CPA)", "Sensitive to broader economic and market cycles", "Increasing automation of routine reporting tasks"],
+    "related_roles": ["Business Analyst", "Data Scientist", "Product Manager", "Business Analyst"]
+  },
+  {
+    "role": "Content Strategist",
+    "description": "Plans and oversees content creation across channels to align with brand voice, SEO goals, and audience engagement objectives.",
+    "required_skills": ["Content Planning & Editorial Calendars", "SEO & Keyword Research", "Copywriting & Editing", "Analytics & Performance Tracking", "Brand Voice & Messaging", "CMS Platforms", "Cross-team Collaboration"],
+    "avg_salary_min": 50000,
+    "avg_salary_max": 95000,
+    "market_demand_score": 0.60,
+    "growth_trend": "stable",
+    "risk_factors": ["Generative AI tools are significantly compressing demand for routine content writing", "Freelance/gig competition drives down entry-level rates", "ROI of content work can be hard to quantify to leadership"],
+    "related_roles": ["Digital Marketing Specialist", "UI/UX Designer", "Product Manager", "Business Analyst"]
+  },
+  {
+    "role": "Cloud Architect",
+    "description": "Designs scalable, secure cloud infrastructure strategies for organizations, making high-level decisions about cloud services, cost, and system architecture.",
+    "required_skills": ["Cloud Platforms (AWS/Azure/GCP)", "Networking & Security Fundamentals", "Infrastructure as Code (Terraform)", "Distributed Systems Design", "Cost Optimization & FinOps", "Containerization & Kubernetes", "Enterprise Architecture Patterns"],
+    "avg_salary_min": 110000,
+    "avg_salary_max": 185000,
+    "market_demand_score": 0.88,
+    "growth_trend": "rising",
+    "risk_factors": ["Senior-level role with few direct entry paths, typically requires years as an engineer first", "Multi-cloud complexity requires continuously refreshed certifications", "High responsibility for cost and outage decisions increases pressure"],
+    "related_roles": ["DevOps Engineer", "Cybersecurity Analyst", "Machine Learning Engineer", "Backend Developer"]
+  },
+  {
+    "role": "Mobile App Developer",
+    "description": "Builds native or cross-platform mobile applications for iOS and Android, focusing on performance, offline capability, and platform-specific UX conventions.",
+    "required_skills": ["Swift or Kotlin", "Cross-platform Frameworks (React Native/Flutter)", "Mobile UI/UX Guidelines", "REST API Integration", "Local Storage & State Management", "App Store Deployment & CI/CD", "Performance Profiling"],
+    "avg_salary_min": 75000,
+    "avg_salary_max": 135000,
+    "market_demand_score": 0.74,
+    "growth_trend": "stable",
+    "risk_factors": ["Platform policy changes (Apple/Google) can disrupt release cycles", "Cross-platform frameworks compress demand for native-only specialists", "Market is mature with steady but not explosive growth"],
+    "related_roles": ["Full Stack Developer", "Game Developer", "UI/UX Designer", "QA/Test Engineer"]
+  },
+  {
+    "role": "Game Developer",
+    "description": "Designs and programs interactive game systems, mechanics, and rendering pipelines using game engines, balancing creative design with technical performance.",
+    "required_skills": ["C++ or C#", "Game Engines (Unity/Unreal)", "Game Design Fundamentals", "3D Math & Physics", "Graphics/Rendering Basics", "Version Control for Large Projects", "Performance Optimization"],
+    "avg_salary_min": 60000,
+    "avg_salary_max": 130000,
+    "market_demand_score": 0.55,
+    "growth_trend": "stable",
+    "risk_factors": ["Industry known for crunch culture and project-based layoffs", "Highly competitive with many applicants per opening", "Studio consolidation and AI tooling are reshaping smaller studio jobs"],
+    "related_roles": ["Mobile App Developer", "Robotics Engineer", "UI/UX Designer", "Full Stack Developer"]
+  },
+  {
+    "role": "Robotics Engineer",
+    "description": "Designs and programs robotic systems that integrate mechanical design, embedded control, and perception software for automation and autonomous applications.",
+    "required_skills": ["Python/C++", "Control Systems Theory", "Kinematics & Dynamics", "Sensors & Perception (LIDAR/Cameras)", "ROS (Robot Operating System)", "Embedded Systems Basics", "Machine Learning for Perception"],
+    "avg_salary_min": 80000,
+    "avg_salary_max": 150000,
+    "market_demand_score": 0.70,
+    "growth_trend": "rising",
+    "risk_factors": ["Requires expensive hardware access, raising the barrier to skill-building", "Interdisciplinary breadth makes the learning curve long", "Funding for robotics startups is more volatile than enterprise software"],
+    "related_roles": ["Embedded Systems Engineer", "Machine Learning Engineer", "Mechanical Engineer", "PCB/Hardware Design Engineer"]
+  },
+  {
+    "role": "QA/Test Engineer",
+    "description": "Designs and executes manual and automated test strategies to verify software quality, catching defects before release and building sustainable test infrastructure.",
+    "required_skills": ["Manual Testing Fundamentals", "Test Case Design", "Automation Scripting (Python/JavaScript)", "Test Frameworks (Selenium/Playwright/Cypress)", "CI/CD Integration for Testing", "API Testing", "Performance & Load Testing"],
+    "avg_salary_min": 60000,
+    "avg_salary_max": 115000,
+    "market_demand_score": 0.65,
+    "growth_trend": "stable",
+    "risk_factors": ["Often undervalued relative to development roles, slower salary growth", "AI-assisted test generation is automating some manual test-writing work", "Can be seen as a stepping-stone role rather than a long-term specialty"],
+    "related_roles": ["DevOps Engineer", "Full Stack Developer", "Mobile App Developer", "Business Analyst"]
+  }
+]

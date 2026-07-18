@@ -60,7 +60,12 @@ const AGENTS = {
     }
 };
 
-const USE_LIVE_ORCHESTRATOR = false; // Enabled properly with hard timeouts!
+const USE_LIVE_ORCHESTRATOR = true; // Backed by local computation (no external LLM calls) - see Backend/agents/orchestrator.py
+
+// Local computation resolves in well under a second, but we still want the
+// agent-by-agent narration to feel deliberate rather than instant. Each
+// thinking step is held on screen for this long before advancing.
+const THINKING_STEP_MS = 1750;
 
 const genericThinkingMessages = [
     { agent: 'orchestrator', type: 'thinking', message: 'Initiating multi-agent career analysis...' },
@@ -207,7 +212,7 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                 setActiveAgent(msg.agent);
                 setMessages(prev => [...prev, { ...msg, id: Date.now() + Math.random() }]);
                 messageIndex++;
-            }, 3500); // 3.5 seconds per message
+            }, THINKING_STEP_MS);
         };
 
         const runAnalysis = async () => {
@@ -215,27 +220,35 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                 console.log("[DEBUG] Starting runAnalysis flow");
                 // Kick off simple visual pacing animation
                 startThinkingAnimation();
-                
+
                 // Setup 30s hard timeout safety net
                 const timeoutId = setTimeout(() => {
                     console.log("[DEBUG] 30-second timeout fired! Aborting fetch...");
                     controller.abort();
                 }, 30000);
-                
+
                 console.log("[DEBUG] Fetching from orbitApi.analyzeCareer...");
-                // SINGLE awaited API call
-                const analysisResult = await orbitApi.analyzeCareer(profile, {}, { signal: controller.signal });
-                
+                // Local computation resolves almost instantly - hold for the full
+                // thinking-message sequence so the pacing still feels deliberate.
+                const minDisplayTime = new Promise(resolve =>
+                    setTimeout(resolve, genericThinkingMessages.length * THINKING_STEP_MS)
+                );
+                const [analysisResult] = await Promise.all([
+                    orbitApi.analyzeCareer(profile, {}, { signal: controller.signal }),
+                    minDisplayTime
+                ]);
+
                 console.log("[DEBUG] Fetch resolved successfully!");
                 clearTimeout(timeoutId);
                 if (!isMounted) return;
-                
+
                 // Safely stop animation and render final messages
                 clearInterval(animationInterval);
-                
+
                 const finalTarget = analysisResult.selected_scenario?.target_role || 'Target Role';
                 const successProb = (analysisResult.selected_scenario?.probability_of_success * 100)?.toFixed(0) || 85;
-                
+                const topRisk = analysisResult.risk_analysis?.[0];
+
                 const finalMessages = [
                     {
                         agent: 'scenario_generator',
@@ -246,7 +259,7 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                     {
                         agent: 'risk_analyzer',
                         type: 'response',
-                        message: `⚠️ Risk evaluation complete. ${analysisResult.risk_analysis?.summary || 'Path resilience verified.'}`,
+                        message: `⚠️ Risk evaluation complete. ${finalTarget} carries ${topRisk?.risk_level || 'medium'} risk (score ${topRisk?.risk_score ?? 'N/A'}).`,
                         id: 'final_2'
                     },
                     {
