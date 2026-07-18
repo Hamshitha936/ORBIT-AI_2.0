@@ -11,11 +11,12 @@ const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000';
  * @param {Object} preferences - Optional preferences (pace, risk_tolerance)
  * @returns {Promise<Object>} Complete career analysis
  */
-export async function analyzeCareer(profile, preferences = {}) {
+export async function analyzeCareer(profile, preferences = {}, options = {}) {
     const response = await fetch(`${API_BASE}/api/orbit/analyze`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ profile, preferences })
+        body: JSON.stringify({ profile, preferences }),
+        ...options
     });
 
     if (!response.ok) {

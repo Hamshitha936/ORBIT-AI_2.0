@@ -59,7 +59,7 @@ const AGENTS = {
     }
 };
 
-const USE_LIVE_ORCHESTRATOR = false; // Set to true to use backend API
+const USE_LIVE_ORCHESTRATOR = true; // Enabled properly with hard timeouts!
 
 const genericThinkingMessages = [
     { agent: 'orchestrator', type: 'thinking', message: 'Initiating multi-agent career analysis...' },
@@ -183,19 +183,108 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
         let messageIndex = 0;
         let animationInterval;
 
-        // Start cycling generic thinking messages
+        // Start cycling generic thinking messages purely for visual pacing
         const startThinkingAnimation = () => {
+            // Immediately show the first message
+            const firstMsg = genericThinkingMessages[0];
+            setActiveAgent(firstMsg.agent);
+            setMessages([{ ...firstMsg, id: Date.now() }]);
+            messageIndex++;
+
             animationInterval = setInterval(() => {
                 if (!isMounted) return;
                 
-                const msg = genericThinkingMessages[messageIndex % genericThinkingMessages.length];
+                // If we run out of messages, we just hold on the last one.
+                if (messageIndex >= genericThinkingMessages.length) {
+                    return;
+                }
+
+                const msg = genericThinkingMessages[messageIndex];
                 setActiveAgent(msg.agent);
                 setMessages(prev => [...prev, { ...msg, id: Date.now() + Math.random() }]);
                 messageIndex++;
-            }, 3000); // 3 seconds per message
+            }, 3500); // 3.5 seconds per message
         };
 
-        if (!USE_LIVE_ORCHESTRATOR) {
+        const runAnalysis = async () => {
+            try {
+                // Kick off simple visual pacing animation
+                startThinkingAnimation();
+                
+                // Setup 30s hard timeout safety net
+                const controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 30000);
+                
+                // SINGLE awaited API call
+                const analysisResult = await orbitApi.analyzeCareer(profile, {}, { signal: controller.signal });
+                
+                clearTimeout(timeoutId);
+                if (!isMounted) return;
+                
+                // Safely stop animation and render final messages
+                clearInterval(animationInterval);
+                
+                const finalTarget = analysisResult.selected_scenario?.target_role || 'Target Role';
+                const successProb = (analysisResult.selected_scenario?.probability_of_success * 100)?.toFixed(0) || 85;
+                
+                const finalMessages = [
+                    {
+                        agent: 'scenario_generator',
+                        type: 'response',
+                        message: `✨ Generated ${analysisResult.scenarios?.length || 3} valid career futures based on your profile.`,
+                        id: 'final_1'
+                    },
+                    {
+                        agent: 'risk_analyzer',
+                        type: 'response',
+                        message: `⚠️ Risk evaluation complete. ${analysisResult.risk_analysis?.summary || 'Path resilience verified.'}`,
+                        id: 'final_2'
+                    },
+                    {
+                        agent: 'whatif_simulator',
+                        type: 'response',
+                        message: `📊 Simulations complete. Chosen path exhibits strong robustness against market shifts.`,
+                        id: 'final_3'
+                    },
+                    {
+                        agent: 'roadmap_planner',
+                        type: 'response',
+                        message: `✅ Created detailed roadmap for ${finalTarget}.`,
+                        id: 'final_4'
+                    },
+                    {
+                        agent: 'orchestrator',
+                        type: 'complete',
+                        message: `🎯 Analysis complete! Recommended path: ${finalTarget} with ${successProb}% success probability.`,
+                        id: 'final_5'
+                    }
+                ];
+
+                setActiveAgent('orchestrator');
+                setMessages(prev => [...prev, ...finalMessages]);
+                setIsComplete(true);
+                
+                // Pass data back up to be navigated ONLY after successful resolution
+                setTimeout(() => {
+                    if (onComplete) onComplete(analysisResult);
+                }, 1500);
+                
+            } catch (err) {
+                if (!isMounted) return;
+                clearInterval(animationInterval);
+                
+                if (err.name === 'AbortError') {
+                    setError('Analysis is taking longer than expected — try again');
+                } else {
+                    setError(err.message || 'Analysis failed. Please try again.');
+                }
+            }
+        };
+
+        if (USE_LIVE_ORCHESTRATOR) {
+            runAnalysis();
+        } else {
+            // Keep old mock flow as an absolute fallback if needed
             const mockMessages = generateMockConversation(profile);
             let timeouts = [];
 
@@ -208,99 +297,19 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                     if (msg.type === 'complete') {
                         setIsComplete(true);
                         setTimeout(() => {
-                            if (onComplete) onComplete(null); // Passing null triggers fallback to mockAnalysisResult in AICareerResultPage
+                            if (onComplete) onComplete(null);
                         }, 1500);
                     }
                 }, msg.delay);
                 timeouts.push(timeout);
             });
-            return;
         }
-
-        const runAnalysis = async () => {
-            try {
-                // Kick off animation
-                startThinkingAnimation();
-                
-                // Call actual backend API
-                const analysisResult = await orbitApi.analyzeCareer(profile);
-                
-                if (!isMounted) return;
-                
-                // Clear animation
-                clearInterval(animationInterval);
-                
-                // Add final completion messages with real data
-                const finalTarget = analysisResult.selected_scenario?.target_role || 'Target Role';
-                const successProb = (analysisResult.selected_scenario?.probability_of_success * 100).toFixed(0) || 85;
-                
-                const finalMessages = [
-                    {
-                        agent: 'scenario_generator',
-                        type: 'response',
-                        message: `✨ Generated ${analysisResult.scenarios?.length || 3} valid career futures based on your profile.`
-                    },
-                    {
-                        agent: 'risk_analyzer',
-                        type: 'response',
-                        message: `⚠️ Risk evaluation complete. ${analysisResult.risk_analysis?.summary || 'Path resilience verified.'}`
-                    },
-                    {
-                        agent: 'whatif_simulator',
-                        type: 'response',
-                        message: `📊 Simulations complete. Chosen path exhibits strong robustness against market shifts.`
-                    },
-                    {
-                        agent: 'roadmap_planner',
-                        type: 'response',
-                        message: `✅ Created detailed roadmap for ${finalTarget}.`
-                    },
-                    {
-                        agent: 'orchestrator',
-                        type: 'complete',
-                        message: `🎯 Analysis complete! Recommended path: ${finalTarget} with ${successProb}% success probability.`
-                    }
-                ];
-                
-                // Render final messages quickly
-                let delay = 0;
-                finalMessages.forEach((msg, idx) => {
-                    setTimeout(() => {
-                        if (!isMounted) return;
-                        setActiveAgent(msg.agent);
-                        setMessages(prev => [...prev, { ...msg, id: 'final_' + idx }]);
-                        
-                        if (msg.type === 'complete') {
-                            setIsComplete(true);
-                            setTimeout(() => {
-                                if (onComplete) onComplete(analysisResult);
-                            }, 1500);
-                        }
-                    }, delay);
-                    delay += 800;
-                });
-                
-            } catch (err) {
-                if (!isMounted) return;
-                clearInterval(animationInterval);
-                setError(err.message || 'Analysis failed. Please try again.');
-                setActiveAgent('orchestrator');
-                setMessages(prev => [...prev, {
-                    agent: 'orchestrator',
-                    type: 'response',
-                    message: `❌ Error: ${err.message || 'Analysis failed. Please check your connection and try again.'}`,
-                    id: 'error'
-                }]);
-            }
-        };
-
-        runAnalysis();
 
         return () => {
             isMounted = false;
             clearInterval(animationInterval);
         };
-    }, [isVisible, profile]);
+    }, [isVisible, isComplete, messages.length, profile, onComplete]);
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

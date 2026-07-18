@@ -2,6 +2,11 @@
 Agent Orchestrator - Coordinates all agents and manages collaborative decision-making.
 """
 from typing import Dict, List, Optional
+import time
+import logging
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 from .base_agent import BaseAgent, AgentMessage
 from .scenario_generator import ScenarioGeneratorAgent
 from .risk_fragility import RiskFragilityAgent
@@ -55,10 +60,13 @@ class AgentOrchestrator:
         
         # Step 1: Generate scenarios
         self._log_step("Generating career scenarios...")
+        t0 = time.time()
         scenarios_result = self.agents["scenario_generator"].analyze({
             "profile": profile,
             "preferences": preferences
         })
+        t1 = time.time()
+        logger.info(f"[ORCHESTRATOR] Scenario Generator completed in {t1 - t0:.2f}s")
         
         result["agents_consulted"].append("scenario_generator")
         result["reasoning_trace"].append({
@@ -77,10 +85,13 @@ class AgentOrchestrator:
         
         # Step 2: Risk analysis
         self._log_step("Analyzing risks and fragility...")
+        t0 = time.time()
         risk_result = self.agents["risk_analyzer"].analyze({
             "scenarios": scenarios,
             "profile": profile
         })
+        t1 = time.time()
+        logger.info(f"[ORCHESTRATOR] Risk Analyzer completed in {t1 - t0:.2f}s")
         
         result["agents_consulted"].append("risk_analyzer")
         result["reasoning_trace"].append({
@@ -94,11 +105,14 @@ class AgentOrchestrator:
         
         # Step 3: What-If simulations
         self._log_step("Running what-if simulations...")
+        t0 = time.time()
         whatif_result = self.agents["whatif_simulator"].analyze({
             "scenarios": ranked_scenarios,
             "profile": profile,
             "simulations_requested": ["skill_delay", "market_shift", "academic_setback"]
         })
+        t1 = time.time()
+        logger.info(f"[ORCHESTRATOR] What-If Simulator completed in {t1 - t0:.2f}s")
         
         result["agents_consulted"].append("whatif_simulator")
         result["reasoning_trace"].append({
@@ -118,11 +132,14 @@ class AgentOrchestrator:
             whatif_result.get("simulation_results", [])
         )
         
+        t0 = time.time()
         roadmap_result = self.agents["roadmap_planner"].analyze({
             "selected_scenario": best_scenario,
             "profile": profile,
             "preferences": preferences
         })
+        t1 = time.time()
+        logger.info(f"[ORCHESTRATOR] Roadmap Planner completed in {t1 - t0:.2f}s")
         
         result["agents_consulted"].append("roadmap_planner")
         result["reasoning_trace"].append({

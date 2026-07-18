@@ -99,6 +99,7 @@ class RoadmapPlannerAgent(BaseAgent):
                         "status": "current",
                         "actions": ["Action 1", "Action 2", "Action 3"],
                         "resources": ["Course/Resource 1", "Resource 2"],
+                        "skills_covered": ["Skill 1", "Skill 2"],
                         "why_it_matters": "Explanation",
                         "unlocks": ["What this enables"]
                     }}

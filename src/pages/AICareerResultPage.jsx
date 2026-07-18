@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     Map, Target, TrendingUp, RefreshCw, Play, Check, Clock, AlertTriangle,
@@ -126,8 +126,10 @@ function AICareerResultPage() {
     // Read from route state
     const analysisResult = location.state?.analysisResult;
     
-    // We now just default to mockAnalysisResult if no actual data is provided!
-    const effectiveResult = analysisResult || mockAnalysisResult;
+    // If accessed directly without running analysis, redirect back to chat
+    if (!analysisResult) {
+        return <Navigate to="/ai-chat" replace />;
+    }
     
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [expandedStep, setExpandedStep] = useState(1);
@@ -142,8 +144,8 @@ function AICareerResultPage() {
         }
         setActiveScenario(scenarioId);
         
-        // Find simulation result from actual backend data or fallback to mock
-        const simResults = effectiveResult?.simulations?.simulation_results || [];
+        // Find simulation result from actual backend data
+        const simResults = analysisResult?.simulations?.simulation_results || [];
         const simData = simResults.find(s => s.scenario === scenarioId);
         
         if (simData) {
@@ -155,9 +157,8 @@ function AICareerResultPage() {
                 });
             }, 500);
         } else {
-            // Fallback to mock data
             setTimeout(() => {
-                setSimulationResult(mockSimulations[scenarioId] || {
+                setSimulationResult({
                     impact: 'moderate',
                     outcome: 'Simulation data not available for this scenario.',
                     recovery: 'Continue with current roadmap.'
@@ -233,11 +234,11 @@ function AICareerResultPage() {
         );
     }
 
-    // Extract from actual backend response OR fallback
-    const selectedScenario = effectiveResult.selected_scenario || effectiveResult.selectedScenario || {};
-    const roadmap = effectiveResult.roadmap || { steps: [] };
-    const riskAnalysis = effectiveResult.risk_analysis || effectiveResult.riskAnalysis || { summary: '', mitigation_strategies: [] };
-    const scenarios = effectiveResult.scenarios || [];
+    // Extract from actual backend response
+    const selectedScenario = analysisResult.selected_scenario || analysisResult.selectedScenario || {};
+    const roadmap = analysisResult.roadmap || { steps: [] };
+    const riskAnalysis = analysisResult.risk_analysis || analysisResult.riskAnalysis || { summary: '', mitigation_strategies: [] };
+    const scenarios = analysisResult.scenarios || [];
 
     return (
         <div className="ai-result-page">
@@ -278,7 +279,7 @@ function AICareerResultPage() {
                     >
                         <Brain size={18} />
                         <span>
-                            <strong><TranslatedText>AI Reasoning:</TranslatedText></strong> <TranslatedText>{effectiveResult.summary || "Analyzed profile, mapped scenarios, simulated disruptions, and built optimal roadmap."}</TranslatedText>
+                            <strong><TranslatedText>AI Reasoning:</TranslatedText></strong> <TranslatedText>{analysisResult.summary || "Analyzed profile, mapped scenarios, simulated disruptions, and built optimal roadmap."}</TranslatedText>
                         </span>
                     </motion.div>
 
