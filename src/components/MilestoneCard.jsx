@@ -52,20 +52,16 @@ function MilestoneCard({
                     <div className="step-connector"></div>
                 </div>
 
-                <div className="milestone-info">
-                    <div className="milestone-title-row">
-                        <h3 className="milestone-title">{milestone.title}</h3>
-                        <span className="duration">
-                            <Clock size={14} />
-                            {milestone.week_range} ({milestone.estimated_hours}h)
-                        </span>
-                    </div>
-                    <div className="milestone-meta">
-                        <span className={`status-badge ${statusInfo.className}`}>
-                            {statusInfo.icon}
-                            {statusInfo.label}
-                        </span>
-                    </div>
+                <div className="milestone-grid">
+                    <h3 className="milestone-title" title={milestone.title}>{milestone.title}</h3>
+                    <span className="duration">
+                        <Clock size={14} />
+                        {milestone.week_range} ({milestone.estimated_hours}h)
+                    </span>
+                    <span className={`status-badge ${statusInfo.className}`}>
+                        {statusInfo.icon}
+                        {statusInfo.label}
+                    </span>
                 </div>
 
                 <button className="expand-btn">

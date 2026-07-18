@@ -17,8 +17,8 @@ import './Sidebar.css';
 import './Sidebar.css';
 
 const topItems = [
-    { id: 'learning-path', label: 'Learning Path', icon: <Compass size={20} className="text-orange-500" />, path: '/learning-path' },
     { id: 'home', label: 'Dashboard', icon: <Home size={20} />, path: '/dashboard' },
+    { id: 'learning-path', label: 'Learning Path', icon: <Compass size={20} className="text-orange-500" />, path: '/learning-path' },
     { id: 'ai-chat', label: 'AI Career Chat', icon: <MessageSquare size={20} />, path: '/ai-chat' },
     { id: 'ai-result', label: 'AI Career Result', icon: <BarChart3 size={20} />, path: '/ai-result' },
     { id: 'career-quiz', label: 'Career Quiz', icon: <Brain size={20} />, path: '/career-quiz' },

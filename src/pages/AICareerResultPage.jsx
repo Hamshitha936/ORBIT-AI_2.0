@@ -13,7 +13,7 @@ import TranslatedText from '../components/TranslatedText';
 import './AICareerResultPage.css';
 
 // Mock analysis result 
-const mockAnalysisResult = {
+export const mockAnalysisResult = {
     selectedScenario: {
         id: 'scenario_1',
         target_role: 'ML Engineer',
@@ -122,6 +122,8 @@ function AICareerResultPage() {
     const { user, profileCompleted, isLoading } = useAuth();
     const navigate = useNavigate();
     const location = useLocation();
+    
+    console.log('AICareerResultPage mounted, location.state =', location.state);
     
     // Read from route state
     const analysisResult = location.state?.analysisResult;
@@ -234,11 +236,19 @@ function AICareerResultPage() {
         );
     }
 
-    // Extract from actual backend response
+    // Extract from actual backend response (with robust type checking for LLM anomalies)
     const selectedScenario = analysisResult.selected_scenario || analysisResult.selectedScenario || {};
     const roadmap = analysisResult.roadmap || { steps: [] };
     const riskAnalysis = analysisResult.risk_analysis || analysisResult.riskAnalysis || { summary: '', mitigation_strategies: [] };
-    const scenarios = analysisResult.scenarios || [];
+    const scenarios = Array.isArray(analysisResult.scenarios) ? analysisResult.scenarios : [];
+    
+    // Ensure roadmap.steps is an array
+    const safeSteps = Array.isArray(roadmap.steps) ? roadmap.steps : [];
+    
+    // Ensure mitigation strategies is an array
+    const safeMitigations = Array.isArray(riskAnalysis.mitigation_strategies) 
+        ? riskAnalysis.mitigation_strategies 
+        : (Array.isArray(riskAnalysis.recommendations) ? riskAnalysis.recommendations : []);
 
     return (
         <div className="ai-result-page">
@@ -307,8 +317,8 @@ function AICareerResultPage() {
                                 <span className="label"><TranslatedText>Alternative Paths:</TranslatedText></span>
                                 <div className="paths-list">
                                     {scenarios.map((s, index) => (
-                                        <span key={s.target_role || index} className="path-tag">
-                                            {s.target_role} {s.probability_of_success ? Math.round(s.probability_of_success * 100) : 75}%
+                                        <span key={s?.target_role || index} className="path-tag">
+                                            {s?.target_role || 'Alternative'} {s?.probability_of_success ? Math.round(s.probability_of_success * 100) : 75}%
                                         </span>
                                     ))}
                                 </div>
@@ -349,9 +359,9 @@ function AICareerResultPage() {
 
                             {/* Roadmap Steps */}
                             <div className="roadmap-steps">
-                                {roadmap.steps.map((step) => (
+                                {safeSteps.map((step, stepIndex) => (
                                     <motion.div
-                                        key={step.step_number}
+                                        key={step?.step_number || stepIndex}
                                         className={`step-card ${step.status} ${expandedStep === step.step_number ? 'expanded' : ''}`}
                                         onClick={() => setExpandedStep(expandedStep === step.step_number ? null : step.step_number)}
                                     >
@@ -390,7 +400,7 @@ function AICareerResultPage() {
                                                     <div className="actions">
                                                         <h5><TranslatedText>Action Items</TranslatedText></h5>
                                                         <ul>
-                                                            {step.actions.map((action, i) => (
+                                                            {(Array.isArray(step.actions) ? step.actions : []).map((action, i) => (
                                                                 <li key={i}>{action}</li>
                                                             ))}
                                                         </ul>
@@ -398,7 +408,7 @@ function AICareerResultPage() {
                                                     <div className="resources">
                                                         <h5><TranslatedText>Resources</TranslatedText></h5>
                                                         <div className="resource-tags">
-                                                            {step.resources.map((r, i) => (
+                                                            {(Array.isArray(step.resources) ? step.resources : []).map((r, i) => (
                                                                 <span key={i} className="resource-tag">{r}</span>
                                                             ))}
                                                         </div>
@@ -406,7 +416,7 @@ function AICareerResultPage() {
                                                     <div className="skills">
                                                         <h5><TranslatedText>Skills to Gain</TranslatedText></h5>
                                                         <div className="skill-tags">
-                                                            {step.skills_covered.map((s, i) => (
+                                                            {(Array.isArray(step.skills_covered) ? step.skills_covered : []).map((s, i) => (
                                                                 <span key={i} className="skill-tag">{s}</span>
                                                             ))}
                                                         </div>
@@ -495,7 +505,7 @@ function AICareerResultPage() {
                                 <div className="recommendations">
                                     <h5><TranslatedText>Mitigation Strategies</TranslatedText></h5>
                                     <ul>
-                                        {(riskAnalysis.mitigation_strategies || riskAnalysis.recommendations || []).map((rec, idx) => (
+                                        {safeMitigations.map((rec, idx) => (
                                             <li key={idx}>
                                                 <Target size={14} className="list-icon" />
                                                 <span>{rec}</span>

@@ -14,7 +14,6 @@ function AIChatPage() {
     
     // Flow state
     const [chatStarted, setChatStarted] = useState(false);
-    const [showModal, setShowModal] = useState(false);
     
     // Modal form state
     const [formData, setFormData] = useState({
@@ -32,10 +31,9 @@ function AIChatPage() {
         passing_out_year: parseInt(user?.passing_out_year) || new Date().getFullYear() + 2
     };
 
-    // Handle modal submit
+    // Handle direct start
     const handleStartAnalysis = (e) => {
-        e.preventDefault();
-        setShowModal(false);
+        if (e) e.preventDefault();
         setChatStarted(true);
     };
 
@@ -140,8 +138,8 @@ function AIChatPage() {
                             <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
                                 Our multi-agent AI system will analyze your profile, generate potential career futures, simulate disruptions, and build an optimal roadmap.
                             </p>
-                            <button className="btn btn-primary btn-lg" onClick={() => setShowModal(true)}>
-                                Configure & Start Analysis
+                            <button className="btn btn-primary btn-lg" onClick={handleStartAnalysis}>
+                                Start Analysis
                                 <ArrowRight size={20} />
                             </button>
                         </div>
@@ -162,58 +160,7 @@ function AIChatPage() {
                         </motion.div>
                     )}
 
-                    {/* Configuration Modal */}
-                    {showModal && (
-                        <div className="modal-overlay">
-                            <motion.div 
-                                className="modal-content"
-                                initial={{ scale: 0.9, opacity: 0 }}
-                                animate={{ scale: 1, opacity: 1 }}
-                            >
-                                <h2>Analysis Configuration</h2>
-                                <form onSubmit={handleStartAnalysis}>
-                                    <div className="form-group">
-                                        <label>Area of Interest</label>
-                                        <input 
-                                            type="text" 
-                                            value={formData.areaOfInterest}
-                                            onChange={(e) => setFormData({...formData, areaOfInterest: e.target.value})}
-                                            placeholder="e.g. Machine Learning, Product Management"
-                                            required
-                                        />
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Current Skill Level</label>
-                                        <select 
-                                            value={formData.skillLevel}
-                                            onChange={(e) => setFormData({...formData, skillLevel: e.target.value})}
-                                        >
-                                            <option value="beginner">Beginner</option>
-                                            <option value="intermediate">Intermediate</option>
-                                            <option value="advanced">Advanced</option>
-                                        </select>
-                                    </div>
-                                    <div className="form-group">
-                                        <label>Specific Goal or Concern (Optional)</label>
-                                        <textarea 
-                                            value={formData.goalConcern}
-                                            onChange={(e) => setFormData({...formData, goalConcern: e.target.value})}
-                                            placeholder="e.g. I want to transition in 6 months, or I'm worried about AI taking this job"
-                                            rows={3}
-                                        />
-                                    </div>
-                                    <div className="modal-actions">
-                                        <button type="button" className="btn btn-secondary" onClick={() => setShowModal(false)}>
-                                            Cancel
-                                        </button>
-                                        <button type="submit" className="btn btn-primary">
-                                            Start Agent Simulation
-                                        </button>
-                                    </div>
-                                </form>
-                            </motion.div>
-                        </div>
-                    )}
+
                 </div>
             </div>
         </div>

@@ -120,9 +120,10 @@ class ErrorResponse(BaseModel):
 # ============ Learning Path Schemas ============
 
 class ResourceSchema(BaseModel):
-    title: str
-    type: Literal["video", "article", "course", "docs"]
-    url: str
+    search_query: Optional[str] = None
+    title: str = ""
+    type: Literal["video", "article", "course", "docs", "book"]
+    url: str = ""
 
 class MilestoneSchema(BaseModel):
     week_range: str

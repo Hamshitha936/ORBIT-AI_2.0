@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { learningPathApi } from '../services/learningPathApi';
-import { Map, Plus, Target, BookOpen, Clock, Loader2, AlertCircle, ChevronRight, Compass } from 'lucide-react';
+import { Map, Plus, Target, BookOpen, Clock, Loader2, AlertCircle, ChevronRight, Compass, Trash2 } from 'lucide-react';
 import Sidebar from '../components/Sidebar';
 import './LearningPathDashboard.css';
 
@@ -50,6 +50,19 @@ function LearningPathDashboard() {
         }
     };
 
+    const handleDeletePath = async (e, pathId) => {
+        e.stopPropagation();
+        if (window.confirm("Are you sure you want to delete this learning path?")) {
+            try {
+                await learningPathApi.deletePath(pathId);
+                setPaths(paths.filter(p => p.id !== pathId));
+            } catch (err) {
+                console.error("Failed to delete path:", err);
+                alert("Failed to delete path. Please try again.");
+            }
+        }
+    };
+
     if (isLoading) {
         return (
             <div className="learning-path-page">
@@ -71,7 +84,11 @@ function LearningPathDashboard() {
                         <div className="error-banner glass-card">
                             <AlertCircle size={24} className="text-error" />
                             <span>{error}</span>
-                            <button className="btn btn-secondary btn-sm" onClick={loadUserPaths}>Try Again</button>
+                            {error.includes("session has expired") ? (
+                                <button className="btn btn-primary btn-sm" onClick={() => navigate('/login')}>Log In</button>
+                            ) : (
+                                <button className="btn btn-secondary btn-sm" onClick={loadUserPaths}>Try Again</button>
+                            )}
                         </div>
                     </div>
                 </div>
@@ -139,12 +156,22 @@ function LearningPathDashboard() {
                                     transition={{ delay: index * 0.05 }}
                                 >
                                     <div className="path-card-header">
-                                        <span className={`status-badge ${path.status === 'completed' ? 'status-completed' : 'status-current'}`}>
-                                            {path.status === 'completed' ? 'Completed' : 'Active'}
-                                        </span>
-                                        <span className="created-date">
-                                            {new Date(path.created_at).toLocaleDateString()}
-                                        </span>
+                                        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                                            <span className={`status-badge ${path.status === 'completed' ? 'status-completed' : 'status-current'}`}>
+                                                {path.status === 'completed' ? 'Completed' : 'Active'}
+                                            </span>
+                                            <span className="created-date">
+                                                {new Date(path.created_at).toLocaleDateString()}
+                                            </span>
+                                        </div>
+                                        <button 
+                                            className="btn-icon delete-btn" 
+                                            style={{ color: 'var(--error)', opacity: 0.7, padding: '4px' }}
+                                            onClick={(e) => handleDeletePath(e, path.id)}
+                                            title="Delete Path"
+                                        >
+                                            <Trash2 size={16} />
+                                        </button>
                                     </div>
                                     
                                     <h3 className="path-card-title">{path.title}</h3>

@@ -105,6 +105,26 @@ def get_learning_path(
     return _format_path_response(path)
 
 
+@router.delete("/{path_id}")
+def delete_learning_path(
+    path_id: int,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user)
+):
+    path = db.query(LearningPath).filter(
+        LearningPath.id == path_id, 
+        LearningPath.user_id == current_user.id
+    ).first()
+    
+    if not path:
+        raise HTTPException(status_code=404, detail="Learning path not found")
+        
+    db.delete(path)
+    db.commit()
+    
+    return {"message": "Learning path deleted successfully"}
+
+
 @router.get("/user/{user_id}")
 def get_user_learning_paths(
     user_id: str,

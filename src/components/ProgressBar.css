@@ -33,6 +33,10 @@
     box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+.progress-bar::before {
+    display: none;
+}
+
 .progress-bar-fill {
     height: 100%;
     background: var(--gradient-primary);

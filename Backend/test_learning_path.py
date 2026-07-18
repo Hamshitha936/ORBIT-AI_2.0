@@ -33,11 +33,11 @@ headers = {"Authorization": f"Bearer {access_token}"}
 
 print("1. Testing POST /api/learning-path/generate...")
 payload = {
-    "topic": "FastAPI and React",
+    "topic": "PCB Design",
     "current_level": "beginner",
     "learning_style": "visual",
     "hours_per_week": 10,
-    "goal": "Build a fullstack web app",
+    "goal": "Design a custom circuit board",
     "deadline_weeks": 4
 }
 response = client.post("/api/learning-path/generate", json=payload, headers=headers)

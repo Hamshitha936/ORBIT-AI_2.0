@@ -9,6 +9,12 @@ from schemas import (
     MilestoneSchema,
     ResourceSchema
 )
+import asyncio
+from services.resource_search import resolve_all_milestone_resources
+import logging
+
+class RateLimitException(Exception):
+    pass
 
 # Groq OpenAI Compatible Client
 client = OpenAI(
@@ -19,7 +25,7 @@ client = OpenAI(
 def call_groq(prompt: str) -> str:
     try:
         response = client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
+            model="llama-3.1-8b-instant",
             messages=[
                 {"role": "system", "content": "Return ONLY valid JSON, no markdown code fences, no explanation, no extra text."},
                 {"role": "user", "content": prompt}
@@ -29,6 +35,9 @@ def call_groq(prompt: str) -> str:
         )
         return response.choices[0].message.content
     except Exception as e:
+        error_msg = str(e).lower()
+        if "429" in error_msg or "rate limit" in error_msg or "too many requests" in error_msg:
+            raise RateLimitException(str(e))
         raise HTTPException(status_code=500, detail=f"AI Service Error: {str(e)}")
 
 def parse_json_with_retry(prompt: str, schema_class, max_attempts=3):
@@ -132,7 +141,11 @@ def generate_learning_path(request: LearningPathGenerateRequest) -> LearningPath
     # STEP A: Skill sequencing
     step_a_prompt = f"Given the topic '{request.topic}' for a {request.current_level} learner with the goal '{request.goal}', list the prerequisite-ordered skills needed, from foundational to advanced. Return ONLY a JSON array of skill name strings, nothing else."
     
-    skills_response = call_groq(step_a_prompt)
+    try:
+        skills_response = call_groq(step_a_prompt)
+    except RateLimitException as e:
+        print(f"[WARNING] Gemini API Rate Limit reached during generate step A. Falling back to stub.")
+        return _get_stub_learning_path()
     skills_clean = skills_response.strip()
     if skills_clean.startswith("```json"):
         skills_clean = skills_clean[7:]
@@ -168,22 +181,20 @@ Rules:
 - Total estimated hours across all milestones must roughly fit within hours_per_week * deadline_weeks
 - Adapt resource 'type' fields to match learning_style (visual learners get more 'video' type, reading learners get more 'article'/'docs' type)
 - Milestones must be ordered logically from foundational to advanced
-- CRITICAL RESOURCE URL RULE: For each resource, use ONLY real, well-known platform homepage URLs. You MUST pick from this list:
-  * https://www.youtube.com (for video resources)
-  * https://www.coursera.org (for course resources)
-  * https://www.freecodecamp.org (for article/course resources)
-  * https://developer.mozilla.org (for web dev docs)
-  * https://docs.python.org (for Python docs)
-  * https://www.udemy.com (for course resources)
-  * https://www.khanacademy.org (for foundational learning)
-  * https://www.edx.org (for university courses)
-  * https://learn.microsoft.com (for Microsoft/Azure docs)
-  * https://cloud.google.com/training (for GCP resources)
-  Do NOT invent specific video IDs, course slugs, or deep-link URLs. Use ONLY the homepage URLs listed above. Prioritize accuracy over specificity.
-- Each milestone must have 2-4 resources with descriptive titles and URLs from the approved list above
+- CRITICAL RESOURCE RULE: Do NOT return a 'url' or 'title' for resources. Instead, provide a highly descriptive 'search_query' and a 'type' (video, article, course, docs, book). E.g., "PCB design basics for beginners" or "React hooks deep dive tutorial". The system will dynamically resolve these queries into real links.
+- Each milestone must have 2-4 resources.
 """
 
-    return parse_json_with_retry(step_b_prompt, LearningPathGeneratedContent)
+    try:
+        result = parse_json_with_retry(step_b_prompt, LearningPathGeneratedContent)
+    except RateLimitException as e:
+        print(f"[WARNING] Gemini API Rate Limit reached during generate step B. Falling back to stub.")
+        return _get_stub_learning_path()
+    
+    # Resolve all resource links concurrently
+    asyncio.run(resolve_all_milestone_resources(result.milestones))
+    
+    return result
 
 
 class CareerContextSchema(BaseModel):
@@ -242,8 +253,16 @@ def reroute_learning_path(path, completed_milestones, current_milestone, struggl
 Regenerate ONLY the remaining milestones (do not repeat completed ones), adjusting pace, difficulty, and resource types accordingly. Keep the exact same JSON schema as before, but wrapped in a root object with a 'milestones' array. Return ONLY valid JSON matching this schema:
 {schema_json}
 
-CRITICAL RESOURCE URL RULE: For each resource, use ONLY real platform homepage URLs such as https://www.youtube.com, https://www.coursera.org, https://www.freecodecamp.org, https://developer.mozilla.org, https://docs.python.org, https://www.udemy.com, https://www.khanacademy.org, https://www.edx.org. Do NOT invent specific deep-link URLs.
+CRITICAL RESOURCE RULE: Do NOT return a 'url' or 'title' for resources. Instead, provide a highly descriptive 'search_query' and a 'type' (video, article, course, docs, book). E.g., "PCB design basics for beginners".
 """
 
-    wrapper = parse_json_with_retry(prompt, RerouteResponseWrapper)
+    try:
+        wrapper = parse_json_with_retry(prompt, RerouteResponseWrapper)
+    except RateLimitException as e:
+        print(f"[WARNING] Gemini API Rate Limit reached during reroute. Falling back to stub.")
+        return _get_stub_reroute_milestones(completed_count, path.deadline_weeks)
+    
+    # Resolve all resource links concurrently
+    asyncio.run(resolve_all_milestone_resources(wrapper.milestones))
+    
     return wrapper.milestones

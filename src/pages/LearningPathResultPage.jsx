@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { learningPathApi } from '../services/learningPathApi';
 import ProgressBar from '../components/ProgressBar';
 import PathTimeline from '../components/PathTimeline';
-import { Loader2, AlertCircle, ArrowLeft, Download, MapPin, Target, Clock, BookOpen, TrendingUp, DollarSign, Briefcase, Zap } from 'lucide-react';
+import { Loader2, AlertCircle, ArrowLeft, Download, MapPin, Target, Clock, BookOpen, TrendingUp, DollarSign, Briefcase, Zap, Trash2 } from 'lucide-react';
 import './LearningPathResultPage.css';
 
 function LearningPathResultPage() {
@@ -88,6 +88,18 @@ function LearningPathResultPage() {
         }
     };
 
+    const handleDeletePath = async () => {
+        if (window.confirm("Are you sure you want to delete this learning path? This action cannot be undone.")) {
+            try {
+                await learningPathApi.deletePath(id);
+                navigate('/learning-path');
+            } catch (err) {
+                setActionError("Failed to delete the learning path.");
+                setTimeout(() => setActionError(null), 5000);
+            }
+        }
+    };
+
     if (isLoading) {
         return (
             <div className="page-content loading-center">
@@ -132,11 +144,16 @@ function LearningPathResultPage() {
                 >
                     <div className="header-top-row">
                         <button className="btn-icon" onClick={() => navigate('/learning-path')} title="Back to Dashboard">
-                            <ArrowLeft size={20} />
+                            <ArrowLeft size={20} /> <span style={{marginLeft: '8px', fontSize: '0.9rem'}}>Back</span>
                         </button>
-                        <button className="btn btn-secondary btn-sm" onClick={handleExportJson}>
-                            <Download size={16} /> Export as JSON
-                        </button>
+                        <div style={{ display: 'flex', gap: '12px', alignItems: 'center' }}>
+                            <button className="btn btn-secondary btn-sm" onClick={handleExportJson}>
+                                <Download size={16} /> Export as JSON
+                            </button>
+                            <button className="btn btn-secondary btn-sm" style={{ color: 'var(--error)', borderColor: 'rgba(239, 68, 68, 0.3)', background: 'rgba(239, 68, 68, 0.1)' }} onClick={handleDeletePath}>
+                                <Trash2 size={16} /> Delete Path
+                            </button>
+                        </div>
                     </div>
 
                     <div className="path-title-section">
@@ -155,6 +172,20 @@ function LearningPathResultPage() {
                         <span className="badge" style={{ textTransform: 'capitalize' }}>
                             {pathData.current_level}
                         </span>
+                    </div>
+
+                    <div className="path-progress-strip glass-card">
+                        <div className="progress-strip-header">
+                            <Target size={18} className="text-orange" />
+                            <h3>Path Progress</h3>
+                        </div>
+                        <div className="progress-strip-body">
+                            <ProgressBar completed={completedCount} total={totalCount} />
+                            <div className="progress-stats-chips">
+                                <span className="stat-chip success">Completed: {completedCount}</span>
+                                <span className="stat-chip pending">Remaining: {totalCount - completedCount}</span>
+                            </div>
+                        </div>
                     </div>
 
                     {careerContext && (
@@ -199,10 +230,6 @@ function LearningPathResultPage() {
                             <AlertCircle size={16} /> {actionError}
                         </div>
                     )}
-
-                    <div className="path-progress-section">
-                        <ProgressBar completed={completedCount} total={totalCount} />
-                    </div>
                 </motion.div>
 
                 <motion.div 

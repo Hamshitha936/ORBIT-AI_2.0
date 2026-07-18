@@ -5,6 +5,7 @@ import {
     MessageSquare, ArrowRight, CheckCircle, Loader, Zap
 } from 'lucide-react';
 import orbitApi from '../services/orbitApi';
+import { mockAnalysisResult } from '../pages/AICareerResultPage';
 import './AgentConversation.css';
 
 // Agent definitions with personalities
@@ -59,7 +60,7 @@ const AGENTS = {
     }
 };
 
-const USE_LIVE_ORCHESTRATOR = true; // Enabled properly with hard timeouts!
+const USE_LIVE_ORCHESTRATOR = false; // Enabled properly with hard timeouts!
 
 const genericThinkingMessages = [
     { agent: 'orchestrator', type: 'thinking', message: 'Initiating multi-agent career analysis...' },
@@ -175,16 +176,14 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
     const [error, setError] = useState(null);
     const messagesEndRef = useRef(null);
     const conversationRef = useRef(null);
-    const hasStartedRef = useRef(false);
 
     useEffect(() => {
-        if (!isVisible || isComplete || hasStartedRef.current) return;
-        
-        hasStartedRef.current = true;
+        if (!isVisible || isComplete) return;
 
         let isMounted = true;
         let messageIndex = 0;
         let animationInterval;
+        const controller = new AbortController();
 
         // Start cycling generic thinking messages purely for visual pacing
         const startThinkingAnimation = () => {
@@ -218,7 +217,6 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                 startThinkingAnimation();
                 
                 // Setup 30s hard timeout safety net
-                const controller = new AbortController();
                 const timeoutId = setTimeout(() => {
                     console.log("[DEBUG] 30-second timeout fired! Aborting fetch...");
                     controller.abort();
@@ -314,7 +312,7 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
                     if (msg.type === 'complete') {
                         setIsComplete(true);
                         setTimeout(() => {
-                            if (onComplete) onComplete(null);
+                            if (onComplete) onComplete(mockAnalysisResult);
                         }, 1500);
                     }
                 }, msg.delay);
@@ -325,8 +323,9 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
         return () => {
             isMounted = false;
             clearInterval(animationInterval);
+            controller.abort(); // Crucial for React 18 Strict Mode!
         };
-    }, [isVisible, isComplete, profile, onComplete]);
+    }, []); // Empty dependency array ensures this effect only runs once and doesn't get cleaned up if parent re-renders
 
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });

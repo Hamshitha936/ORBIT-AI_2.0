@@ -105,5 +105,17 @@ export const learningPathApi = {
         } catch (err) {
             handleFetchError(err);
         }
+    },
+
+    async deletePath(pathId) {
+        try {
+            const res = await fetch(`${API_BASE}/api/learning-path/${pathId}`, {
+                method: 'DELETE',
+                headers: getHeaders()
+            });
+            return await handleResponse(res);
+        } catch (err) {
+            handleFetchError(err);
+        }
     }
 };
