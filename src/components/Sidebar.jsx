@@ -6,12 +6,14 @@ import {
     Settings, LogOut, Sparkles, MessageSquare, BarChart3,
     GraduationCap, Briefcase, Award, HelpCircle, FileText,
     Brain, School, CheckSquare, Mic, Users, LineChart, Menu, X,
-    Volume2, VolumeX, Compass, ChevronDown, ChevronRight, Grip
+    Volume2, VolumeX, Compass, ChevronDown, ChevronRight, Grip, Moon, Sun
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useTTS } from '../context/TTSContext';
+import { useTheme } from '../context/ThemeContext';
 import LanguageSelector from './LanguageSelector';
 import TranslatedText from './TranslatedText';
+import './Sidebar.css';
 import './Sidebar.css';
 
 const topItems = [
@@ -46,6 +48,7 @@ const bottomItems = [
 function Sidebar({ isOpen, setIsOpen }) {
     const location = useLocation();
     const { user, logout } = useAuth();
+    const { theme, toggleTheme } = useTheme();
     const { isSpeaking, toggle: toggleTTS, isSupported } = useTTS();
     const [isMoreToolsOpen, setIsMoreToolsOpen] = useState(false);
 
@@ -257,6 +260,45 @@ function Sidebar({ isOpen, setIsOpen }) {
                 {/* Bottom Section - Only User Info, Language & TTS */}
                 <div className="sidebar-bottom">
 
+
+                    {/* Theme Toggle Button */}
+                    <div style={{ padding: '8px 12px', borderTop: '1px solid rgba(255,255,255,0.1)' }}>
+                        <button
+                            className="nav-item theme-toggle-btn"
+                            onClick={toggleTheme}
+                            title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                            style={{
+                                width: '100%',
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: '12px',
+                                padding: '10px 12px',
+                                borderRadius: '8px',
+                                border: 'none',
+                                background: 'transparent',
+                                color: 'var(--text-muted)',
+                                cursor: 'pointer',
+                                transition: 'all 0.2s ease'
+                            }}
+                        >
+                            <span className="nav-icon">
+                                {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
+                            </span>
+                            <AnimatePresence>
+                                {isOpen && (
+                                    <motion.span
+                                        className="nav-label"
+                                        initial={{ opacity: 0, x: -10 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        exit={{ opacity: 0, x: -10 }}
+                                        transition={{ duration: 0.2 }}
+                                    >
+                                        <TranslatedText>{theme === 'dark' ? 'Light Mode' : 'Dark Mode'}</TranslatedText>
+                                    </motion.span>
+                                )}
+                            </AnimatePresence>
+                        </button>
+                    </div>
 
                     {/* Language Selector */}
                     {isOpen && (

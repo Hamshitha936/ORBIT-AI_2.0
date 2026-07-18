@@ -15,21 +15,17 @@ function AIChatPage() {
     // Build profile object for AI conversation
     const userProfile = {
         name: user?.full_name || 'Student',
-        email: user?.email,
-        degree: user?.degree,
-        college: user?.college,
-        graduationYear: user?.graduation_year,
         skills: user?.skills || [],
-        careerGoal: user?.career_goal,
-        experience: user?.experience,
-        profileCompleted: profileCompleted
+        cgpa: user?.cgpa || '8.0',
+        area_of_interest: user?.area_of_interest || ['technology'],
+        passing_out_year: parseInt(user?.passing_out_year) || new Date().getFullYear() + 2
     };
 
     // Handle when AI analysis completes
-    const handleAnalysisComplete = () => {
-        // Redirect to AI Career Result page
+    const handleAnalysisComplete = (analysisResult) => {
+        // Redirect to AI Career Result page with state
         setTimeout(() => {
-            navigate('/ai-result');
+            navigate('/ai-result', { state: { analysisResult } });
         }, 1500);
     };
 

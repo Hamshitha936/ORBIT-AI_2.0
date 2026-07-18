@@ -19,8 +19,8 @@ class StudentProfile(BaseModel):
     name: Optional[str] = "Student"
     skills: List[str]
     cgpa: str
-    interests: List[str]
-    yearsToGraduation: str
+    area_of_interest: List[str]
+    passing_out_year: int
 
 
 class Preferences(BaseModel):

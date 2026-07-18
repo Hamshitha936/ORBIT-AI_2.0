@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect } from 'react';
-import { getProfile, logout as logoutService, isAuthenticated as checkAuth } from '../services/authService';
+import { login as loginService, signup as signupService, getProfile, logout as logoutService, isAuthenticated as checkAuth } from '../services/authService';
 
 const AuthContext = createContext(null);
 
@@ -49,10 +49,33 @@ export function AuthProvider({ children }) {
         setIsLoading(false);
     };
 
-    const login = (userData, profileComplete) => {
-        setUser(userData);
-        setIsAuthenticated(true);
-        setProfileCompleted(profileComplete);
+    const login = async (email, password) => {
+        // 1. Authenticate with backend and get token
+        await loginService(email, password);
+        
+        // 2. Fetch profile data using the new token and update state
+        try {
+            const profile = await getProfile();
+            setUser(profile);
+            setIsAuthenticated(true);
+            setProfileCompleted(profile.profile_completed || false);
+            return profile;
+        } catch (error) {
+            console.error('Failed to load profile after login:', error);
+            setUser(null);
+            setIsAuthenticated(false);
+            setProfileCompleted(false);
+            
+            // Clear any partial auth state from local storage since the login flow failed
+            localStorage.removeItem('orbitToken');
+            
+            throw new Error("Login succeeded but couldn't load your profile — please try again");
+        }
+    };
+
+    const signup = async (email, password) => {
+        // Register account with backend
+        await signupService(email, password);
     };
 
     const logout = async () => {
@@ -93,6 +116,7 @@ export function AuthProvider({ children }) {
         profileCompleted,
         isLoading,
         login,
+        signup,
         logout,
         updateProfileStatus,
         refreshProfile,

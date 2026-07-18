@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Check, Clock, Play, AlertCircle, ChevronRight, RotateCcw } from 'lucide-react';
+import { Check, Clock, Play, AlertCircle, ChevronRight, RotateCcw, BookOpen } from 'lucide-react';
 import RerouteButton from './RerouteButton';
 import './MilestoneCard.css';
 

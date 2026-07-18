@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Lock, LogIn, Check, Eye, EyeOff, User } from 'lucide-react';
-import { login } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 import TranslatedText from '../components/TranslatedText';
 import './LoginPage.css';
 
@@ -30,6 +30,7 @@ const LinkedInIcon = () => (
 
 function LoginPage() {
     const navigate = useNavigate();
+    const { login } = useAuth();
     const [formData, setFormData] = useState({
         email: '',
         password: ''
@@ -55,8 +56,7 @@ function LoginPage() {
     };
 
     const handleSocialLogin = (provider) => {
-        // Placeholder for social login - show coming soon message
-        setError(`${provider} login coming soon!`);
+        setError(`${provider} login is coming soon! Stay tuned.`);
     };
 
     const isFormValid = formData.email && formData.password;
@@ -126,6 +126,7 @@ function LoginPage() {
                             type="button"
                             className="social-btn google-btn"
                             onClick={() => handleSocialLogin('Google')}
+                            title="Coming Soon"
                         >
                             <GoogleIcon />
                             <span><TranslatedText>Continue with Google</TranslatedText></span>
@@ -135,6 +136,7 @@ function LoginPage() {
                                 type="button"
                                 className="social-btn github-btn"
                                 onClick={() => handleSocialLogin('GitHub')}
+                                title="Coming Soon"
                             >
                                 <GitHubIcon />
                                 <span>GitHub</span>
@@ -143,6 +145,7 @@ function LoginPage() {
                                 type="button"
                                 className="social-btn linkedin-btn"
                                 onClick={() => handleSocialLogin('LinkedIn')}
+                                title="Coming Soon"
                             >
                                 <LinkedInIcon />
                                 <span>LinkedIn</span>

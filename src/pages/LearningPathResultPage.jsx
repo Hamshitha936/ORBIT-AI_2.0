@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { learningPathApi } from '../services/learningPathApi';
 import ProgressBar from '../components/ProgressBar';
 import PathTimeline from '../components/PathTimeline';
-import { Loader2, AlertCircle, ArrowLeft, Download, MapPin, Target, Clock, BookOpen } from 'lucide-react';
+import { Loader2, AlertCircle, ArrowLeft, Download, MapPin, Target, Clock, BookOpen, TrendingUp, DollarSign, Briefcase, Zap } from 'lucide-react';
 import './LearningPathResultPage.css';
 
 function LearningPathResultPage() {
@@ -70,9 +70,7 @@ function LearningPathResultPage() {
 
     const handleExportJson = async () => {
         try {
-            // Re-fetch clean data from export endpoint or just use pathData
-            // The requirements said: "hits the export endpoint and triggers a browser download"
-            const data = await learningPathApi.getPath(id); // GET /export does same in backend but this works
+            const data = await learningPathApi.getPath(id);
             const dataStr = JSON.stringify(data, null, 2);
             const dataBlob = new Blob([dataStr], { type: 'application/json' });
             const url = URL.createObjectURL(dataBlob);
@@ -122,6 +120,7 @@ function LearningPathResultPage() {
 
     const completedCount = milestones.filter(m => m.is_completed).length;
     const totalCount = milestones.length;
+    const careerContext = pathData.career_context;
 
     return (
         <div className="page-content path-result-page">
@@ -157,6 +156,43 @@ function LearningPathResultPage() {
                             {pathData.current_level}
                         </span>
                     </div>
+
+                    {careerContext && (
+                        <motion.div 
+                            className="career-outlook-card"
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.15 }}
+                        >
+                            <div className="career-outlook-header">
+                                <TrendingUp size={18} />
+                                <h3>Career Outlook</h3>
+                            </div>
+                            <div className="career-outlook-grid">
+                                <div className="career-stat">
+                                    <DollarSign size={16} className="stat-icon salary" />
+                                    <div>
+                                        <span className="stat-label">Salary Range</span>
+                                        <span className="stat-value">{careerContext.avg_salary_range}</span>
+                                    </div>
+                                </div>
+                                <div className="career-stat">
+                                    <Zap size={16} className="stat-icon demand" />
+                                    <div>
+                                        <span className="stat-label">Market Demand</span>
+                                        <span className="stat-value">{careerContext.demand_level}</span>
+                                    </div>
+                                </div>
+                                <div className="career-stat full-width">
+                                    <Briefcase size={16} className="stat-icon roles" />
+                                    <div>
+                                        <span className="stat-label">Related Roles</span>
+                                        <span className="stat-value">{careerContext.related_roles?.join(' · ')}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    )}
 
                     {actionError && (
                         <div className="action-error-banner">

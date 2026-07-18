@@ -5,7 +5,7 @@ import {
     User, Mail, GraduationCap, Sparkles, Target, ArrowRight,
     Check, School, FlaskConical, Cpu, Lock, Eye, EyeOff
 } from 'lucide-react';
-import { signup, login } from '../services/authService';
+import { useAuth } from '../context/AuthContext';
 import TranslatedText from '../components/TranslatedText';
 import './SignUpPage.css';
 
@@ -23,6 +23,7 @@ const interestOptions = [
 
 function SignUpPage() {
     const navigate = useNavigate();
+    const { signup, login } = useAuth();
     const [formData, setFormData] = useState({
         fullName: '',
         email: '',
@@ -68,7 +69,7 @@ function SignUpPage() {
             sessionStorage.setItem('redirectToAcademicProfile', 'true');
 
             // Redirect to Academic Profile (Step 2)
-            window.location.href = '/academic-profile';
+            navigate('/academic-profile');
         } catch (err) {
             setError(err.message || 'Failed to create account');
         } finally {

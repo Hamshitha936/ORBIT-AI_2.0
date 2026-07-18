@@ -96,6 +96,7 @@ class LearningPath(Base):
     deadline_weeks = Column(Integer, nullable=False)
     title = Column(String, nullable=True)
     status = Column(String, default="active")  # active/completed/archived
+    career_context = Column(JSON, nullable=True)  # {avg_salary_range, demand_level, related_roles, top_skills}
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     milestones = relationship("Milestone", back_populates="path", cascade="all, delete-orphan")

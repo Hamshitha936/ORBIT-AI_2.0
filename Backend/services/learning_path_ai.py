@@ -167,11 +167,57 @@ Generate a week-by-week learning path. Return ONLY valid JSON matching this exac
 Rules:
 - Total estimated hours across all milestones must roughly fit within hours_per_week * deadline_weeks
 - Adapt resource 'type' fields to match learning_style (visual learners get more 'video' type, reading learners get more 'article'/'docs' type)
-- Each milestone must have 2-4 resources with plausible real-sounding titles and URLs (use realistic placeholder URLs from known platforms like youtube.com, freecodecamp.org, coursera.org, docs sites — do not invent fake specific URLs, use general platform homepage URLs if unsure)
 - Milestones must be ordered logically from foundational to advanced
+- CRITICAL RESOURCE URL RULE: For each resource, use ONLY real, well-known platform homepage URLs. You MUST pick from this list:
+  * https://www.youtube.com (for video resources)
+  * https://www.coursera.org (for course resources)
+  * https://www.freecodecamp.org (for article/course resources)
+  * https://developer.mozilla.org (for web dev docs)
+  * https://docs.python.org (for Python docs)
+  * https://www.udemy.com (for course resources)
+  * https://www.khanacademy.org (for foundational learning)
+  * https://www.edx.org (for university courses)
+  * https://learn.microsoft.com (for Microsoft/Azure docs)
+  * https://cloud.google.com/training (for GCP resources)
+  Do NOT invent specific video IDs, course slugs, or deep-link URLs. Use ONLY the homepage URLs listed above. Prioritize accuracy over specificity.
+- Each milestone must have 2-4 resources with descriptive titles and URLs from the approved list above
 """
 
     return parse_json_with_retry(step_b_prompt, LearningPathGeneratedContent)
+
+
+class CareerContextSchema(BaseModel):
+    avg_salary_range: str
+    demand_level: str
+    related_roles: list[str]
+    top_skills: list[str]
+
+
+def generate_career_context(topic: str) -> dict:
+    """Generate career context data for a given learning topic using AI."""
+    dev_mode = os.getenv("DEV_MODE", "False").lower() in ("true", "1", "yes")
+    if dev_mode:
+        return {
+            "avg_salary_range": "$80,000 - $130,000",
+            "demand_level": "High",
+            "related_roles": ["Software Engineer", "Data Analyst", "ML Engineer"],
+            "top_skills": ["Python", "SQL", "Machine Learning"]
+        }
+
+    prompt = f"""Given the learning topic "{topic}", provide career market context. Return ONLY valid JSON matching this exact structure (no markdown, no explanation):
+{{
+    "avg_salary_range": "e.g. $80,000 - $130,000 (use realistic US salary ranges)",
+    "demand_level": "one of: Very High, High, Medium, Low",
+    "related_roles": ["3-5 job titles that this skill is relevant for"],
+    "top_skills": ["4-6 most in-demand skills in this field"]
+}}"""
+
+    try:
+        result = parse_json_with_retry(prompt, CareerContextSchema, max_attempts=2)
+        return result.dict()
+    except Exception:
+        # Non-critical — return None if it fails, don't block path generation
+        return None
 
 
 class RerouteResponseWrapper(BaseModel):
@@ -195,6 +241,8 @@ def reroute_learning_path(path, completed_milestones, current_milestone, struggl
 
 Regenerate ONLY the remaining milestones (do not repeat completed ones), adjusting pace, difficulty, and resource types accordingly. Keep the exact same JSON schema as before, but wrapped in a root object with a 'milestones' array. Return ONLY valid JSON matching this schema:
 {schema_json}
+
+CRITICAL RESOURCE URL RULE: For each resource, use ONLY real platform homepage URLs such as https://www.youtube.com, https://www.coursera.org, https://www.freecodecamp.org, https://developer.mozilla.org, https://docs.python.org, https://www.udemy.com, https://www.khanacademy.org, https://www.edx.org. Do NOT invent specific deep-link URLs.
 """
 
     wrapper = parse_json_with_retry(prompt, RerouteResponseWrapper)

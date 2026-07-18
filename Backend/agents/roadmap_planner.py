@@ -3,6 +3,7 @@ Roadmap Planner Agent - Converts selected futures into step-by-step,
 time-based career roadmaps.
 """
 from typing import Dict, List
+import datetime
 from .base_agent import BaseAgent
 from .mock_data import (
     SKILL_GRAPH, CAREER_ROLES, COURSES,
@@ -72,7 +73,8 @@ class RoadmapPlannerAgent(BaseAgent):
         Student Profile:
         - Current Skills: {', '.join(profile.get('skills', ['none']))}
         - CGPA: {profile.get('cgpa', 'N/A')}
-        - Years to Graduation: {profile.get('yearsToGraduation', '2')}
+        - Years to Graduation: {max(1, profile.get('passing_out_year', datetime.datetime.now().year + 2) - datetime.datetime.now().year)}
+
         
         Pace Preference: {pace}
         

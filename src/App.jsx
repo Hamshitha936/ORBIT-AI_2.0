@@ -3,6 +3,7 @@ import { AnimatePresence } from 'framer-motion';
 import { AuthProvider } from './context/AuthContext';
 import { LanguageProvider } from './context/LanguageContext';
 import { TTSProvider } from './context/TTSContext';
+import { ThemeProvider } from './context/ThemeContext';
 import { ProtectedRoute, ProfileRequiredRoute, PublicOnlyRoute } from './components/RouteGuards';
 import LandingPage from './pages/LandingPage';
 import SignUpPage from './pages/SignUpPage';
@@ -36,10 +37,11 @@ import './index.css';
 
 function App() {
     return (
-        <Router>
-            <TTSProvider>
-                <LanguageProvider>
-                    <AuthProvider>
+        <ThemeProvider>
+            <Router>
+                <TTSProvider>
+                    <LanguageProvider>
+                        <AuthProvider>
                         <div className="app">
                             <Navbar />
                             <ChatBot />
@@ -112,6 +114,7 @@ function App() {
                 </LanguageProvider>
             </TTSProvider>
         </Router>
+        </ThemeProvider>
     );
 }
 

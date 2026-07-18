@@ -1,13 +1,20 @@
 import { useState, useRef, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { MessageCircle, X, Send, Bot, User, RefreshCw, Sparkles, Minimize2 } from 'lucide-react';
-import TranslatedText from './TranslatedText';
+import { MessageCircle, X, Send, Bot, User, RefreshCw, Sparkles, Minimize2, Compass, Search, ExternalLink } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { learningPathApi } from '../services/learningPathApi';
 import './ChatBot.css';
 
 const GROQ_API_KEY = import.meta.env.VITE_GROQ_API_KEY || '';
 const GROQ_MODEL = 'llama-3.3-70b-versatile';
 
-const SYSTEM_PROMPT = `You are ORBIT AI, a friendly and helpful career guidance assistant for the ORBIT Career Navigator platform. 
+const MODES = {
+    general: {
+        label: 'Chat',
+        icon: '💬',
+        placeholder: 'Ask about careers, studies...',
+        systemPrompt: `You are ORBIT AI, a friendly and helpful career guidance assistant for the ORBIT Career Navigator platform. 
 
 Your expertise includes:
 - Career advice and planning
@@ -23,43 +30,106 @@ Guidelines:
 - Focus on actionable advice
 - If asked about something outside career/education, politely redirect
 
-You are chatting with a student/professional looking for career guidance.`;
+You are chatting with a student/professional looking for career guidance.`,
+        suggestions: [
+            { text: "Best career for CS grad?", icon: "💼" },
+            { text: "MS in USA requirements", icon: "🎓" },
+            { text: "Top skills to learn 2025", icon: "🚀" },
+            { text: "Resume tips for freshers", icon: "📝" },
+        ]
+    },
+    pathCreator: {
+        label: 'Create Path',
+        icon: '🧭',
+        placeholder: 'Describe what you want to learn...',
+        systemPrompt: `You are ORBIT AI's Learning Path Creator. Your job is to help users create a personalized learning path through natural conversation.
 
-// Quick recommendation suggestions
-const quickSuggestions = [
-    { text: "Best career for CS grad?", icon: "💼" },
-    { text: "MS in USA requirements", icon: "🎓" },
-    { text: "Top skills to learn 2025", icon: "🚀" },
-    { text: "Resume tips for freshers", icon: "📝" },
-    { text: "How to crack interviews?", icon: "🎯" },
-    { text: "Salary trends in tech", icon: "💰" }
-];
+You need to extract these fields from the conversation:
+- topic (what they want to learn)
+- goal (what they want to achieve)
+- current_level (beginner/intermediate/advanced)
+- learning_style (visual/auditory/reading/kinesthetic)
+- hours_per_week (how many hours they can dedicate)
+- deadline_weeks (how many weeks they have)
+
+Guidelines:
+- Start by asking what they want to learn and their goal
+- Ask follow-up questions naturally to fill in missing fields
+- Use sensible defaults if they don't specify: current_level="beginner", learning_style="visual", hours_per_week=8, deadline_weeks=8
+- When you have enough info (at minimum: topic and goal), respond with EXACTLY this JSON block at the END of your message (after your conversational text):
+  |||PATH_READY|||{"topic":"...","goal":"...","current_level":"...","learning_style":"...","hours_per_week":N,"deadline_weeks":N}|||END|||
+- Be conversational and friendly, not robotic
+- Only include the JSON block when you're confident you have enough info`,
+        suggestions: [
+            { text: "I want to learn Python for data science", icon: "🐍" },
+            { text: "Help me learn web development", icon: "🌐" },
+            { text: "I need a machine learning roadmap", icon: "🤖" },
+        ]
+    },
+    research: {
+        label: 'Research',
+        icon: '🔍',
+        placeholder: 'Ask about skills, salaries, careers...',
+        systemPrompt: `You are ORBIT AI's Career Research Assistant. You help users research career paths, salary information, and skill demands.
+
+Your knowledge includes current market data:
+- Full Stack Developer: $95K-$150K, Very High demand, +25% growth
+- Frontend Developer: $80K-$130K, High demand, +22% growth  
+- Backend Developer: $90K-$145K, High demand, +20% growth
+- Data Scientist: $100K-$160K, Very High demand, +35% growth
+- ML Engineer: $120K-$180K, Very High demand, +40% growth
+- DevOps Engineer: $100K-$160K, Very High demand, +30% growth
+- Cloud Architect: $130K-$190K, High demand, +26% growth
+- Security Engineer: $100K-$165K, Very High demand, +33% growth
+- Mobile Developer: $85K-$140K, High demand, +18% growth
+- Data Engineer: $95K-$155K, High demand, +28% growth
+
+Guidelines:
+- Provide specific salary ranges, demand levels, and growth percentages
+- Compare roles when asked
+- Recommend skills based on career goals
+- Be data-driven and specific
+- Keep responses focused and concise (2-3 paragraphs max)`,
+        suggestions: [
+            { text: "Compare ML Engineer vs Data Scientist", icon: "📊" },
+            { text: "Highest paying tech roles?", icon: "💰" },
+            { text: "Skills for cloud computing career", icon: "☁️" },
+        ]
+    }
+};
 
 function ChatBot() {
     const [isOpen, setIsOpen] = useState(false);
-    const [messages, setMessages] = useState([
-        { role: 'assistant', content: "Hi! 👋 I'm ORBIT AI, your career assistant. How can I help you today?" }
-    ]);
+    const [activeMode, setActiveMode] = useState('general');
+    const [conversations, setConversations] = useState({
+        general: [{ role: 'assistant', content: "Hi! 👋 I'm ORBIT AI, your career assistant. How can I help you today?" }],
+        pathCreator: [{ role: 'assistant', content: "Hey! 🧭 Tell me what you'd like to learn, and I'll build you a personalized learning path. What topic are you interested in?" }],
+        research: [{ role: 'assistant', content: "Hi! 🔍 I can help you research career paths, salaries, and skill demands. What would you like to know?" }]
+    });
     const [input, setInput] = useState('');
     const [isLoading, setIsLoading] = useState(false);
-    const [showSuggestions, setShowSuggestions] = useState(true);
+    const [showSuggestions, setShowSuggestions] = useState({ general: true, pathCreator: true, research: true });
+    const [pathReady, setPathReady] = useState(null); // Holds extracted path params
+    const [isGeneratingPath, setIsGeneratingPath] = useState(false);
     const messagesEndRef = useRef(null);
     const inputRef = useRef(null);
+    const navigate = useNavigate();
+    const { isAuthenticated } = useAuth();
 
-    // Scroll to bottom on new message
+    const messages = conversations[activeMode];
+    const mode = MODES[activeMode];
+
     useEffect(() => {
         messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
     }, [messages]);
 
-    // Focus input when opened
     useEffect(() => {
         if (isOpen) {
             setTimeout(() => inputRef.current?.focus(), 300);
         }
-    }, [isOpen]);
+    }, [isOpen, activeMode]);
 
-    // Core send function using Groq API
-    const sendToGroq = async (userMessage) => {
+    const sendToGroq = async (userMessage, systemPrompt) => {
         try {
             const history = messages.map(m => ({
                 role: m.role === 'user' ? 'user' : 'assistant',
@@ -77,19 +147,18 @@ function ChatBot() {
                     body: JSON.stringify({
                         model: GROQ_MODEL,
                         messages: [
-                            { role: 'system', content: SYSTEM_PROMPT },
+                            { role: 'system', content: systemPrompt },
                             ...history,
                             { role: 'user', content: userMessage }
                         ],
                         temperature: 0.7,
-                        max_tokens: 500
+                        max_tokens: 600
                     })
                 }
             );
 
             const data = await response.json();
             if (data.error) {
-                console.error('Groq API error:', data.error);
                 return `Sorry, there was an API error: ${data.error.message || 'Unknown error'}. Please try again.`;
             }
             return data.choices?.[0]?.message?.content || "Sorry, I couldn't process that. Please try again.";
@@ -99,35 +168,70 @@ function ChatBot() {
         }
     };
 
-    // Send message
+    const processPathCreatorResponse = (reply) => {
+        const pathMatch = reply.match(/\|\|\|PATH_READY\|\|\|(.*?)\|\|\|END\|\|\|/s);
+        if (pathMatch) {
+            try {
+                const pathData = JSON.parse(pathMatch[1]);
+                setPathReady(pathData);
+                // Remove the JSON marker from displayed message
+                const cleanReply = reply.replace(/\|\|\|PATH_READY\|\|\|.*?\|\|\|END\|\|\|/s, '').trim();
+                return cleanReply || "Great! I have all the details I need. Click the button below to generate your learning path!";
+            } catch (e) {
+                console.error('Failed to parse path data:', e);
+            }
+        }
+        return reply;
+    };
+
     const sendMessage = async () => {
         if (!input.trim() || isLoading) return;
 
         const userMessage = input.trim();
         setInput('');
-        setMessages(prev => [...prev, { role: 'user', content: userMessage }]);
+        setConversations(prev => ({
+            ...prev,
+            [activeMode]: [...prev[activeMode], { role: 'user', content: userMessage }]
+        }));
         setIsLoading(true);
-        setShowSuggestions(false);
+        setShowSuggestions(prev => ({ ...prev, [activeMode]: false }));
 
-        const reply = await sendToGroq(userMessage);
-        setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
+        let reply = await sendToGroq(userMessage, mode.systemPrompt);
+
+        if (activeMode === 'pathCreator') {
+            reply = processPathCreatorResponse(reply);
+        }
+
+        setConversations(prev => ({
+            ...prev,
+            [activeMode]: [...prev[activeMode], { role: 'assistant', content: reply }]
+        }));
         setIsLoading(false);
     };
 
-    // Handle suggestion click
     const handleSuggestionClick = async (suggestion) => {
         if (isLoading) return;
 
-        setMessages(prev => [...prev, { role: 'user', content: suggestion }]);
+        setConversations(prev => ({
+            ...prev,
+            [activeMode]: [...prev[activeMode], { role: 'user', content: suggestion }]
+        }));
         setIsLoading(true);
-        setShowSuggestions(false);
+        setShowSuggestions(prev => ({ ...prev, [activeMode]: false }));
 
-        const reply = await sendToGroq(suggestion);
-        setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
+        let reply = await sendToGroq(suggestion, mode.systemPrompt);
+
+        if (activeMode === 'pathCreator') {
+            reply = processPathCreatorResponse(reply);
+        }
+
+        setConversations(prev => ({
+            ...prev,
+            [activeMode]: [...prev[activeMode], { role: 'assistant', content: reply }]
+        }));
         setIsLoading(false);
     };
 
-    // Handle key press
     const handleKeyPress = (e) => {
         if (e.key === 'Enter' && !e.shiftKey) {
             e.preventDefault();
@@ -135,10 +239,48 @@ function ChatBot() {
         }
     };
 
-    // Clear chat
     const clearChat = () => {
-        setMessages([{ role: 'assistant', content: "Chat cleared! How can I help you with your career journey today?" }]);
-        setShowSuggestions(true);
+        const defaultMessages = {
+            general: [{ role: 'assistant', content: "Chat cleared! How can I help you with your career journey today?" }],
+            pathCreator: [{ role: 'assistant', content: "Let's start fresh! 🧭 What would you like to learn?" }],
+            research: [{ role: 'assistant', content: "Ready to research! 🔍 What career topic are you curious about?" }]
+        };
+        setConversations(prev => ({ ...prev, [activeMode]: defaultMessages[activeMode] }));
+        setShowSuggestions(prev => ({ ...prev, [activeMode]: true }));
+        setPathReady(null);
+    };
+
+    const handleGeneratePath = async () => {
+        if (!pathReady || isGeneratingPath) return;
+        setIsGeneratingPath(true);
+
+        try {
+            const result = await learningPathApi.generatePath(pathReady);
+            setConversations(prev => ({
+                ...prev,
+                pathCreator: [...prev.pathCreator, {
+                    role: 'assistant',
+                    content: `✅ Your learning path "${result.title}" has been generated! Click the button below to view it.`,
+                    pathLink: `/learning-path/${result.id}`
+                }]
+            }));
+            setPathReady(null);
+        } catch (err) {
+            setConversations(prev => ({
+                ...prev,
+                pathCreator: [...prev.pathCreator, {
+                    role: 'assistant',
+                    content: "❌ Sorry, I couldn't generate the path right now. Please try again or use the form page."
+                }]
+            }));
+        } finally {
+            setIsGeneratingPath(false);
+        }
+    };
+
+    const handleModeSwitch = (newMode) => {
+        setActiveMode(newMode);
+        setPathReady(null);
     };
 
     return (
@@ -181,11 +323,11 @@ function ChatBot() {
                                     <h3>ORBIT AI</h3>
                                     <span className="status">
                                         <span className="status-dot" />
-                                        <TranslatedText>Online</TranslatedText>
+                                        Online
                                     </span>
                                 </div>
                             </div>
-                            <div className="header-actions">
+                            <div className="chatbot-header-actions">
                                 <button onClick={clearChat} title="Clear chat">
                                     <RefreshCw size={16} />
                                 </button>
@@ -195,11 +337,25 @@ function ChatBot() {
                             </div>
                         </div>
 
+                        {/* Tab Bar */}
+                        <div className="chatbot-tabs">
+                            {Object.entries(MODES).map(([key, m]) => (
+                                <button
+                                    key={key}
+                                    className={`chatbot-tab ${activeMode === key ? 'active' : ''}`}
+                                    onClick={() => handleModeSwitch(key)}
+                                >
+                                    <span className="tab-icon">{m.icon}</span>
+                                    <span className="tab-label">{m.label}</span>
+                                </button>
+                            ))}
+                        </div>
+
                         {/* Messages */}
                         <div className="chatbot-messages">
                             {messages.map((msg, index) => (
                                 <motion.div
-                                    key={index}
+                                    key={`${activeMode}-${index}`}
                                     className={`message ${msg.role}`}
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -214,21 +370,57 @@ function ChatBot() {
                                         {msg.content.split('\n').map((line, i) => (
                                             <p key={i}>{line}</p>
                                         ))}
+                                        {msg.pathLink && (
+                                            <button
+                                                className="path-link-btn"
+                                                onClick={() => {
+                                                    navigate(msg.pathLink);
+                                                    setIsOpen(false);
+                                                }}
+                                            >
+                                                <ExternalLink size={14} /> View Your Path →
+                                            </button>
+                                        )}
                                     </div>
                                 </motion.div>
                             ))}
 
+                            {/* Path Ready Action */}
+                            {activeMode === 'pathCreator' && pathReady && !isGeneratingPath && (
+                                <motion.div
+                                    className="path-action-card"
+                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                >
+                                    <p>Ready to generate your path:</p>
+                                    <div className="path-preview">
+                                        <span><strong>Topic:</strong> {pathReady.topic}</span>
+                                        <span><strong>Goal:</strong> {pathReady.goal}</span>
+                                    </div>
+                                    <button className="generate-path-btn" onClick={handleGeneratePath}>
+                                        <Compass size={16} /> Generate Learning Path
+                                    </button>
+                                </motion.div>
+                            )}
+
+                            {isGeneratingPath && (
+                                <motion.div className="path-action-card generating" initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                                    <div className="generating-spinner" />
+                                    <p>Generating your learning path...</p>
+                                </motion.div>
+                            )}
+
                             {/* Quick Suggestions */}
-                            {showSuggestions && !isLoading && (
+                            {showSuggestions[activeMode] && !isLoading && (
                                 <motion.div
                                     className="suggestions-container"
                                     initial={{ opacity: 0, y: 10 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     transition={{ delay: 0.2 }}
                                 >
-                                    <p className="suggestions-label"><TranslatedText>Quick questions:</TranslatedText></p>
+                                    <p className="suggestions-label">Quick questions:</p>
                                     <div className="suggestions-grid">
-                                        {quickSuggestions.map((suggestion, index) => (
+                                        {mode.suggestions.map((suggestion, index) => (
                                             <motion.button
                                                 key={index}
                                                 className="suggestion-chip"
@@ -268,7 +460,7 @@ function ChatBot() {
                             <input
                                 ref={inputRef}
                                 type="text"
-                                placeholder="Ask about careers, studies..."
+                                placeholder={mode.placeholder}
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
                                 onKeyPress={handleKeyPress}

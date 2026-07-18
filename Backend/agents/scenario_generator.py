@@ -2,6 +2,7 @@
 Scenario Generator Agent - Generates multiple valid career futures by traversing the knowledge graph.
 """
 from typing import Dict, List
+import datetime
 from .base_agent import BaseAgent
 from .mock_data import (
     SKILL_GRAPH, CAREER_ROLES, ALUMNI_TRAJECTORIES,
@@ -33,8 +34,13 @@ class ScenarioGeneratorAgent(BaseAgent):
         """
         profile = context.get("profile", {})
         current_skills = profile.get("skills", [])
-        interests = profile.get("interests", [])
-        years_available = int(profile.get("yearsToGraduation", "2"))
+        interests = profile.get("area_of_interest", [])
+        
+        # Calculate years to graduation, floor at 1
+        current_year = datetime.datetime.now().year
+        passing_year = profile.get("passing_out_year", current_year + 2)
+        years_available = max(1, passing_year - current_year)
+        
         
         # Use LLM if available for richer scenarios
         if self.api_key:
@@ -53,8 +59,9 @@ class ScenarioGeneratorAgent(BaseAgent):
         Student Profile:
         - Current Skills: {', '.join(profile.get('skills', ['none']))}
         - CGPA: {profile.get('cgpa', 'N/A')}
-        - Interests: {', '.join(profile.get('interests', ['technology']))}
-        - Years to Graduation: {profile.get('yearsToGraduation', '2')}
+        - Interests: {', '.join(profile.get('area_of_interest', ['technology']))}
+        - Years to Graduation: {max(1, profile.get('passing_out_year', datetime.datetime.now().year + 2) - datetime.datetime.now().year)}
+
         
         Generate 4 distinct career scenarios. Each scenario should be a different career path.
         Consider: market demand, skill transferability, growth potential, and student interests.

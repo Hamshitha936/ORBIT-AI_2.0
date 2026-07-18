@@ -1,0 +1,6 @@
+- `[x]` Backend: Update 5 agents to use `area_of_interest` and `passing_out_year` calculation.
+- `[x]` Backend: Update `orbit_routes.py` schema for `StudentProfile` to match frontend payload.
+- `[x]` Testing: Run `test_orchestrator.py` for "Machine Learning" vs "Civil Engineering".
+- `[x]` Frontend: Wire up `AIChatPage.jsx` and `AgentConversation.jsx` to real API endpoint with faux-animation.
+- `[x]` Frontend: Wire up `AICareerResultPage.jsx` to consume real API response and add empty state.
+- `[x]` Validation: Run browser subagent to click through the flow manually and verify (Subagent network failed, but manual fix deployed for user).

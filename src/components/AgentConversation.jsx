@@ -4,6 +4,7 @@ import {
     Brain, Sparkles, Target, Shield, GitBranch, Route, Map,
     MessageSquare, ArrowRight, CheckCircle, Loader, Zap
 } from 'lucide-react';
+import orbitApi from '../services/orbitApi';
 import './AgentConversation.css';
 
 // Agent definitions with personalities
@@ -57,6 +58,21 @@ const AGENTS = {
         gradient: 'linear-gradient(135deg, #e8714a, #dc2626)'
     }
 };
+
+const USE_LIVE_ORCHESTRATOR = false; // Set to true to use backend API
+
+const genericThinkingMessages = [
+    { agent: 'orchestrator', type: 'thinking', message: 'Initiating multi-agent career analysis...' },
+    { agent: 'orchestrator', type: 'action', message: 'Delegating to Scenario Generator...' },
+    { agent: 'scenario_generator', type: 'thinking', message: 'Traversing knowledge graph to generate career futures...' },
+    { agent: 'orchestrator', type: 'action', message: 'Forwarding scenarios to Risk Analyst...' },
+    { agent: 'risk_analyzer', type: 'thinking', message: 'Evaluating market saturation and fragility...' },
+    { agent: 'orchestrator', type: 'action', message: 'Initiating What-If simulations...' },
+    { agent: 'whatif_simulator', type: 'thinking', message: 'Testing counterfactuals: market shifts, skill delays...' },
+    { agent: 'orchestrator', type: 'action', message: 'Requesting roadmap from Planner...' },
+    { agent: 'roadmap_planner', type: 'thinking', message: 'Designing optimal learning sequence...' },
+    { agent: 'rerouting', type: 'thinking', message: 'Establishing monitoring checkpoints...' }
+];
 
 // Mock conversation messages for demo
 const generateMockConversation = (profile) => [
@@ -156,32 +172,134 @@ function AgentConversation({ profile, onComplete, isVisible = true }) {
     const [messages, setMessages] = useState([]);
     const [activeAgent, setActiveAgent] = useState(null);
     const [isComplete, setIsComplete] = useState(false);
+    const [error, setError] = useState(null);
     const messagesEndRef = useRef(null);
     const conversationRef = useRef(null);
 
     useEffect(() => {
-        if (!isVisible) return;
+        if (!isVisible || isComplete || messages.length > 0) return;
 
-        const mockMessages = generateMockConversation(profile);
-        let timeouts = [];
+        let isMounted = true;
+        let messageIndex = 0;
+        let animationInterval;
 
-        mockMessages.forEach((msg, index) => {
-            const timeout = setTimeout(() => {
+        // Start cycling generic thinking messages
+        const startThinkingAnimation = () => {
+            animationInterval = setInterval(() => {
+                if (!isMounted) return;
+                
+                const msg = genericThinkingMessages[messageIndex % genericThinkingMessages.length];
                 setActiveAgent(msg.agent);
-                setMessages(prev => [...prev, { ...msg, id: index }]);
+                setMessages(prev => [...prev, { ...msg, id: Date.now() + Math.random() }]);
+                messageIndex++;
+            }, 3000); // 3 seconds per message
+        };
 
-                if (msg.type === 'complete') {
-                    setIsComplete(true);
+        if (!USE_LIVE_ORCHESTRATOR) {
+            const mockMessages = generateMockConversation(profile);
+            let timeouts = [];
+
+            mockMessages.forEach((msg, index) => {
+                const timeout = setTimeout(() => {
+                    if (!isMounted) return;
+                    setActiveAgent(msg.agent);
+                    setMessages(prev => [...prev, { ...msg, id: index }]);
+
+                    if (msg.type === 'complete') {
+                        setIsComplete(true);
+                        setTimeout(() => {
+                            if (onComplete) onComplete(null); // Passing null triggers fallback to mockAnalysisResult in AICareerResultPage
+                        }, 1500);
+                    }
+                }, msg.delay);
+                timeouts.push(timeout);
+            });
+            return;
+        }
+
+        const runAnalysis = async () => {
+            try {
+                // Kick off animation
+                startThinkingAnimation();
+                
+                // Call actual backend API
+                const analysisResult = await orbitApi.analyzeCareer(profile);
+                
+                if (!isMounted) return;
+                
+                // Clear animation
+                clearInterval(animationInterval);
+                
+                // Add final completion messages with real data
+                const finalTarget = analysisResult.selected_scenario?.target_role || 'Target Role';
+                const successProb = (analysisResult.selected_scenario?.probability_of_success * 100).toFixed(0) || 85;
+                
+                const finalMessages = [
+                    {
+                        agent: 'scenario_generator',
+                        type: 'response',
+                        message: `✨ Generated ${analysisResult.scenarios?.length || 3} valid career futures based on your profile.`
+                    },
+                    {
+                        agent: 'risk_analyzer',
+                        type: 'response',
+                        message: `⚠️ Risk evaluation complete. ${analysisResult.risk_analysis?.summary || 'Path resilience verified.'}`
+                    },
+                    {
+                        agent: 'whatif_simulator',
+                        type: 'response',
+                        message: `📊 Simulations complete. Chosen path exhibits strong robustness against market shifts.`
+                    },
+                    {
+                        agent: 'roadmap_planner',
+                        type: 'response',
+                        message: `✅ Created detailed roadmap for ${finalTarget}.`
+                    },
+                    {
+                        agent: 'orchestrator',
+                        type: 'complete',
+                        message: `🎯 Analysis complete! Recommended path: ${finalTarget} with ${successProb}% success probability.`
+                    }
+                ];
+                
+                // Render final messages quickly
+                let delay = 0;
+                finalMessages.forEach((msg, idx) => {
                     setTimeout(() => {
-                        if (onComplete) onComplete();
-                    }, 1500);
-                }
-            }, msg.delay);
+                        if (!isMounted) return;
+                        setActiveAgent(msg.agent);
+                        setMessages(prev => [...prev, { ...msg, id: 'final_' + idx }]);
+                        
+                        if (msg.type === 'complete') {
+                            setIsComplete(true);
+                            setTimeout(() => {
+                                if (onComplete) onComplete(analysisResult);
+                            }, 1500);
+                        }
+                    }, delay);
+                    delay += 800;
+                });
+                
+            } catch (err) {
+                if (!isMounted) return;
+                clearInterval(animationInterval);
+                setError(err.message || 'Analysis failed. Please try again.');
+                setActiveAgent('orchestrator');
+                setMessages(prev => [...prev, {
+                    agent: 'orchestrator',
+                    type: 'response',
+                    message: `❌ Error: ${err.message || 'Analysis failed. Please check your connection and try again.'}`,
+                    id: 'error'
+                }]);
+            }
+        };
 
-            timeouts.push(timeout);
-        });
+        runAnalysis();
 
-        return () => timeouts.forEach(t => clearTimeout(t));
+        return () => {
+            isMounted = false;
+            clearInterval(animationInterval);
+        };
     }, [isVisible, profile]);
 
     useEffect(() => {

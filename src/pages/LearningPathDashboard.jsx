@@ -4,6 +4,7 @@ import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { learningPathApi } from '../services/learningPathApi';
 import { Map, Plus, Target, BookOpen, Clock, Loader2, AlertCircle, ChevronRight, Compass } from 'lucide-react';
+import Sidebar from '../components/Sidebar';
 import './LearningPathDashboard.css';
 
 function LearningPathDashboard() {
@@ -13,6 +14,7 @@ function LearningPathDashboard() {
     const [paths, setPaths] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [error, setError] = useState(null);
+    const [sidebarOpen, setSidebarOpen] = useState(true);
 
     useEffect(() => {
         if (!authLoading) {
@@ -50,21 +52,27 @@ function LearningPathDashboard() {
 
     if (isLoading) {
         return (
-            <div className="page-content loading-center">
-                <Loader2 size={48} className="spin text-orange" />
-                <p>Loading your learning paths...</p>
+            <div className="learning-path-page">
+                <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
+                <div className={`page-content loading-center ${sidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'}`}>
+                    <Loader2 size={48} className="spin text-orange" />
+                    <p>Loading your learning paths...</p>
+                </div>
             </div>
         );
     }
 
     if (error) {
         return (
-            <div className="page-content dashboard-page">
-                <div className="container">
-                    <div className="error-banner glass-card">
-                        <AlertCircle size={24} className="text-error" />
-                        <span>{error}</span>
-                        <button className="btn btn-secondary btn-sm" onClick={loadUserPaths}>Try Again</button>
+            <div className="learning-path-page">
+                <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
+                <div className={`page-content dashboard-page ${sidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'}`}>
+                    <div className="container">
+                        <div className="error-banner glass-card">
+                            <AlertCircle size={24} className="text-error" />
+                            <span>{error}</span>
+                            <button className="btn btn-secondary btn-sm" onClick={loadUserPaths}>Try Again</button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -72,9 +80,11 @@ function LearningPathDashboard() {
     }
 
     return (
-        <div className="page-content dashboard-page">
-            <div className="container">
-                <motion.div 
+        <div className="learning-path-page">
+            <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} />
+            <div className={`page-content dashboard-page ${sidebarOpen ? 'sidebar-open' : 'sidebar-collapsed'}`}>
+                <div className="container">
+                    <motion.div 
                     className="dashboard-header"
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -168,6 +178,7 @@ function LearningPathDashboard() {
                     </motion.div>
                 )}
             </div>
+        </div>
         </div>
     );
 }

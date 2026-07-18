@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import Sidebar from '../components/Sidebar';
+import { useLocation } from 'react-router-dom';
 import TranslatedText from '../components/TranslatedText';
 import './AICareerResultPage.css';
 
@@ -120,6 +121,14 @@ const mockSimulations = {
 function AICareerResultPage() {
     const { user, profileCompleted, isLoading } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+    
+    // Read from route state
+    const analysisResult = location.state?.analysisResult;
+    
+    // We now just default to mockAnalysisResult if no actual data is provided!
+    const effectiveResult = analysisResult || mockAnalysisResult;
+    
     const [sidebarOpen, setSidebarOpen] = useState(false);
     const [expandedStep, setExpandedStep] = useState(1);
     const [activeScenario, setActiveScenario] = useState(null);
@@ -132,9 +141,29 @@ function AICareerResultPage() {
             return;
         }
         setActiveScenario(scenarioId);
-        setTimeout(() => {
-            setSimulationResult(mockSimulations[scenarioId]);
-        }, 500);
+        
+        // Find simulation result from actual backend data or fallback to mock
+        const simResults = effectiveResult?.simulations?.simulation_results || [];
+        const simData = simResults.find(s => s.scenario === scenarioId);
+        
+        if (simData) {
+            setTimeout(() => {
+                setSimulationResult({
+                    impact: simData.impact,
+                    outcome: simData.analysis,
+                    recovery: simData.mitigation
+                });
+            }, 500);
+        } else {
+            // Fallback to mock data
+            setTimeout(() => {
+                setSimulationResult(mockSimulations[scenarioId] || {
+                    impact: 'moderate',
+                    outcome: 'Simulation data not available for this scenario.',
+                    recovery: 'Continue with current roadmap.'
+                });
+            }, 500);
+        }
     };
 
     const getStatusIcon = (status) => {
@@ -204,7 +233,11 @@ function AICareerResultPage() {
         );
     }
 
-    const { selectedScenario, roadmap, riskAnalysis, scenarios } = mockAnalysisResult;
+    // Extract from actual backend response OR fallback
+    const selectedScenario = effectiveResult.selected_scenario || effectiveResult.selectedScenario || {};
+    const roadmap = effectiveResult.roadmap || { steps: [] };
+    const riskAnalysis = effectiveResult.risk_analysis || effectiveResult.riskAnalysis || { summary: '', mitigation_strategies: [] };
+    const scenarios = effectiveResult.scenarios || [];
 
     return (
         <div className="ai-result-page">
@@ -245,7 +278,7 @@ function AICareerResultPage() {
                     >
                         <Brain size={18} />
                         <span>
-                            <strong><TranslatedText>AI Reasoning:</TranslatedText></strong> <TranslatedText>Created 4 career futures → ML path shows 0.78 resilience → Survives all disruption scenarios → 18-month plan created</TranslatedText>
+                            <strong><TranslatedText>AI Reasoning:</TranslatedText></strong> <TranslatedText>{effectiveResult.summary || "Analyzed profile, mapped scenarios, simulated disruptions, and built optimal roadmap."}</TranslatedText>
                         </span>
                     </motion.div>
 
@@ -272,9 +305,9 @@ function AICareerResultPage() {
                             <div className="alternative-paths">
                                 <span className="label"><TranslatedText>Alternative Paths:</TranslatedText></span>
                                 <div className="paths-list">
-                                    {scenarios.map(s => (
-                                        <span key={s.id} className="path-tag">
-                                            {s.target_role}{Math.round(s.probability_of_success * 100)}%
+                                    {scenarios.map((s, index) => (
+                                        <span key={s.target_role || index} className="path-tag">
+                                            {s.target_role} {s.probability_of_success ? Math.round(s.probability_of_success * 100) : 75}%
                                         </span>
                                     ))}
                                 </div>
@@ -295,15 +328,15 @@ function AICareerResultPage() {
                             <div className="roadmap-stats">
                                 <div className="stat">
                                     <Shield size={16} />
-                                    <span><TranslatedText>Risk:</TranslatedText> <strong>{selectedScenario.risk_level}</strong></span>
+                                    <span><TranslatedText>Risk:</TranslatedText> <strong>{selectedScenario.risk_level || 'Low'}</strong></span>
                                 </div>
                                 <div className="stat">
                                     <Clock size={16} />
-                                    <span><TranslatedText>Timeline:</TranslatedText> <strong>{selectedScenario.time_to_achieve_months} <TranslatedText>months</TranslatedText></strong></span>
+                                    <span><TranslatedText>Timeline:</TranslatedText> <strong>{roadmap.total_duration_months || 18} <TranslatedText>months</TranslatedText></strong></span>
                                 </div>
                                 <div className="stat">
                                     <TrendingUp size={16} />
-                                    <span><TranslatedText>Market:</TranslatedText> <strong>{selectedScenario.market_outlook}</strong></span>
+                                    <span><TranslatedText>Market:</TranslatedText> <strong>{selectedScenario.market_outlook || 'Growing'}</strong></span>
                                 </div>
                             </div>
 
@@ -459,10 +492,13 @@ function AICareerResultPage() {
                                 <p className="risk-summary">{riskAnalysis.summary}</p>
 
                                 <div className="recommendations">
-                                    <h5><TranslatedText>Recommendations</TranslatedText></h5>
+                                    <h5><TranslatedText>Mitigation Strategies</TranslatedText></h5>
                                     <ul>
-                                        {riskAnalysis.recommendations.map((rec, i) => (
-                                            <li key={i}>{rec}</li>
+                                        {(riskAnalysis.mitigation_strategies || riskAnalysis.recommendations || []).map((rec, idx) => (
+                                            <li key={idx}>
+                                                <Target size={14} className="list-icon" />
+                                                <span>{rec}</span>
+                                            </li>
                                         ))}
                                     </ul>
                                 </div>

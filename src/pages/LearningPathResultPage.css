@@ -130,6 +130,70 @@
     border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
 }
 
+.career-outlook-card {
+    padding: var(--spacing-lg);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.career-outlook-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    color: var(--orange-400);
+}
+
+.career-outlook-header h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    color: var(--orange-400);
+}
+
+.career-outlook-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-md);
+}
+
+.career-stat {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+}
+
+.career-stat.full-width {
+    grid-column: 1 / -1;
+}
+
+.stat-icon {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.stat-icon.salary { color: var(--success); }
+.stat-icon.demand { color: var(--orange-400); }
+.stat-icon.roles { color: var(--purple-400); }
+
+.stat-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+}
+
+.stat-value {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
 .path-progress-section {
     padding-top: var(--spacing-lg);
     border-top: 1px solid var(--glass-border);

@@ -1,6 +1,11 @@
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.orm import Session
 from typing import List
+import time
+import logging
+
+logger = logging.getLogger(__name__)
+logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
 
 from database import get_db
 from models import User, LearningPath, Milestone
@@ -12,7 +17,7 @@ from schemas import (
     MilestoneSchema
 )
 from auth import get_current_user
-from services.learning_path_ai import generate_learning_path, reroute_learning_path
+from services.learning_path_ai import generate_learning_path, reroute_learning_path, generate_career_context
 
 router = APIRouter(prefix="/api/learning-path", tags=["Learning Path"])
 
@@ -22,43 +27,65 @@ def create_learning_path(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user)
 ):
-    # Call AI Service
-    generated_content = generate_learning_path(request)
+    start_time = time.time()
+    logger.info(f"[LP_GENERATE_START] topic='{request.topic}' user_id='{current_user.id}'")
     
-    # Save to database
-    db_path = LearningPath(
-        user_id=current_user.id,
-        topic=request.topic,
-        current_level=request.current_level,
-        learning_style=request.learning_style,
-        hours_per_week=request.hours_per_week,
-        goal=request.goal,
-        deadline_weeks=request.deadline_weeks,
-        title=generated_content.title
-    )
-    db.add(db_path)
-    db.commit()
-    db.refresh(db_path)
-    
-    # Add Milestones
-    for idx, ms in enumerate(generated_content.milestones):
-        db_ms = Milestone(
-            path_id=db_path.id,
-            order_index=idx,
-            week_range=ms.week_range,
-            title=ms.title,
-            topics=ms.topics,
-            estimated_hours=ms.estimated_hours,
-            skills_gained=ms.skills_gained,
-            resources=[r.dict() for r in ms.resources]
-        )
-        db.add(db_ms)
+    try:
+        # Call AI Service
+        generated_content = generate_learning_path(request)
         
-    db.commit()
-    db.refresh(db_path)
-    
-    # Return the full path
-    return _format_path_response(db_path)
+        # Save to database
+        db_path = LearningPath(
+            user_id=current_user.id,
+            topic=request.topic,
+            current_level=request.current_level,
+            learning_style=request.learning_style,
+            hours_per_week=request.hours_per_week,
+            goal=request.goal,
+            deadline_weeks=request.deadline_weeks,
+            title=generated_content.title
+        )
+        db.add(db_path)
+        db.commit()
+        db.refresh(db_path)
+        
+        # Generate career context (non-blocking — if it fails, path still works)
+        try:
+            career_ctx = generate_career_context(request.topic)
+            if career_ctx:
+                db_path.career_context = career_ctx
+                db.commit()
+                db.refresh(db_path)
+        except Exception:
+            pass  # Career context is optional, don't fail the whole request
+        
+        # Add Milestones
+        for idx, ms in enumerate(generated_content.milestones):
+            db_ms = Milestone(
+                path_id=db_path.id,
+                order_index=idx,
+                week_range=ms.week_range,
+                title=ms.title,
+                topics=ms.topics,
+                estimated_hours=ms.estimated_hours,
+                skills_gained=ms.skills_gained,
+                resources=[r.dict() for r in ms.resources]
+            )
+            db.add(db_ms)
+            
+        db.commit()
+        db.refresh(db_path)
+        
+        duration_ms = int((time.time() - start_time) * 1000)
+        logger.info(f"[LP_GENERATE_SUCCESS] topic='{request.topic}' duration_ms={duration_ms} user_id='{current_user.id}' path_id={db_path.id}")
+        
+        # Return the full path
+        return _format_path_response(db_path)
+        
+    except Exception as e:
+        duration_ms = int((time.time() - start_time) * 1000)
+        logger.error(f"[LP_GENERATE_ERROR] topic='{request.topic}' duration_ms={duration_ms} user_id='{current_user.id}' error='{str(e)}'")
+        raise e
 
 
 @router.get("/{path_id}")
@@ -229,6 +256,7 @@ def _format_path_response(path: LearningPath):
         "hours_per_week": path.hours_per_week,
         "deadline_weeks": path.deadline_weeks,
         "status": path.status,
+        "career_context": path.career_context,
         "created_at": path.created_at,
         "milestones": [
             {
